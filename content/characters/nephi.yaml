@@ -4,5 +4,4 @@ group: nephite
 lifespan: { from: -615, to: -545, approx: true }
 summary: Lehi's son, who obtains the plates of brass, builds the ship, and keeps the record.
 refs: [1ne.1.1-3, 1ne.3.7]
-relations:
-  - { type: father, id: lehi }
+parents: [lehi]

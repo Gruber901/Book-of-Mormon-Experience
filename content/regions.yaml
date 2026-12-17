@@ -1,0 +1,3 @@
+# The zoom tier between the globe and a stage (storyboard §2). viewKm = camera height when framed.
+- { id: arabia, name: Arabia and the Land of Jerusalem, world: old, center: { lat: 24, lon: 42 }, viewKm: 2600 }
+- { id: mesopotamia, name: Mesopotamia, world: old, center: { lat: 33, lon: 48 }, viewKm: 2200 }

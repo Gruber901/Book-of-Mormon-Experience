@@ -1,11 +1,11 @@
-# Timeline segments. scrubberWeight = relative width on the scrubber (dense eras get more room).
-# Years: negative = BC, positive = AD.
-- { id: jaredites, name: Jaredites, range: { from: -2200, to: -250, approx: true }, color: "#8a6d9e", scrubberWeight: 1.5, lane: jaredite }
-- { id: lehi-nephi, name: Lehi and Nephi, range: { from: -600, to: -545 }, color: "#c98b3a", scrubberWeight: 2 }
-- { id: small-plates, name: "Jacob to Omni", range: { from: -544, to: -201, approx: true }, color: "#b5a04a", scrubberWeight: 1 }
-- { id: kings, name: Zeniff and the Mosiahs, range: { from: -200, to: -92, approx: true }, color: "#7f9e52", scrubberWeight: 1.5 }
-- { id: judges, name: Reign of the Judges, range: { from: -91, to: -1 }, color: "#4f8f8a", scrubberWeight: 4 }
-- { id: christ, name: Sign and Visit of Christ, range: { from: 1, to: 34 }, color: "#e0c068", scrubberWeight: 2 }
-- { id: fourth-nephi, name: Era of Peace, range: { from: 35, to: 320, approx: true }, color: "#9ab8c9", scrubberWeight: 1 }
-- { id: mormon-moroni, name: Mormon and Moroni, range: { from: 321, to: 421, approx: true }, color: "#a04a3a", scrubberWeight: 2 }
-- { id: coda, name: The Record Comes Forth, range: { from: 1823, to: 1827 }, color: "#d8d2c4", scrubberWeight: 0.8, lane: coda }
+# Era bands on the scrubber (storyboard §3). The scrubber is step-based, so eras carry no width.
+# Years: negative = BC, positive = AD, no year 0. `mood` is the era lighting hook (golden / cool).
+- { id: jaredites, name: Jaredites, range: { from: -2200, to: -590, approx: true }, color: "#8a6d9e" }
+- { id: lehi-nephi, name: Lehi and Nephi, range: { from: -600, to: -589 }, color: "#c98b3a" }
+- { id: jacob-omni, name: Jacob to Omni, range: { from: -588, to: -201, approx: true }, color: "#b5a04a" }
+- { id: zeniff-mosiahs, name: Zeniff and the Mosiahs, range: { from: -200, to: -92, approx: true }, color: "#7f9e52" }
+- { id: judges, name: Reign of the Judges, range: { from: -91, to: -1 }, color: "#4f8f8a" }
+- { id: christ, name: Sign and Visit of Christ, range: { from: 1, to: 34 }, color: "#f2d27a", mood: golden }
+- { id: peace, name: Era of Peace, range: { from: 35, to: 320, approx: true }, color: "#e8c46a", mood: golden }
+- { id: mormon-moroni, name: Mormon and Moroni, range: { from: 321, to: 421, approx: true }, color: "#a04a3a", mood: cool }
+- { id: coda, name: The Record Comes Forth, range: { from: 1823, to: 1827 }, color: "#d8d2c4" }

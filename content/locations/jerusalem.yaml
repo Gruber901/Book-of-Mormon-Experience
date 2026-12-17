@@ -2,7 +2,7 @@ id: jerusalem
 name: Jerusalem
 kind: city
 position: { lat: 31.778, lon: 35.235 }
+region: arabia
+labelRank: 1
 summary: The city Lehi is warned to leave; Nephi and his brothers return here for the plates of brass.
 refs: [1ne.1.4, 1ne.1.18-20, 1ne.3.1-9]
-states:
-  - { range: { from: -620, to: -587 }, appearance: city, refs: [1ne.1.4] }

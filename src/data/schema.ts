@@ -1,5 +1,14 @@
-// Content schemas. Every YAML file under content/ is validated against one of these at build time.
+// Content schemas (data model v2). Every YAML file under content/ is validated against one of these at build time.
 // Objects are strict so a typo in a field name fails the build instead of being silently ignored.
+//
+// The building blocks (see docs/storyboard.md §1):
+//   Stage         a place's diorama base; persists across time and changes appearance state
+//   Moment        a time-bounded beat on a stage (a scrubber step)
+//   ChronicleCard a summary period with no diorama (also a scrubber step)
+//   Journey       a route over time with a moving token
+//   Teaching      a sermon, letter or prophecy attached to a moment
+//   VisionPortal  a symbolic world entered through a frame in a moment's diorama
+//   Record        a set of plates and the chain of hands that kept it ("Follow the Plates")
 import { z } from 'zod';
 import { parseRef } from './refs';
 
@@ -13,10 +22,16 @@ export const Ref = z.string().superRefine((val, ctx) => {
   }
 });
 
+/** Years as written: negative = BC, positive = AD, no year 0 (see src/data/time.ts). */
+export const Year = z
+  .number()
+  .int()
+  .refine((y) => y !== 0, 'there is no year 0: 1 BC is -1, AD 1 is 1');
+
 export const TimeRange = z
   .strictObject({
-    from: z.number().int(),
-    to: z.number().int(),
+    from: Year,
+    to: Year,
     approx: z.boolean().optional(),
     textDate: z.string().optional(),
   })
@@ -27,7 +42,12 @@ export const LatLon = z.strictObject({
   lon: z.number().min(-180).max(180),
 });
 
-const common = {
+/** Meters east, north of a stage's anchor (local tangent frame). */
+export const Offset = z.tuple([z.number(), z.number()]);
+
+const HexColor = z.string().regex(/^#[0-9a-f]{6}$/i, 'colors are #rrggbb');
+
+const named = {
   id: Id,
   name: z.string().min(1),
   aliases: z.array(z.string()).default([]),
@@ -35,126 +55,304 @@ const common = {
   refs: z.array(Ref).default([]),
 };
 
+// ---------------------------------------------------------------- eras, regions, places
+
 export const Era = z.strictObject({
   id: Id,
   name: z.string(),
   range: TimeRange,
-  color: z.string().regex(/^#[0-9a-f]{6}$/i),
-  scrubberWeight: z.number().positive(),
-  lane: z.enum(['main', 'jaredite', 'coda']).default('main'),
+  color: HexColor,
+  /** Era lighting hook: "golden" warms the world, "cool" cools it, "dark" is the three days. */
+  mood: z.enum(['neutral', 'golden', 'cool']).default('neutral'),
 });
 export const Eras = z.array(Era).min(1);
 
+export const Region = z.strictObject({
+  id: Id,
+  name: z.string(),
+  world: z.enum(['old', 'new']),
+  center: LatLon,
+  /** Camera distance above the surface when this region is framed, in km. */
+  viewKm: z.number().positive(),
+  summary: z.string().default(''),
+});
+export const Regions = z.array(Region).min(1);
+
 export const LocationKind = z.enum([
-  'city', 'land', 'wilderness', 'river', 'hill', 'sea', 'valley', 'waters', 'tower', 'building', 'region',
+  'city', 'land', 'wilderness', 'river', 'hill', 'mountain', 'sea', 'valley', 'waters', 'tower', 'building', 'region',
+  'camp', 'forest', 'coast', 'pass',
 ]);
 
-export const Appearance = z.enum([
-  'tents', 'camp', 'village', 'city', 'fortified', 'temple', 'ruins', 'sunk', 'burned', 'buried', 'natural',
-]);
-
+/** A named place on the map: a label, a journey waypoint, a stage's site. */
 export const Location = z.strictObject({
-  ...common,
+  ...named,
   kind: LocationKind,
   position: LatLon,
   region: Id.optional(),
-  states: z
-    .array(z.strictObject({ range: TimeRange, appearance: Appearance, refs: z.array(Ref).default([]) }))
-    .default([]),
+  /** Label priority: 1 shows from the globe tier, 2 from the region tier, 3 only near the ground. */
+  labelRank: z.number().int().min(1).max(3).default(2),
+  /** True for places whose position is an artistic interpretation (all New World places). */
+  interpreted: z.boolean().default(false),
 });
 
+// ---------------------------------------------------------------- people, objects, records
+
 export const Group = z.enum([
-  'israelite', 'nephite', 'lamanite', 'jaredite', 'mulekite', 'zoramite', 'anti-nephi-lehi', 'gadianton', 'other',
+  'israelite', 'nephite', 'lamanite', 'jaredite', 'mulekite', 'zoramite', 'anti-nephi-lehi', 'gadianton', 'ishmaelite',
+  'divine', 'other',
 ]);
 
+/**
+ * Family relations are stored one way: parents and spouses. Children and siblings are derived
+ * (src/data/relations.ts), so a family tree can never contradict itself.
+ */
 export const Character = z.strictObject({
-  ...common,
+  ...named,
   group: Group,
   lifespan: TimeRange.optional(),
   portrait: z.string().optional(),
-  relations: z
-    .array(z.strictObject({ type: z.enum(['father', 'mother', 'son', 'daughter', 'brother', 'sister', 'wife', 'husband', 'servant', 'companion', 'descendant']), id: Id }))
-    .default([]),
+  parents: z.array(Id).max(2).default([]),
+  spouses: z.array(Id).default([]),
+  /** Ancestor further back than a parent, e.g. Ether descends from Jared (Ether 1:6–32). */
+  descendsFrom: z.strictObject({ id: Id, generations: z.number().int().min(2), refs: z.array(Ref).default([]) }).optional(),
+  /** Free-text facts that are not people, e.g. "descendant of Joseph of Egypt (1 Ne 5:14)". */
+  lineageNote: z.string().optional(),
+  /** Unnamed relatives the text mentions (e.g. Ishmael's daughters), for the tree panel. */
+  unnamedChildren: z.string().optional(),
+  roles: z.array(z.enum(['prophet', 'king', 'chief-judge', 'record-keeper', 'captain', 'disciple', 'missionary', 'apostate', 'angel'])).default([]),
 });
 
 export const ObjectKind = z.enum(['plates', 'sword', 'liahona', 'ship', 'barge', 'stones', 'interpreters', 'banner', 'weapon', 'artifact']);
 
 export const Artifact = z.strictObject({
-  ...common,
+  ...named,
   kind: ObjectKind,
   sprite: z.string().optional(),
   model: z.string().optional(),
 });
 
-export const EventKind = z.enum([
-  'journey', 'battle', 'sermon', 'vision', 'founding', 'destruction', 'miracle', 'conversion', 'record', 'political', 'other',
-]);
-
-export const Event = z.strictObject({
-  id: Id,
-  title: z.string(),
-  kind: EventKind,
-  range: TimeRange,
-  locationId: Id,
-  participants: z.array(Id).default([]),
-  objects: z.array(Id).default([]),
-  sceneId: Id.optional(),
-  summary: z.string().default(''),
-  refs: z.array(Ref).min(1, 'events need at least one scripture ref'),
+/** A record and the hands it passed through. Handoffs are ordered in time; the thread draws through their places. */
+export const Record = z.strictObject({
+  ...named,
+  object: Id.optional(),
+  thread: z.enum(['small-plates', 'large-plates', 'brass-plates', 'jaredite-plates', 'gold-plates']),
+  handoffs: z
+    .array(
+      z.strictObject({
+        to: Id,
+        year: Year,
+        approx: z.boolean().optional(),
+        /** Where the record was kept by this keeper (a location id). */
+        place: Id,
+        how: z.string().optional(),
+        refs: z.array(Ref).min(1),
+      }),
+    )
+    .min(1),
 });
 
+// ---------------------------------------------------------------- stages and their elements
+
+export const Appearance = z.enum([
+  'wild', 'tents', 'camp', 'village', 'city', 'fortified', 'temple', 'ruins', 'sunk', 'burned', 'buried', 'rebuilt',
+]);
+
+const ElementBase = {
+  id: Id,
+  offset: Offset,
+  /** Degrees, clockwise from north. */
+  rotation: z.number().default(0),
+  scale: z.number().positive().default(1),
+  /** Only shown while the year is in this range (armies arrive, walls go up). */
+  range: TimeRange.optional(),
+  /** Only shown while the stage is in one of these appearance states. */
+  states: z.array(Appearance).optional(),
+  /** Clickable: opens a card with this title and these refs. */
+  hotspot: z.strictObject({ title: z.string(), text: z.string().optional(), refs: z.array(Ref).min(1) }).optional(),
+};
+
+/** A piece of the architecture kit (src/scene/kit.ts), e.g. "house", "wall", "tower". */
+const KitElement = z.strictObject({ ...ElementBase, type: z.literal('kit'), piece: z.string(), color: HexColor.optional() });
+/** A character standee. */
+const CutoutElement = z.strictObject({
+  ...ElementBase,
+  type: z.literal('cutout'),
+  character: Id,
+  pose: z.string().optional(),
+  /** Speaker banner shown above the figure (teachings attach automatically). */
+  banner: z.string().optional(),
+});
+/** Generic figures (crowds, armies), instanced. */
+const CrowdElement = z.strictObject({
+  ...ElementBase,
+  type: z.literal('crowd'),
+  people: z.enum(['nephite', 'lamanite', 'jaredite', 'israelite', 'stripling', 'family', 'multitude']),
+  count: z.number().int().min(1).max(400),
+  /** Meters; figures are spread over a disc of this radius. */
+  spread: z.number().positive().default(20),
+  label: z.string().optional(),
+});
+/** An object standee, e.g. the plates of brass. */
+const ObjectElement = z.strictObject({ ...ElementBase, type: z.literal('object'), object: Id });
+/** A vision portal frame. */
+const PortalElement = z.strictObject({ ...ElementBase, type: z.literal('portal'), portal: Id });
+/** A floating caption. */
+const CaptionElement = z.strictObject({ ...ElementBase, type: z.literal('caption'), text: z.string() });
+
+export const Element = z.discriminatedUnion('type', [KitElement, CutoutElement, CrowdElement, ObjectElement, PortalElement, CaptionElement]);
+
+export const Stage = z.strictObject({
+  id: Id,
+  name: z.string(),
+  /** The location this stage stands on. */
+  location: Id,
+  /** Defaults to the location's position. */
+  anchor: LatLon.optional(),
+  /** Meters: the diorama footprint (terrain patch and load radius). */
+  radius: z.number().positive().default(600),
+  region: Id,
+  terrain: z.enum(['desert', 'hills', 'jungle', 'mountain', 'valley', 'coast', 'fields', 'forest']).default('hills'),
+  /** Appearance over time. Gaps between ranges mean "not shown". */
+  states: z
+    .array(z.strictObject({ range: TimeRange, appearance: Appearance, note: z.string().optional(), refs: z.array(Ref).default([]) }))
+    .min(1),
+  camera: z
+    .strictObject({
+      distance: z.number().positive().default(900),
+      tilt: z.number().min(5).max(89).default(50),
+      heading: z.number().default(0),
+    })
+    .default({ distance: 900, tilt: 50, heading: 0 }),
+  /** Persistent base elements: buildings, walls, terrain dressing. Filter by `states` per appearance. */
+  elements: z.array(Element).default([]),
+  summary: z.string().default(''),
+});
+
+// ---------------------------------------------------------------- steps: moments and chronicle cards
+
+/** Fields every scrubber step has. */
+const StepBase = {
+  id: Id,
+  /** The storyboard number, e.g. "N3", "C5a". */
+  step: z.string().regex(/^(J|N|S|Z|A|H|C|P|M|X)\d+[a-z]?$/, 'storyboard numbers look like N3 or C5a'),
+  title: z.string().min(1),
+  era: Id,
+  /** The step's year (its start, if it spans years). */
+  year: Year,
+  /** For steps that span years. */
+  until: Year.optional(),
+  approx: z.boolean().default(false),
+  /** The text's own date phrase, e.g. "in the eighteenth year of the reign of the judges". */
+  textDate: z.string().optional(),
+  /** Tie-breaker among steps in the same year (chronological order). */
+  order: z.number().default(0),
+  /** The first ref also fixes the step's place in reading order. */
+  refs: z.array(Ref).min(1, 'every step needs at least one scripture ref'),
+  /** 1–2 sentences, reverent and accurate to the verses. */
+  summary: z.string().min(1),
+  /** A chapter title shown by the tour (used for the visit of Christ). */
+  chapterTitle: z.string().optional(),
+  /** Overrides the generated flashback banner text. */
+  flashback: z.string().optional(),
+  /** Steps with no meaningful year (Words of Mormon, Mormon's asides) sit at the year of the text around them. */
+  undated: z.boolean().default(false),
+};
+
+export const Moment = z.strictObject({
+  ...StepBase,
+  kind: z.literal('moment').default('moment'),
+  /** The stage this moment plays on. Journey moments may instead give `focus`. */
+  stage: Id.optional(),
+  /** Where the camera goes when there is no stage (ocean crossings). */
+  focus: LatLon.optional(),
+  /** A journey this moment animates. */
+  journey: Id.optional(),
+  tier: z.enum(['diorama', 'card']).default('card'),
+  cast: z.array(Id).default([]),
+  props: z.array(Id).default([]),
+  /** Diorama elements for this beat, offsets from the stage anchor. */
+  elements: z.array(Element).default([]),
+  /** Lighting cue for the world while this moment is current. */
+  lighting: z.enum(['day', 'dusk', 'night', 'storm', 'darkness', 'glory', 'night-light']).default('day'),
+});
+
+export const ChronicleCard = z.strictObject({
+  ...StepBase,
+  kind: z.literal('card').default('card'),
+  /** Where the camera frames the card: a region, a location, or a point. Omit for a globe-wide card. */
+  region: Id.optional(),
+  location: Id.optional(),
+  focus: LatLon.optional(),
+  /** Placeholder cards (the coda) are shown but marked as not yet written. */
+  placeholder: z.boolean().default(false),
+});
+
+// ---------------------------------------------------------------- journeys, teachings, portals
+
 export const Journey = z.strictObject({
-  ...common,
-  travelers: z.array(Id).min(1),
-  vehicle: Id.optional(),
+  ...named,
+  /** The step that tells this journey. */
+  moment: Id.optional(),
+  travelers: z.array(Id).default([]),
+  /** Who travels, in words, when they are a people rather than named characters. */
+  party: z.string().optional(),
+  vehicle: z.enum(['foot', 'ship', 'barges', 'army']).default('foot'),
   path: z.enum(['greatCircle', 'spline']).default('spline'),
+  /** The route fades out after its last waypoint (Hagoth's ships: destination unknown). */
+  fadesOut: z.boolean().default(false),
   waypoints: z
     .array(
       z.strictObject({
+        /** A location id or a lat/lon. */
         at: z.union([Id, LatLon]),
-        year: z.number().int(),
+        year: Year,
+        /** Fraction of the year, for several waypoints in one year (0..1). */
+        t: z.number().min(0).max(1).default(0),
         ref: Ref.optional(),
       }),
     )
     .min(2),
 });
 
-export const ElementTarget = z.strictObject({
-  type: z.enum(['location', 'character', 'object', 'prop']),
-  id: z.string(), // for type "prop", a kit-piece id (e.g. "kit/tent"); otherwise an entity id
-});
-
-export const Scene = z.strictObject({
+export const Teaching = z.strictObject({
   id: Id,
   title: z.string(),
-  anchor: LatLon,
-  radiusKm: z.number().positive(),
-  range: TimeRange,
-  camera: z.strictObject({
-    distance: z.number().positive(),
-    tilt: z.number().min(0).max(90).default(45),
-    heading: z.number().default(0),
-  }),
-  terrainPatch: z.string().optional(),
-  elements: z.array(
-    z.strictObject({
-      id: Id,
-      target: ElementTarget,
-      offset: z.tuple([z.number(), z.number()]), // meters east, north of anchor
-      rotation: z.number().default(0),
-      scale: z.number().positive().default(1),
-      pose: z.string().optional(),
-      range: TimeRange.optional(),
-      appearance: Appearance.optional(),
-      count: z.number().int().positive().optional(), // >1 = instanced crowd/army
-    }),
-  ),
+  speakers: z.array(Id).min(1),
+  audience: z.string(),
+  moment: Id,
+  /** Level 1: one or two sentences. */
+  summary: z.string().default(''),
+  /** Level 2: 3–5 hand-picked verses. */
+  keyVerses: z.array(Ref).default([]),
+  /** Level 3: the full text. */
+  refs: z.array(Ref).min(1),
+  themes: z.array(z.string()).default([]),
+  /** Points to Christ: shown with a small mark in the teaching library. */
+  testifiesOfChrist: z.boolean().default(false),
+});
+
+export const VisionPortal = z.strictObject({
+  id: Id,
+  title: z.string(),
+  frameMoment: Id,
+  /** The portal world the loader builds (src/portal/worlds). */
+  world: z.string(),
+  summary: z.string().default(''),
+  symbols: z.array(z.strictObject({ label: z.string(), meaning: z.string(), refs: z.array(Ref).min(1) })).default([]),
+  refs: z.array(Ref).min(1),
 });
 
 export type EraT = z.infer<typeof Era>;
+export type RegionT = z.infer<typeof Region>;
 export type LocationT = z.infer<typeof Location>;
 export type CharacterT = z.infer<typeof Character>;
 export type ArtifactT = z.infer<typeof Artifact>;
-export type EventT = z.infer<typeof Event>;
+export type RecordT = z.infer<typeof Record>;
+export type AppearanceT = z.infer<typeof Appearance>;
+export type ElementT = z.infer<typeof Element>;
+export type StageT = z.infer<typeof Stage>;
+export type MomentT = z.infer<typeof Moment>;
+export type ChronicleCardT = z.infer<typeof ChronicleCard>;
 export type JourneyT = z.infer<typeof Journey>;
-export type SceneT = z.infer<typeof Scene>;
+export type TeachingT = z.infer<typeof Teaching>;
+export type VisionPortalT = z.infer<typeof VisionPortal>;

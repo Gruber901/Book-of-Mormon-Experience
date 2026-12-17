@@ -62,7 +62,7 @@ Content is YAML in `content/`, one file per entity. A build step validates every
 
 ```ts
 // Shared
-type Year = number;                // astronomical year: 600 BC = -599 (stored), shown as "600 BC"
+type Year = number;                // stored as written: 600 BC = -600, AD 34 = 34, no year 0 (src/data/time.ts)
 type TimeRange = { from: Year; to: Year; approx?: boolean; textDate?: string }
                                    // textDate: "in the 19th year of the reign of the judges"
 type ScriptureRef = string;        // canonical: "1ne.3.7-15", "alma.53.18-22", "ether.6.4-12"

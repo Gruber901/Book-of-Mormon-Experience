@@ -1,0 +1,9 @@
+id: jerusalem
+name: Jerusalem
+location: jerusalem
+region: arabia
+terrain: hills
+radius: 700
+states:
+  - { range: { from: -620, to: -587 }, appearance: city, refs: [1ne.1.4] }
+summary: The holy city in the first year of Zedekiah, where Lehi prophesies and Laban keeps the plates of brass.
