@@ -1,0 +1,7 @@
+id: ammon
+name: Ammon
+group: nephite
+roles: [ missionary ]
+parents: [ mosiah-2 ]
+summary: A son of Mosiah who serves King Lamoni and brings thousands of Lamanites to Christ. "In his strength I can do all things."
+refs: [ mosiah.27.34, alma.17-19, alma.26.12 ]

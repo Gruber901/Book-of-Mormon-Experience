@@ -1,0 +1,7 @@
+id: amaron
+name: Amaron
+group: nephite
+roles: [ record-keeper ]
+parents: [ omni ]
+summary: Omni's son, who records the destruction of the wicked Nephites.
+refs: [ omni.1.4-8 ]

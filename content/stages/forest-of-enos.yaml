@@ -1,0 +1,10 @@
+id: forest-of-enos
+name: Forest near Nephi
+location: forest-of-enos
+region: land-of-nephi
+terrain: forest
+radius: 500
+summary: A forest where Enos hunted and prayed.
+states:
+  - range: { from: -500, to: -500 }
+    appearance: wild

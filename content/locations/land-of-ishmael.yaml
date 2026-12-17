@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: land-of-ishmael
+name: Land of Ishmael
+kind: land
+position: { lat: 3.55, lon: -90.8 }
+region: land-of-nephi
+labelRank: 2
+interpreted: true
+summary: King Lamoni's land, with the waters of Sebus.
+refs: [ alma.17.19 ]

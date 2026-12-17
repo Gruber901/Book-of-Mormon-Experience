@@ -1,0 +1,8 @@
+id: great-tower
+name: The Great Tower
+kind: tower
+position: { lat: 32.54, lon: 44.42 }
+region: mesopotamia
+labelRank: 2
+summary: The tower where the Lord confounded the language of the people.
+refs: [ ether.1.33 ]

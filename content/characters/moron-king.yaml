@@ -1,0 +1,7 @@
+id: moron-king
+name: Moron (the king)
+group: jaredite
+roles: [ king ]
+parents: [ ethem ]
+summary: Son of Ethem, who loses and regains his kingdom.
+refs: [ ether.1.8, ether.11.14-18 ]

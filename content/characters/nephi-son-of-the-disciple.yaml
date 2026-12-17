@@ -1,0 +1,7 @@
+id: nephi-son-of-the-disciple
+name: Nephi
+group: nephite
+roles: [ record-keeper ]
+parents: [ nephi-son-of-nephi ]
+summary: Son of the disciple Nephi, who keeps the record in the era of peace.
+refs: [ 4ne.1.19 ]

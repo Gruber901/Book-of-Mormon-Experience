@@ -1,0 +1,12 @@
+id: m2-the-retreat
+step: M2
+title: Mormon leads the armies; the retreat north
+era: mormon-moroni
+year: 327
+until: 346
+textDate: in my sixteenth year
+focus: { lat: 11.5, lon: -90.2 }
+journey: mormons-retreat
+cast: [ mormon ]
+summary: At sixteen Mormon leads the Nephite armies, but the people's sorrow is not unto repentance. City by city they retreat northward, from Angola and David to Joshua, Jashon and Shem.
+refs: [ morm.2.1-27 ]

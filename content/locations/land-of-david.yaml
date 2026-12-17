@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: land-of-david
+name: Land of David
+kind: land
+position: { lat: 10.2, lon: -90.6 }
+region: land-of-zarahemla
+labelRank: 3
+interpreted: true
+summary: A land the Nephites retreated through.
+refs: [ morm.2.5 ]

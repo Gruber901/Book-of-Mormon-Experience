@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: moron
+name: Moron
+kind: land
+position: { lat: 13.85, lon: -90.45 }
+region: land-northward
+labelRank: 2
+interpreted: true
+summary: The Jaredite king's land, near what the Nephites called Desolation.
+refs: [ ether.7.6 ]

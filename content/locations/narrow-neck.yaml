@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: narrow-neck
+name: The Narrow Neck
+kind: pass
+position: { lat: 12.3, lon: -89.55 }
+region: bountiful-and-the-neck
+labelRank: 1
+interpreted: true
+summary: A narrow neck of land, a day and a half's journey across, between Bountiful and Desolation; the narrow pass leads through it.
+refs: [ alma.22.32, alma.50.34, ether.10.20 ]

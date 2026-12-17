@@ -1,0 +1,7 @@
+id: levi
+name: Levi
+group: jaredite
+roles: [ king ]
+parents: [ kim ]
+summary: Son of Kim, who regains the kingdom and does right.
+refs: [ ether.1.21, ether.10.14-16 ]

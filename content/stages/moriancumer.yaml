@@ -1,0 +1,11 @@
+id: moriancumer
+name: Moriancumer
+location: moriancumer
+region: mesopotamia
+terrain: coast
+radius: 700
+summary: The Jaredite camp on the shore of the great sea.
+states:
+  - range: { from: -2200, to: -2200 }
+    appearance: tents
+    note: Tents and barges on the shore

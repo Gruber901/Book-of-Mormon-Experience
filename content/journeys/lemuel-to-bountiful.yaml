@@ -1,0 +1,19 @@
+id: lemuel-to-bountiful
+name: Across the wilderness to Bountiful
+moment: n6-the-liahona
+travelers: [ lehi, sariah, nephi, laman, lemuel, sam, ishmael, zoram ]
+party: Lehi's and Ishmael's households
+vehicle: foot
+refs: [ 1ne.16.13-17.6 ]
+waypoints:
+  - { at: valley-of-lemuel, year: -597, ref: 1ne.16.12 }
+  - { at: shazer, year: -597, t: 0.2, ref: 1ne.16.13 }
+  - { at: mountain-camp, year: -596, ref: 1ne.16.17 }
+  - at: { lat: 20.5, lon: 42 }
+    year: -596
+    t: 0.6
+  - { at: nahom, year: -595, ref: 1ne.16.34 }
+  - at: { lat: 17.6, lon: 49.5 }
+    year: -594
+    ref: 1ne.17.1
+  - { at: old-world-bountiful, year: -592, ref: 1ne.17.5 }

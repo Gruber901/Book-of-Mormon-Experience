@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: middoni
+name: Middoni
+kind: land
+position: { lat: 3.3, lon: -90.25 }
+region: land-of-nephi
+labelRank: 3
+interpreted: true
+summary: Where Aaron and his brothers were imprisoned.
+refs: [ alma.20.2 ]

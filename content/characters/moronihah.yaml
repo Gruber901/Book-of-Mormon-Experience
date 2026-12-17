@@ -1,0 +1,7 @@
+id: moronihah
+name: Moronihah
+group: nephite
+roles: [ captain ]
+parents: [ captain-moroni ]
+summary: Captain Moroni's son, who leads the Nephite armies after him.
+refs: [ alma.62.43, hel.1.33, hel.4.14-17 ]

@@ -1,0 +1,9 @@
+id: mormon
+name: Mormon
+group: nephite
+lifespan: { from: 311, to: 385, approx: true }
+roles: [ prophet, record-keeper, captain ]
+parents: [ mormon-elder ]
+lineageNote: A descendant of Nephi (Morm 1:5) and a pure descendant of Lehi (3 Ne 5:20).
+summary: Prophet, general and abridger of the record. "I am a disciple of Jesus Christ, the Son of God."
+refs: [ morm.1.1-5, morm.1.15, wom.1.1-11, 3ne.5.13 ]

@@ -1,0 +1,10 @@
+id: city-of-nephihah
+name: City of Nephihah
+location: city-of-nephihah
+region: land-of-zarahemla
+terrain: coast
+radius: 700
+summary: A city built by Moroni, retaken by night.
+states:
+  - range: { from: -72, to: -61 }
+    appearance: fortified

@@ -1,6 +1,10 @@
 id: lehi
 name: Lehi
 group: israelite
-lifespan: { from: -650, to: -570, approx: true }
-summary: A prophet in Jerusalem who leads his family into the wilderness.
-refs: [1ne.1.4-20, 1ne.2.1-4]
+lifespan: { from: -650, to: -588, approx: true }
+roles: [ prophet ]
+spouses: [ sariah ]
+lineageNote: A descendant of Joseph who was sold into Egypt (1 Ne 5:14), through Manasseh (Alma 10:3).
+unnamedChildren: daughters (2 Ne 5:6)
+summary: A prophet in Jerusalem who sees God on His throne, testifies of the coming Messiah, and leads his family into the wilderness to a promised land.
+refs: [ 1ne.1.4-20, 1ne.2.1-4, 2ne.4.12 ]

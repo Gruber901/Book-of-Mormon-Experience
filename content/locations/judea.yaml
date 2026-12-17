@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: judea
+name: Judea
+kind: city
+position: { lat: 7.3, lon: -90.85 }
+region: land-of-zarahemla
+labelRank: 3
+interpreted: true
+summary: A city on the south-west frontier, held by Antipus and Helaman.
+refs: [ alma.56.9 ]

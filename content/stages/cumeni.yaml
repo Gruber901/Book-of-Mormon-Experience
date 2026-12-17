@@ -1,0 +1,10 @@
+id: cumeni
+name: Cumeni
+location: cumeni
+region: land-of-zarahemla
+terrain: jungle
+radius: 800
+summary: A city on the south-west frontier.
+states:
+  - range: { from: -66, to: -62 }
+    appearance: fortified

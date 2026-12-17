@@ -1,0 +1,14 @@
+id: limhis-explorers
+name: Limhi's forty-three explorers
+moment: z5-the-explorers
+party: Forty-three of Limhi's people
+vehicle: foot
+refs: [ mosiah.8.7-9, mosiah.21.25-27 ]
+waypoints:
+  - { at: city-of-nephi, year: -123 }
+  - { at: narrow-strip-of-wilderness, year: -123, t: 0.2 }
+  - { at: land-bountiful, year: -123, t: 0.5 }
+  - { at: narrow-neck, year: -123, t: 0.6 }
+  - { at: hill-ramah, year: -122, ref: mosiah.8.8 }
+  - { at: narrow-neck, year: -122, t: 0.3 }
+  - { at: city-of-nephi, year: -122, t: 0.7, ref: mosiah.8.9 }

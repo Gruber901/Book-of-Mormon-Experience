@@ -1,0 +1,10 @@
+id: hill-amnihu
+name: Hill Amnihu and the Sidon
+location: hill-amnihu
+region: land-of-zarahemla
+terrain: valley
+radius: 800
+summary: A hill east of the Sidon where the Amlicite war began.
+states:
+  - range: { from: -87, to: -87 }
+    appearance: camp

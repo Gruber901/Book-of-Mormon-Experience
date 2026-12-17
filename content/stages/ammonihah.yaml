@@ -1,0 +1,18 @@
+id: ammonihah
+name: Ammonihah
+location: ammonihah
+region: land-of-zarahemla
+terrain: hills
+radius: 800
+summary: A proud city three days north of Melek.
+states:
+  - range: { from: -91, to: -82 }
+    appearance: city
+  - range: { from: -81, to: -73 }
+    appearance: ruins
+    note: The Desolation of Nehors
+    refs: [ alma.16.11 ]
+  - range: { from: -72, to: -60 }
+    appearance: fortified
+    note: Rebuilt and fortified
+    refs: [ alma.49.3-4 ]

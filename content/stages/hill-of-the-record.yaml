@@ -1,0 +1,10 @@
+id: hill-of-the-record
+name: A Hill in the Land Northward
+location: hill-of-the-record
+region: land-northward
+terrain: hills
+radius: 500
+summary: Where Moroni sealed up the record. The text does not name the place.
+states:
+  - range: { from: 421, to: 421 }
+    appearance: wild

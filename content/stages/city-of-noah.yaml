@@ -1,0 +1,14 @@
+id: city-of-noah
+name: City of Noah
+location: city-of-noah
+region: land-of-zarahemla
+terrain: hills
+radius: 700
+summary: A city made strong by Moroni.
+states:
+  - range: { from: -91, to: -74 }
+    appearance: city
+  - range: { from: -73, to: -60 }
+    appearance: fortified
+    note: Banks of earth and a ditch
+    refs: [ alma.49.18-22 ]

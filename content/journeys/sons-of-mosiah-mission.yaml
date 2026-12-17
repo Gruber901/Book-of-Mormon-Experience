@@ -1,0 +1,13 @@
+id: sons-of-mosiah-mission
+name: The sons of Mosiah go to the Lamanites
+moment: a6-ammon-and-lamoni
+travelers: [ ammon, aaron, omner, himni ]
+vehicle: foot
+refs: [ alma.17.6-13 ]
+waypoints:
+  - { at: zarahemla, year: -91, ref: alma.17.6 }
+  - { at: manti, year: -91, t: 0.1 }
+  - { at: narrow-strip-of-wilderness, year: -91, t: 0.2 }
+  - { at: land-of-ishmael, year: -91, t: 0.4, ref: alma.17.19 }
+  - { at: middoni, year: -90, ref: alma.20.2 }
+  - { at: city-of-nephi, year: -90, t: 0.5, ref: alma.22.1 }

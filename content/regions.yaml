@@ -1,3 +1,37 @@
-# The zoom tier between the globe and a stage (storyboard §2). viewKm = camera height when framed.
-- { id: arabia, name: Arabia and the Land of Jerusalem, world: old, center: { lat: 24, lon: 42 }, viewKm: 2600 }
-- { id: mesopotamia, name: Mesopotamia, world: old, center: { lat: 33, lon: 48 }, viewKm: 2200 }
+# The zoom tier between the globe and a stage (storyboard §2). viewKm = camera height when the region is framed.
+- id: mesopotamia
+  name: Mesopotamia and the Way to the Sea
+  world: old
+  center: { lat: 30, lon: 52 }
+  viewKm: 3200
+  summary: The great tower, the valley of Nimrod, and the Jaredites' road to the sea.
+- id: arabia
+  name: Jerusalem and Arabia
+  world: old
+  center: { lat: 24, lon: 42 }
+  viewKm: 2800
+  summary: Lehi's family travels from Jerusalem down the Red Sea and across Arabia to Bountiful.
+- id: land-of-nephi
+  name: Land of Nephi
+  world: new
+  center: { lat: 3.8, lon: -90.2 }
+  viewKm: 900
+  summary: "The highlands south of the narrow strip of wilderness: the city of Nephi, later the Lamanite homeland."
+- id: land-of-zarahemla
+  name: Land of Zarahemla
+  world: new
+  center: { lat: 8.6, lon: -89.6 }
+  viewKm: 900
+  summary: The Nephite heartland along the river Sidon, between the narrow strip of wilderness and Bountiful.
+- id: bountiful-and-the-neck
+  name: Bountiful and the Narrow Neck
+  world: new
+  center: { lat: 12, lon: -89.2 }
+  viewKm: 500
+  summary: Where the land southward meets the land northward by a narrow neck between the seas.
+- id: land-northward
+  name: Land Northward
+  world: new
+  center: { lat: 16, lon: -89 }
+  viewKm: 1100
+  summary: The old Jaredite kingdoms, later the Nephites' last refuge.

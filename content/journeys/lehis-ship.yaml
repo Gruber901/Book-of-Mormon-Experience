@@ -1,0 +1,25 @@
+id: lehis-ship
+name: The voyage to the promised land
+moment: n10-the-crossing
+travelers: [ lehi, sariah, nephi, laman, lemuel, sam, jacob, joseph, zoram ]
+vehicle: ship
+path: greatCircle
+refs: [ 1ne.18.8-23 ]
+waypoints:
+  - { at: old-world-bountiful, year: -590, ref: 1ne.18.8 }
+  - at: { lat: 8, lon: 75 }
+    year: -590
+    t: 0.2
+  - at: { lat: -4, lon: 105 }
+    year: -590
+    t: 0.4
+  - at: { lat: -8, lon: 150 }
+    year: -590
+    t: 0.6
+    ref: 1ne.18.13
+  - at: { lat: -4, lon: -160 }
+    year: -590
+    t: 0.8
+  - at: { lat: 1, lon: -115 }
+    year: -589
+  - { at: land-of-first-inheritance, year: -589, t: 0.1, ref: 1ne.18.23 }

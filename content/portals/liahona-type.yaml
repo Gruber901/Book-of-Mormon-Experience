@@ -1,0 +1,16 @@
+id: liahona-type
+title: The Liahona as a type
+frameMoment: a12-almas-counsel
+world: liahona
+summary: The compass that worked by faith, a type of the words of Christ leading to a far better land.
+refs: [ alma.37.38-47 ]
+symbols:
+  - label: The compass
+    meaning: It worked according to their faith, and failed when they were slothful.
+    refs: [ alma.37.40-41 ]
+  - label: The words of Christ
+    meaning: As the Liahona pointed the way, the words of Christ lead to eternal bliss.
+    refs: [ alma.37.44-45 ]
+  - label: The far better land
+    meaning: '"Look to God and live."'
+    refs: [ alma.37.45-47 ]

@@ -1,0 +1,7 @@
+id: enos
+name: Enos
+group: nephite
+roles: [ prophet, record-keeper ]
+parents: [ jacob ]
+summary: Jacob's son, who prays all day and into the night and is forgiven "because of thy faith in Christ."
+refs: [ enos.1.1-8, jacob.7.27 ]

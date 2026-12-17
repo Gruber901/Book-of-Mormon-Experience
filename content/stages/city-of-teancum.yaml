@@ -1,0 +1,12 @@
+id: city-of-teancum
+name: City of Teancum
+location: city-of-teancum
+region: land-northward
+terrain: coast
+radius: 800
+summary: A coastal city near Desolation, held and lost.
+states:
+  - range: { from: 350, to: 380 }
+    appearance: fortified
+  - range: { from: 381, to: 421 }
+    appearance: burned

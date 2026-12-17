@@ -1,0 +1,12 @@
+id: old-world-bountiful
+name: Bountiful by the Sea
+location: old-world-bountiful
+region: arabia
+terrain: coast
+radius: 700
+summary: A green coast with much fruit and wild honey, where the ship was built.
+states:
+  - range: { from: -592, to: -590 }
+    appearance: camp
+    note: Tents and the ship on the shore
+    refs: [ 1ne.17.5-8 ]

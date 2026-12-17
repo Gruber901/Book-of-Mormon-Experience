@@ -1,0 +1,86 @@
+id: large-plates
+name: The Large Plates of Nephi
+object: sacred-records
+thread: large-plates
+summary: The fuller history of the kings, wars and the church, abridged by Mormon. With the other records they pass from keeper to keeper until Moroni.
+refs: [ 1ne.19.1-4, jarom.1.14, wom.1.10-11, morm.6.6 ]
+handoffs:
+  - to: nephi
+    year: -589
+    approx: true
+    place: land-of-first-inheritance
+    how: Begun in the promised land
+    refs: [ 1ne.19.1-4 ]
+  - to: king-benjamin
+    year: -130
+    approx: true
+    place: zarahemla
+    how: Handed down by the kings
+    refs: [ wom.1.10-11 ]
+  - to: mosiah-2
+    year: -124
+    place: zarahemla
+    refs: [ mosiah.1.16 ]
+  - to: alma-the-younger
+    year: -92
+    place: zarahemla
+    refs: [ mosiah.28.20 ]
+  - to: helaman
+    year: -74
+    place: zarahemla
+    refs: [ alma.37.1-2, alma.45.2 ]
+  - to: shiblon
+    year: -56
+    place: zarahemla
+    refs: [ alma.63.1 ]
+  - to: helaman-son-of-helaman
+    year: -53
+    place: zarahemla
+    refs: [ alma.63.11 ]
+  - to: nephi-son-of-helaman
+    year: -39
+    approx: true
+    place: zarahemla
+    refs: [ hel.3.37 ]
+  - to: nephi-son-of-nephi
+    year: 1
+    place: zarahemla
+    refs: [ 3ne.1.2 ]
+  - to: nephi-son-of-the-disciple
+    year: 35
+    approx: true
+    place: zarahemla
+    refs: [ 4ne.1.19 ]
+  - to: amos
+    year: 110
+    place: zarahemla
+    refs: [ 4ne.1.19-20 ]
+  - to: amos-son-of-amos
+    year: 194
+    place: zarahemla
+    refs: [ 4ne.1.21 ]
+  - to: ammaron
+    year: 305
+    place: zarahemla
+    refs: [ 4ne.1.47 ]
+  - to: ammaron
+    year: 320
+    place: hill-shim
+    how: Hidden up unto the Lord in the hill Shim
+    refs: [ 4ne.1.48-49, morm.1.3 ]
+  - to: mormon
+    year: 345
+    approx: true
+    place: hill-shim
+    how: Mormon takes the plates of Nephi from the hill
+    refs: [ morm.1.2-4, morm.2.17-18 ]
+  - to: mormon
+    year: 375
+    place: hill-shim
+    how: Mormon takes up all the records
+    refs: [ morm.4.23 ]
+  - to: moroni
+    year: 385
+    place: hill-ramah
+    how: The rest hidden in Cumorah; a few plates given to Moroni
+    refs: [ morm.6.6 ]

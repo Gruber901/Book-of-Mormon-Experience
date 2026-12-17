@@ -1,0 +1,7 @@
+id: chemish
+name: Chemish
+group: nephite
+roles: [ record-keeper ]
+parents: [ omni ]
+summary: Amaron's brother, who receives the plates.
+refs: [ omni.1.8-9 ]

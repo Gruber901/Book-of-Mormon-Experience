@@ -1,0 +1,15 @@
+id: mosiah-to-zarahemla
+name: Mosiah leads his people to Zarahemla
+moment: s10-mosiah-to-zarahemla
+travelers: [ mosiah-1 ]
+party: All who would hearken to the voice of the Lord
+vehicle: foot
+refs: [ omni.1.12-13 ]
+waypoints:
+  - { at: city-of-nephi, year: -200 }
+  - at: { lat: 5.2, lon: -89.7 }
+    year: -200
+    t: 0.15
+  - { at: narrow-strip-of-wilderness, year: -200, t: 0.3 }
+  - { at: manti, year: -200, t: 0.4 }
+  - { at: zarahemla, year: -200, t: 0.6, ref: omni.1.13 }

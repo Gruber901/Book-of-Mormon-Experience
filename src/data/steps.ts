@@ -62,9 +62,11 @@ export function roughYears(n: number): string {
 
 /** Banners only for jumps a reader would notice; small forward steps are just the story moving on. */
 export const FORWARD_JUMP_YEARS = 50;
+/** A one-year step back is just two threads of the same season; it gets a banner only if the step authors one. */
+export const MIN_FLASHBACK_YEARS = 2;
 
 /**
- * Walks reading order and labels every jump back in time ("Flashback: 80 years earlier") and every big jump
+ * Walks reading order and labels every jump back in time of 2+ years ("Flashback: 80 years earlier") and every big jump
  * forward ("Forward about 500 years"). Returns step id → banner text, for the step you arrive at.
  */
 export function flashbackBanners(stepsInReadingOrder: readonly StepLike[]): Map<string, string> {
@@ -74,7 +76,7 @@ export function flashbackBanners(stepsInReadingOrder: readonly StepLike[]): Map<
     const cur = stepsInReadingOrder[i];
     const d = yearsBetween(prev.year, cur.year);
     let text: string | null = null;
-    if (d < 0) text = `Flashback: ${roughYears(-d)} earlier`;
+    if (d < 0 && (-d >= MIN_FLASHBACK_YEARS || cur.flashback)) text = `Flashback: ${roughYears(-d)} earlier`;
     else if (d >= FORWARD_JUMP_YEARS) text = `Forward ${roughYears(d)}`;
     if (text) out.set(cur.id, cur.flashback ?? `${text}: ${cur.title}`);
   }

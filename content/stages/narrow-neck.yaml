@@ -1,0 +1,10 @@
+id: narrow-neck
+name: The Narrow Pass
+location: narrow-neck
+region: bountiful-and-the-neck
+terrain: coast
+radius: 900
+summary: The narrow pass through the neck of land between Bountiful and Desolation.
+states:
+  - range: { from: -2200, to: 421 }
+    appearance: wild

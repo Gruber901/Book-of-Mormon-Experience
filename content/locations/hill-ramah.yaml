@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: hill-ramah
+name: Hill Ramah (Cumorah)
+kind: hill
+position: { lat: 17.25, lon: -87.95 }
+region: land-northward
+labelRank: 1
+interpreted: true
+summary: "A hill by the waters of Ripliancum: Ramah to the Jaredites, Cumorah to the Nephites. Both peoples ended their wars there."
+refs: [ ether.15.11, morm.6.2 ]

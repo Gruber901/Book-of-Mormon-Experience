@@ -1,0 +1,7 @@
+id: moroni
+name: Moroni
+group: nephite
+roles: [ prophet, record-keeper, captain ]
+parents: [ mormon ]
+summary: Mormon's son, the last Nephite prophet, who finishes the record, abridges Ether, and seals it up.
+refs: [ morm.6.6, morm.8.1-5, moro.10.32-34 ]

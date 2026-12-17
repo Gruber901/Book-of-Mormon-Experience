@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: old-world-bountiful
+name: Bountiful (Old World)
+kind: coast
+position: { lat: 17, lon: 54.6 }
+region: arabia
+labelRank: 2
+interpreted: true
+summary: A land of much fruit and wild honey by the sea Irreantum, where Nephi built the ship.
+refs: [ 1ne.17.5-6 ]

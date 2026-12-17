@@ -2,7 +2,7 @@
 # Years: negative = BC, positive = AD, no year 0. `mood` is the era lighting hook (golden / cool).
 - { id: jaredites, name: Jaredites, range: { from: -2200, to: -590, approx: true }, color: "#8a6d9e" }
 - { id: lehi-nephi, name: Lehi and Nephi, range: { from: -600, to: -589 }, color: "#c98b3a" }
-- { id: jacob-omni, name: Jacob to Omni, range: { from: -588, to: -201, approx: true }, color: "#b5a04a" }
+- { id: jacob-omni, name: Jacob to Omni, range: { from: -588, to: -200, approx: true }, color: "#b5a04a" }
 - { id: zeniff-mosiahs, name: Zeniff and the Mosiahs, range: { from: -200, to: -92, approx: true }, color: "#7f9e52" }
 - { id: judges, name: Reign of the Judges, range: { from: -91, to: -1 }, color: "#4f8f8a" }
 - { id: christ, name: Sign and Visit of Christ, range: { from: 1, to: 34 }, color: "#f2d27a", mood: golden }

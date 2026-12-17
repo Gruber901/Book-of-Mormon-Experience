@@ -1,0 +1,9 @@
+id: morianton-jaredite
+name: Morianton (the Jaredite king)
+group: jaredite
+roles: [ king ]
+descendsFrom:
+  id: riplakish
+  refs: [ ether.1.23 ]
+summary: A descendant of Riplakish, who reigns with justice toward the people.
+refs: [ ether.10.9-13 ]

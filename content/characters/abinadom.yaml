@@ -1,0 +1,7 @@
+id: abinadom
+name: Abinadom
+group: nephite
+roles: [ record-keeper ]
+parents: [ chemish ]
+summary: Chemish's son, who sees much war.
+refs: [ omni.1.10-11 ]

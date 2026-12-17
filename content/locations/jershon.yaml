@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: jershon
+name: Jershon
+kind: land
+position: { lat: 8.6, lon: -87.45 }
+region: land-of-zarahemla
+labelRank: 2
+interpreted: true
+summary: A land on the east by the sea, given to the Anti-Nephi-Lehies.
+refs: [ alma.27.22 ]

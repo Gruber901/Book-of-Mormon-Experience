@@ -1,0 +1,12 @@
+id: return-for-the-plates
+name: The brothers return for the plates
+moment: n3-plates-of-brass
+travelers: [ nephi, laman, lemuel, sam ]
+vehicle: foot
+refs: [ 1ne.3.9, 1ne.4.38, 1ne.5.1 ]
+waypoints:
+  - { at: valley-of-lemuel, year: -599, ref: 1ne.3.9 }
+  - { at: judean-wilderness, year: -599, t: 0.1 }
+  - { at: jerusalem, year: -599, t: 0.2, ref: 1ne.3.9 }
+  - { at: judean-wilderness, year: -599, t: 0.35 }
+  - { at: valley-of-lemuel, year: -599, t: 0.45, ref: 1ne.5.1 }

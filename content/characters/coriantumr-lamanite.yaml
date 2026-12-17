@@ -1,0 +1,9 @@
+id: coriantumr-lamanite
+name: Coriantumr (the dissenter)
+group: lamanite
+roles: [ captain ]
+descendsFrom:
+  id: zarahemla-king
+  refs: [ hel.1.15 ]
+summary: A Nephite dissenter and descendant of Zarahemla who leads a Lamanite army into Zarahemla.
+refs: [ hel.1.15-30 ]

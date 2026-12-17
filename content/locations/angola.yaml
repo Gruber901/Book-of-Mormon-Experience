@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: angola
+name: Angola
+kind: city
+position: { lat: 9.6, lon: -90.1 }
+region: land-of-zarahemla
+labelRank: 3
+interpreted: true
+summary: A city the Nephites fortified and lost in Mormon's first war.
+refs: [ morm.2.4 ]

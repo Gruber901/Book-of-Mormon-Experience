@@ -1,0 +1,7 @@
+id: kib
+name: Kib
+group: jaredite
+roles: [ king ]
+parents: [ orihah ]
+summary: Son of Orihah, taken captive by his son Corihor.
+refs: [ ether.1.31, ether.7.3-7 ]

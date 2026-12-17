@@ -1,0 +1,10 @@
+id: nahom
+name: Nahom
+location: nahom
+region: arabia
+terrain: desert
+radius: 500
+summary: The place where Ishmael was buried.
+states:
+  - range: { from: -595, to: -595 }
+    appearance: tents

@@ -1,0 +1,7 @@
+id: shiblon
+name: Shiblon
+group: nephite
+roles: [ record-keeper ]
+parents: [ alma-the-younger ]
+summary: Alma's son, faithful in Antionum, who keeps the records after Helaman.
+refs: [ alma.38.1-15, alma.63.1-2 ]

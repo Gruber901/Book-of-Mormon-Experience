@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: city-of-omner
+name: City of Omner
+kind: city
+position: { lat: 9.6, lon: -87.4 }
+region: land-of-zarahemla
+labelRank: 3
+interpreted: true
+summary: An east-coast city.
+refs: [ alma.51.26 ]

@@ -1,0 +1,15 @@
+id: land-of-first-inheritance
+name: Land of First Inheritance
+location: land-of-first-inheritance
+region: land-of-nephi
+terrain: coast
+radius: 700
+summary: The west seashore where Lehi's family first pitched their tents.
+states:
+  - range: { from: -589, to: -588 }
+    appearance: tents
+    note: Tents on the shore
+    refs: [ 1ne.18.23 ]
+  - range: { from: -587, to: 30 }
+    appearance: village
+    note: Lamanite settlement

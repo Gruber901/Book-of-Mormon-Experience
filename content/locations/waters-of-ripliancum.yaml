@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: waters-of-ripliancum
+name: Waters of Ripliancum
+kind: waters
+position: { lat: 17.75, lon: -87.45 }
+region: land-northward
+labelRank: 2
+interpreted: true
+summary: Waters whose name means "large, or to exceed all."
+refs: [ ether.15.8 ]

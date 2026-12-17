@@ -1,0 +1,12 @@
+id: valley-of-lemuel
+name: Valley of Lemuel
+location: valley-of-lemuel
+region: arabia
+terrain: valley
+radius: 600
+summary: Lehi's tents by the river Laman, which runs into the Red Sea.
+states:
+  - range: { from: -600, to: -597 }
+    appearance: tents
+    note: Lehi's camp by the river Laman
+    refs: [ 1ne.2.15 ]

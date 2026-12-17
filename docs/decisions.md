@@ -15,3 +15,20 @@ One line per notable decision, with the reason. Newest at the bottom of each sec
 - **Flashback banners** appear on every backward jump and on forward jumps of 50+ years, with rounded figures ("about 80 years"). A step can override the text with `flashback`. Reason: small forward steps are just the story moving on.
 - **Chapter coverage is a warning, not an error.** Reason: half-authored books should still build; the status doc tracks reaching zero.
 - **Moment elements ship in the stage bundle** (`public/data/stages/<stage>.json`), keyed by moment. Reason: zooming into a stage loads everything it can show in one request.
+
+## Content skeleton (Milestone 2)
+- **108 steps, not 107**: the storyboard's tables list 108 numbered steps (C5a–e and C7a–c expand C5 and C7). All are authored.
+- **Lehi's wilderness years follow the text, not the storyboard's rough years**: N6 597, N7 596, N8 595, N9 592 BC, because 1 Ne 17:4 says they sojourned eight years before reaching Bountiful.
+- **A6 starts in 91 BC** (Alma 17:6, "in the first year of the judges"), **A12 is 74 BC** (the eighteenth year, Alma 35:13–16), and **A16 is 73 BC** (Alma 49:1, eleventh month of the nineteenth year); the storyboard's years were approximate.
+- **Z9 (Helam) starts in 145 BC** and runs to 120 BC, so reading order shows the storyboard's "back again" flashback into Mosiah 23–24.
+- **Words of Mormon (S12) is dated AD 385** in the Mormon & Moroni era: it is Mormon writing after Cumorah. Reading order still places it between Omni and Mosiah, which gives the storyboard's "forward ~500 years, then back".
+- **Mormon's aside to the Gentiles (C8) is `undated`** and sits at AD 34 after the visit, where the text puts it.
+- **J4 also covers Ether 5**, so every chapter is referenced; X2 cites Ether 5 too.
+- **Coda cards (X1–X3) are placeholders** whose first ref is Moroni 10, so reading order keeps them at the very end. They are written once the user supplies the Joseph Smith source.
+- **Cumorah and Ramah are one stage (`hill-ramah`)**, with states for the Jaredite camp, the ruins, the Nephite gathering and the aftermath (Ether 15:11; Morm 6:2). Reason: the text identifies them, and Z5's explorers find the same battlefield.
+- **M7 is set on "a hill in the land northward"**: the text does not say where Moroni hid the plates, so the place is labelled as a storytelling choice.
+- **The whole Jaredite line of Ether 1:6–32 is in the data** as characters with parents (and `descendsFrom` where the text says "descendant of"), so the Jaredite ladder is derived, not drawn.
+- **Location ids that would clash with a character get a prefix** (`city-of-gideon`, `land-of-helam`, `land-of-amulon`), because entity ids are shared.
+- **One-year steps back get no flashback banner** unless the step authors one: they are two threads of the same season.
+- **Every quotation in content is checked word for word** against the verse text by `tools/check-quotes.ts`, which runs as part of `npm run build:content`.
+- **Lineage notes stay inside the text**: no traditions the Book of Mormon does not state (e.g. Ishmael's tribe).

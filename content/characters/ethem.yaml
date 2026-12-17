@@ -1,0 +1,7 @@
+id: ethem
+name: Ethem
+group: jaredite
+roles: [ king ]
+parents: [ ahah ]
+summary: Son of Ahah, in whose days many prophets come.
+refs: [ ether.1.9, ether.11.11-13 ]

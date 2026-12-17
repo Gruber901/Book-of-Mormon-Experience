@@ -1,0 +1,23 @@
+id: jaredite-barges
+name: The barges cross the great deep
+moment: j5-barges-cross
+travelers: [ jared, brother-of-jared ]
+party: Eight barges of Jaredites
+vehicle: barges
+path: greatCircle
+refs: [ ether.6.4-12 ]
+waypoints:
+  - { at: moriancumer, year: -2200, t: 0.8, ref: ether.6.4 }
+  - at: { lat: 4, lon: 95 }
+    year: -2200
+    t: 0.85
+  - at: { lat: -6, lon: 150 }
+    year: -2200
+    t: 0.9
+  - at: { lat: 4, lon: -150 }
+    year: -2200
+    t: 0.95
+  - at: { lat: 12, lon: -100 }
+    year: -2199
+    t: 0.1
+  - { at: moron, year: -2199, t: 0.15, ref: ether.6.12 }

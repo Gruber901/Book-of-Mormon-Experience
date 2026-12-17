@@ -1,0 +1,7 @@
+id: lib
+name: Lib
+group: jaredite
+roles: [ king ]
+parents: [ kish ]
+summary: Son of Kish, a great hunter in whose days the serpents are destroyed and a great city is built by the narrow neck.
+refs: [ ether.1.18, ether.10.18-28 ]

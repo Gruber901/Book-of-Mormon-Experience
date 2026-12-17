@@ -1,0 +1,7 @@
+id: himni
+name: Himni
+group: nephite
+roles: [ missionary ]
+parents: [ mosiah-2 ]
+summary: A son of Mosiah who goes with his brothers to the Lamanites.
+refs: [ mosiah.27.34 ]

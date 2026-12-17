@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: hill-shim
+name: Hill Shim
+kind: hill
+position: { lat: 15.15, lon: -89.1 }
+region: land-northward
+labelRank: 2
+interpreted: true
+summary: A hill in the land Antum where Ammaron hid the records.
+refs: [ morm.1.3, ether.9.3 ]

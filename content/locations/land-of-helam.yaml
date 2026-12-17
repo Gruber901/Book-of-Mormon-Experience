@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: land-of-helam
+name: Helam
+kind: city
+position: { lat: 5.45, lon: -88.35 }
+region: land-of-nephi
+labelRank: 2
+interpreted: true
+summary: The land of pure water eight days into the wilderness, where Alma's people built a city.
+refs: [ mosiah.23.3-5, mosiah.23.19-20 ]

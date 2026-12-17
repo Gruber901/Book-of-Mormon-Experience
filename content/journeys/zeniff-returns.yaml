@@ -1,0 +1,12 @@
+id: zeniff-returns
+name: Zeniff returns to the land of Nephi
+moment: z1-zeniff-returns
+travelers: [ zeniff ]
+party: Zeniff's colony
+vehicle: foot
+refs: [ omni.1.27-30, mosiah.9.1-4 ]
+waypoints:
+  - { at: zarahemla, year: -200, t: 0.7 }
+  - { at: manti, year: -200, t: 0.75 }
+  - { at: narrow-strip-of-wilderness, year: -200, t: 0.8 }
+  - { at: city-of-nephi, year: -199, ref: mosiah.9.6 }

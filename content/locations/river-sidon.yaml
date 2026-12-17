@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: river-sidon
+name: River Sidon
+kind: river
+position: { lat: 8, lon: -89.4 }
+region: land-of-zarahemla
+labelRank: 1
+interpreted: true
+summary: Rising in the south near Manti and flowing north past Zarahemla to the sea.
+refs: [ alma.16.6, alma.22.29 ]

@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: jashon
+name: Jashon
+kind: land
+position: { lat: 14.85, lon: -89.35 }
+region: land-northward
+labelRank: 3
+interpreted: true
+summary: A land near the place where Ammaron hid the records.
+refs: [ morm.2.17 ]

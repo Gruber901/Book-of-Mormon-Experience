@@ -1,0 +1,7 @@
+id: ahah
+name: Ahah
+group: jaredite
+roles: [ king ]
+parents: [ seth ]
+summary: Son of Seth, a wicked king.
+refs: [ ether.1.10, ether.11.10 ]

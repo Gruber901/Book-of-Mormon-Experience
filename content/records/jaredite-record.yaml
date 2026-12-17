@@ -1,0 +1,36 @@
+id: jaredite-record
+name: The Twenty-Four Plates
+object: jaredite-plates
+thread: jaredite-plates
+summary: Ether's record of the Jaredites, found by Limhi's explorers, translated by Mosiah, and abridged by Moroni as the book of Ether.
+refs: [ ether.15.33, mosiah.8.9, mosiah.28.11-19, ether.1.1-2 ]
+handoffs:
+  - to: ether
+    year: -590
+    approx: true
+    place: hill-ramah
+    how: Hidden so that the people of Limhi would find them
+    refs: [ ether.15.33 ]
+  - to: limhi
+    year: -122
+    approx: true
+    place: city-of-nephi
+    how: Found by forty-three explorers
+    refs: [ mosiah.8.9, mosiah.21.27 ]
+  - to: mosiah-2
+    year: -121
+    approx: true
+    place: zarahemla
+    how: Brought to Zarahemla
+    refs: [ mosiah.22.14 ]
+  - to: mosiah-2
+    year: -92
+    place: zarahemla
+    how: Translated with the interpreters
+    refs: [ mosiah.28.11-17 ]
+  - to: moroni
+    year: 400
+    approx: true
+    place: hill-of-the-record
+    how: Abridged by Moroni
+    refs: [ ether.1.1-2 ]

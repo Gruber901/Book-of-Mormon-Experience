@@ -1,0 +1,12 @@
+id: migration-northward
+name: Migration into the land northward
+moment: h3-migration-north
+party: An exceedingly great many of the Nephites
+vehicle: foot
+refs: [ hel.3.3-12 ]
+waypoints:
+  - { at: zarahemla, year: -46, ref: hel.3.3 }
+  - { at: land-bountiful, year: -46, t: 0.3 }
+  - { at: narrow-neck, year: -46, t: 0.4 }
+  - { at: desolation, year: -46, t: 0.6, ref: hel.3.6 }
+  - { at: hill-shim, year: -45 }

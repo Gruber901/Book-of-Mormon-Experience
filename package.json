@@ -10,7 +10,7 @@
     "test": "vitest run",
     "extract:pdf": "tsx tools/extract-pdf.ts",
     "parse:scripture": "tsx tools/parse-scripture.ts",
-    "build:content": "tsx tools/build-content.ts"
+    "build:content": "tsx tools/build-content.ts && tsx tools/check-quotes.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

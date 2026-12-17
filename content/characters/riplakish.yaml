@@ -1,0 +1,7 @@
+id: riplakish
+name: Riplakish
+group: jaredite
+roles: [ king ]
+parents: [ shez ]
+summary: Son of Shez, a wicked king who burdens the people with taxes.
+refs: [ ether.1.24, ether.10.5-8 ]

@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: nahom
+name: Nahom
+kind: camp
+position: { lat: 16, lon: 44.4 }
+region: arabia
+labelRank: 2
+interpreted: true
+summary: The place where Ishmael died and was buried.
+refs: [ 1ne.16.34 ]

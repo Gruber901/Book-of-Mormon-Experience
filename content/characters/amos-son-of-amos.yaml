@@ -1,0 +1,7 @@
+id: amos-son-of-amos
+name: Amos
+group: nephite
+roles: [ record-keeper ]
+parents: [ amos ]
+summary: Son of Amos, who keeps the record as division returns.
+refs: [ 4ne.1.21, 4ne.1.47 ]

@@ -122,6 +122,8 @@ for (const { item, file } of [...moments, ...cards]) {
   if (prev) errors.push(`${rel(file)}: step number ${item.step} is already used by ${prev}`);
   else stepNumbers.set(item.step, rel(file));
   need('era', item.era, file, 'era');
+  item.cast.forEach((id, i) => need('character', id, file, `cast.${i}`));
+  item.props.forEach((id, i) => need('object', id, file, `props.${i}`));
   if (item.until !== undefined && item.until < item.year) errors.push(`${rel(file)}: until is before year`);
   const era = eras.find((e) => e.id === item.era);
   if (era && (item.year < era.range.from || item.year > era.range.to) && !item.undated) {
@@ -170,8 +172,6 @@ for (const { item, file } of stages) {
 for (const { item, file } of moments) {
   need('stage', item.stage, file, 'stage');
   need('journey', item.journey, file, 'journey');
-  item.cast.forEach((id, i) => need('character', id, file, `cast.${i}`));
-  item.props.forEach((id, i) => need('object', id, file, `props.${i}`));
   if (!item.stage && !item.focus && !item.journey) errors.push(`${rel(file)}: a moment needs a stage, a focus or a journey`);
   if (item.tier === 'diorama' && !item.stage) errors.push(`${rel(file)}: a diorama moment needs a stage`);
   if (item.tier === 'card' && item.elements.length) warnings.push(`${rel(file)}: has elements but is tier "card", so they are not shown`);

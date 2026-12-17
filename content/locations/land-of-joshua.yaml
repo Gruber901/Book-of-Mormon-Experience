@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: land-of-joshua
+name: Land of Joshua
+kind: land
+position: { lat: 10.6, lon: -91.6 }
+region: land-of-zarahemla
+labelRank: 3
+interpreted: true
+summary: A land in the borders west by the seashore.
+refs: [ morm.2.6 ]

@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: west-sea-shipyard
+name: Hagoth's Shipyard
+kind: coast
+position: { lat: 12.05, lon: -90.2 }
+region: bountiful-and-the-neck
+labelRank: 3
+interpreted: true
+summary: On the borders of the land Bountiful by the land Desolation, by the narrow neck that led into the land northward.
+refs: [ alma.63.5 ]

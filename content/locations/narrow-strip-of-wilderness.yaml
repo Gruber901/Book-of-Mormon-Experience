@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: narrow-strip-of-wilderness
+name: Narrow Strip of Wilderness
+kind: wilderness
+position: { lat: 6.25, lon: -89.8 }
+region: land-of-zarahemla
+labelRank: 1
+interpreted: true
+summary: A narrow strip of wilderness from the east sea to the west sea, dividing the land of Nephi from Zarahemla.
+refs: [ alma.22.27 ]

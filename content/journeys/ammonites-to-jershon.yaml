@@ -1,0 +1,13 @@
+id: ammonites-to-jershon
+name: The Anti-Nephi-Lehies come to Jershon
+moment: a9-to-jershon
+travelers: [ ammon, anti-nephi-lehi ]
+party: The people of Anti-Nephi-Lehi
+vehicle: foot
+refs: [ alma.27.14-26 ]
+waypoints:
+  - { at: city-of-nephi, year: -77 }
+  - { at: narrow-strip-of-wilderness, year: -77, t: 0.2 }
+  - { at: manti, year: -77, t: 0.3 }
+  - { at: zarahemla, year: -77, t: 0.5, ref: alma.27.16 }
+  - { at: jershon, year: -77, t: 0.8, ref: alma.27.26 }

@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: shilom
+name: Shilom
+kind: land
+position: { lat: 4.55, lon: -89.6 }
+region: land-of-nephi
+labelRank: 3
+interpreted: true
+summary: A land beside Lehi-Nephi, with a hill north of it.
+refs: [ mosiah.7.5, mosiah.9.8 ]

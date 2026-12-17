@@ -1,0 +1,11 @@
+id: hill-shim
+name: Hill Shim
+location: hill-shim
+region: land-northward
+terrain: hills
+radius: 600
+summary: The hill in the land Antum where the records were hidden.
+states:
+  - range: { from: 320, to: 375 }
+    appearance: wild
+    note: The records hidden in the hill

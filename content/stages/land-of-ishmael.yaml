@@ -1,0 +1,10 @@
+id: land-of-ishmael
+name: Land of Ishmael
+location: land-of-ishmael
+region: land-of-nephi
+terrain: hills
+radius: 700
+summary: King Lamoni's land, with flocks watered at Sebus.
+states:
+  - range: { from: -91, to: -77 }
+    appearance: village

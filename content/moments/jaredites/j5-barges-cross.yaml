@@ -1,0 +1,13 @@
+id: j5-barges-cross
+step: J5
+title: The barges cross the sea
+era: jaredites
+year: -2200
+approx: true
+textDate: three hundred and forty and four days upon the water
+order: 4
+focus: { lat: 2, lon: 160 }
+journey: jaredite-barges
+props: [ jaredite-barges, sixteen-stones ]
+summary: With the shining stones in each vessel, the barges are driven by a furious wind for 344 days, often buried in the deep. The people sing praises to the Lord all the way, and no monster of the sea can break the barges.
+refs: [ ether.6.4-12 ]

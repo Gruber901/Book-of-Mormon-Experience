@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: valley-of-nimrod
+name: Valley of Nimrod
+kind: valley
+position: { lat: 36.4, lon: 43.3 }
+region: mesopotamia
+labelRank: 3
+interpreted: true
+summary: A valley northward of the tower, named after the mighty hunter.
+refs: [ ether.2.1 ]

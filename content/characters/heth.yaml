@@ -1,0 +1,7 @@
+id: heth
+name: Heth
+group: jaredite
+roles: [ king ]
+parents: [ com ]
+summary: Son of Com, in whose wicked reign a great famine comes.
+refs: [ ether.1.26, ether.9.26-29 ]

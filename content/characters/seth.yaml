@@ -1,0 +1,6 @@
+id: seth
+name: Seth
+group: jaredite
+parents: [ shiblon-jaredite ]
+summary: Son of Shiblon, who dwells in captivity.
+refs: [ ether.1.11, ether.11.9 ]

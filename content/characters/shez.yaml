@@ -1,0 +1,7 @@
+id: shez
+name: Shez
+group: jaredite
+roles: [ king ]
+parents: [ heth ]
+summary: Son of Heth, who remembers the destruction of his fathers and builds up a righteous kingdom.
+refs: [ ether.1.25, ether.10.1-2 ]

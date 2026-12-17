@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: libs-city
+name: Lib's City
+kind: city
+position: { lat: 12.95, lon: -89.15 }
+region: land-northward
+labelRank: 3
+interpreted: true
+summary: A great city Lib built by the narrow neck of land.
+refs: [ ether.10.20 ]

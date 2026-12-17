@@ -1,0 +1,17 @@
+id: almas-people-escape
+name: "Alma's people: Mormon to Helam to Zarahemla"
+moment: z9-alma-in-helam
+travelers: [ alma-the-elder ]
+party: The church of God, about 450 souls
+vehicle: foot
+refs: [ mosiah.18.34-35, mosiah.23.1-5, mosiah.24.20-25 ]
+waypoints:
+  - { at: waters-of-mormon, year: -145, ref: mosiah.18.34 }
+  - { at: land-of-helam, year: -145, t: 0.3, ref: mosiah.23.3 }
+  - { at: land-of-helam, year: -120, t: 0.2, ref: mosiah.24.20 }
+  - at: { lat: 6, lon: -88.6 }
+    year: -120
+    t: 0.3
+    ref: mosiah.24.20
+  - { at: narrow-strip-of-wilderness, year: -120, t: 0.4 }
+  - { at: zarahemla, year: -120, t: 0.6, ref: mosiah.24.25 }

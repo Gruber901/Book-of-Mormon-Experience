@@ -1,0 +1,16 @@
+id: lehis-throne-vision
+title: Lehi's throne vision
+frameMoment: n1-lehis-vision
+world: throne
+summary: Lehi sees God on His throne surrounded by angels, and One descending whose luster is above the sun.
+refs: [ 1ne.1.8-15 ]
+symbols:
+  - label: God upon His throne
+    meaning: Surrounded with numberless concourses of angels singing and praising God.
+    refs: [ 1ne.1.8 ]
+  - label: One descending
+    meaning: One whose luster was above that of the sun at noon-day, followed by twelve others.
+    refs: [ 1ne.1.9-10 ]
+  - label: The book
+    meaning: "Given to Lehi to read: woe to Jerusalem, and the mercy of the Lord over all His works."
+    refs: [ 1ne.1.11-14 ]

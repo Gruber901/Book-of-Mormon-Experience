@@ -1,0 +1,7 @@
+id: helaman
+name: Helaman
+group: nephite
+roles: [ prophet, record-keeper, captain ]
+parents: [ alma-the-younger ]
+summary: Alma's son, keeper of the records and leader of the two thousand young warriors.
+refs: [ alma.37.1-2, alma.53.19-22, alma.62.45 ]

@@ -1,0 +1,16 @@
+id: city-of-moroni
+name: City of Moroni
+location: city-of-moroni
+region: land-of-zarahemla
+terrain: coast
+radius: 800
+summary: A fortified city by the east sea.
+states:
+  - range: { from: -72, to: 33 }
+    appearance: fortified
+    note: Pickets, banks and towers
+    refs: [ alma.50.2-6 ]
+  - range: { from: 34, to: 421 }
+    appearance: sunk
+    note: Sunk in the depths of the sea
+    refs: [ 3ne.8.9 ]

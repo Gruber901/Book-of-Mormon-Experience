@@ -1,0 +1,11 @@
+id: mount-antipas
+name: Mount Antipas
+location: mount-antipas
+region: land-of-nephi
+terrain: mountain
+radius: 600
+summary: A mountain in the land of Nephi.
+states:
+  - range: { from: -73, to: -73 }
+    appearance: camp
+    note: Lehonti's camp on the summit

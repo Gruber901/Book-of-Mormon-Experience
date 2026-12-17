@@ -72,6 +72,11 @@ describe('flashbackBanners', () => {
     expect(banners.has('n9-ship')).toBe(false);
   });
 
+  it('skips one-year steps back unless authored', () => {
+    const b = flashbackBanners([step('a', -121, 'mosiah.7'), step('b', -122, 'mosiah.8')]);
+    expect(b.has('b')).toBe(false);
+  });
+
   it('uses an authored banner when a step gives one', () => {
     const b = flashbackBanners([step('a', -121, 'mosiah.7'), { ...step('b', -200, 'mosiah.9'), flashback: 'The record of Zeniff' }]);
     expect(b.get('b')).toBe('The record of Zeniff');

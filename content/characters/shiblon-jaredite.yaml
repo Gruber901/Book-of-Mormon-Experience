@@ -1,0 +1,7 @@
+id: shiblon-jaredite
+name: Shiblon (the Jaredite)
+group: jaredite
+roles: [ king ]
+parents: [ com-2 ]
+summary: Son of Com, in whose days the prophets are rejected and destruction comes.
+refs: [ ether.1.12, ether.11.4-7 ]

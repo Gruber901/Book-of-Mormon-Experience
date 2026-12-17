@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: mount-antipas
+name: Mount Antipas
+kind: mountain
+position: { lat: 3.75, lon: -89.05 }
+region: land-of-nephi
+labelRank: 3
+interpreted: true
+summary: The mountain where Lehonti's army camped.
+refs: [ alma.47.7 ]

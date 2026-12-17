@@ -1,0 +1,7 @@
+id: mosiah-2
+name: Mosiah
+group: nephite
+roles: [ king, prophet, record-keeper ]
+parents: [ king-benjamin ]
+summary: Benjamin's son, a seer who translates the Jaredite plates and replaces kings with judges.
+refs: [ mosiah.6.4-7, mosiah.28.11-17, mosiah.29.1-47 ]

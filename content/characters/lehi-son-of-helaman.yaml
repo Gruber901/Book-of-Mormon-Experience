@@ -1,0 +1,7 @@
+id: lehi-son-of-helaman
+name: Lehi
+group: nephite
+roles: [ prophet, missionary ]
+parents: [ helaman-son-of-helaman ]
+summary: Nephi's brother and companion, encircled with him by fire in prison.
+refs: [ hel.5.4, hel.5.36 ]

@@ -1,0 +1,26 @@
+id: hill-ramah
+name: Hill Ramah (Cumorah)
+location: hill-ramah
+region: land-northward
+terrain: hills
+radius: 900
+summary: "Ramah to the Jaredites and Cumorah to the Nephites: the hill where both nations ended."
+states:
+  - range: { from: -594, to: -590 }
+    appearance: camp
+    note: The Jaredite armies gather
+    refs: [ ether.15.11-14 ]
+  - range: { from: -589, to: -100 }
+    appearance: ruins
+    note: Bones and ruins
+    refs: [ mosiah.8.8 ]
+  - range: { from: -99, to: 383 }
+    appearance: wild
+  - range: { from: 384, to: 385 }
+    appearance: camp
+    note: The Nephites gather around Cumorah
+    refs: [ morm.6.4-5 ]
+  - range: { from: 386, to: 421 }
+    appearance: ruins
+    note: After the last battle
+    refs: [ morm.6.15 ]

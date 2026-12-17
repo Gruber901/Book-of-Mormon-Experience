@@ -1,0 +1,12 @@
+id: antionum
+name: Antionum
+location: antionum
+region: land-of-zarahemla
+terrain: coast
+radius: 700
+summary: The Zoramite land east of Zarahemla.
+states:
+  - range: { from: -75, to: -74 }
+    appearance: city
+    note: Synagogues and the Rameumptom
+    refs: [ alma.31.13-21 ]

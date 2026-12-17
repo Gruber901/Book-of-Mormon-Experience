@@ -1,0 +1,19 @@
+id: olive-tree
+title: The allegory of the olive tree
+frameMoment: s5-olive-tree
+world: vineyard
+summary: "Zenos's vineyard: the Lord of the vineyard labors to save His tame olive tree."
+refs: [ jacob.5, jacob.6 ]
+symbols:
+  - label: The tame olive tree
+    meaning: The house of Israel.
+    refs: [ jacob.5.3 ]
+  - label: The Lord of the vineyard
+    meaning: 'The Lord, who grieves to lose His trees: "what could I have done more for my vineyard?"'
+    refs: [ jacob.5.41, jacob.5.47 ]
+  - label: The nethermost parts
+    meaning: Where the natural branches are hid, among them Lehi's family.
+    refs: [ jacob.5.14, jacob.5.25 ]
+  - label: The last pruning
+    meaning: The last time the Lord labors in His vineyard, before the end.
+    refs: [ jacob.5.62-75, jacob.6.2 ]

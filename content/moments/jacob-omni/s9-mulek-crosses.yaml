@@ -1,0 +1,13 @@
+id: s9-mulek-crosses
+step: S9
+title: Mulek's people cross the sea
+era: jacob-omni
+year: -587
+approx: true
+textDate: at the time that Zedekiah, king of Judah, was carried away captive
+order: 2
+focus: { lat: 12, lon: -40 }
+journey: mulek-crossing
+cast: [ mulek ]
+summary: When Zedekiah is carried captive to Babylon, his son Mulek is brought by the hand of the Lord across the great waters with a group from Jerusalem. They land in the land northward and later settle the land of Zarahemla.
+refs: [ omni.1.15-16, hel.6.10, hel.8.21 ]

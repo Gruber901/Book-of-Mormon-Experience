@@ -1,0 +1,9 @@
+id: zarahemla-king
+name: Zarahemla
+group: mulekite
+roles: [ king ]
+descendsFrom:
+  id: mulek
+  refs: [ mosiah.25.2 ]
+summary: Leader of the people of Zarahemla, a descendant of Mulek, who rejoices that Mosiah's people bring the plates of brass.
+refs: [ omni.1.14-18, mosiah.25.2 ]

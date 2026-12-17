@@ -1,0 +1,7 @@
+id: kim
+name: Kim
+group: jaredite
+roles: [ king ]
+parents: [ morianton-jaredite ]
+summary: Son of Morianton, brought into captivity.
+refs: [ ether.1.22, ether.10.13-14 ]

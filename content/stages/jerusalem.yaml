@@ -4,6 +4,13 @@ location: jerusalem
 region: arabia
 terrain: hills
 radius: 700
-states:
-  - { range: { from: -620, to: -587 }, appearance: city, refs: [1ne.1.4] }
 summary: The holy city in the first year of Zedekiah, where Lehi prophesies and Laban keeps the plates of brass.
+states:
+  - range: { from: -620, to: -587 }
+    appearance: city
+    note: The first year of Zedekiah
+    refs: [ 1ne.1.4 ]
+  - range: { from: -586, to: -540 }
+    appearance: ruins
+    note: Destroyed by Babylon
+    refs: [ 2ne.6.8 ]

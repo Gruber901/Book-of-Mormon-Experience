@@ -1,0 +1,11 @@
+id: west-sea-shipyard
+name: Hagoth's Shipyard
+location: west-sea-shipyard
+region: bountiful-and-the-neck
+terrain: coast
+radius: 600
+summary: Where Hagoth built ships on the west sea.
+states:
+  - range: { from: -55, to: -54 }
+    appearance: camp
+    note: Ships on the stocks

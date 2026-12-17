@@ -1,0 +1,7 @@
+id: king-benjamin
+name: King Benjamin
+group: nephite
+roles: [ king, prophet, record-keeper ]
+parents: [ mosiah-1 ]
+summary: A holy king who labors with his own hands and teaches his people of the atonement of Christ from a tower.
+refs: [ omni.1.23-25, wom.1.12-18, mosiah.2.17 ]

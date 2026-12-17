@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: zarahemla
+name: Zarahemla
+kind: city
+position: { lat: 8.55, lon: -89.55 }
+region: land-of-zarahemla
+labelRank: 1
+interpreted: true
+summary: The great Nephite capital on the west bank of the river Sidon.
+refs: [ omni.1.14, alma.2.15 ]

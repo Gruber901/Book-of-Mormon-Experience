@@ -114,7 +114,7 @@ export const Character = z.strictObject({
   parents: z.array(Id).max(2).default([]),
   spouses: z.array(Id).default([]),
   /** Ancestor further back than a parent, e.g. Ether descends from Jared (Ether 1:6–32). */
-  descendsFrom: z.strictObject({ id: Id, generations: z.number().int().min(2), refs: z.array(Ref).default([]) }).optional(),
+  descendsFrom: z.strictObject({ id: Id, generations: z.number().int().min(2).optional(), refs: z.array(Ref).default([]) }).optional(),
   /** Free-text facts that are not people, e.g. "descendant of Joseph of Egypt (1 Ne 5:14)". */
   lineageNote: z.string().optional(),
   /** Unnamed relatives the text mentions (e.g. Ishmael's daughters), for the tree panel. */
@@ -254,8 +254,12 @@ const StepBase = {
   chapterTitle: z.string().optional(),
   /** Overrides the generated flashback banner text. */
   flashback: z.string().optional(),
-  /** Steps with no meaningful year (Words of Mormon, Mormon's asides) sit at the year of the text around them. */
+  /** Steps with no meaningful year (Mormon's asides) sit at the year of the text around them. */
   undated: z.boolean().default(false),
+  /** Characters in this step (character ids). */
+  cast: z.array(Id).default([]),
+  /** Objects in this step (object ids). */
+  props: z.array(Id).default([]),
 };
 
 export const Moment = z.strictObject({
@@ -268,8 +272,6 @@ export const Moment = z.strictObject({
   /** A journey this moment animates. */
   journey: Id.optional(),
   tier: z.enum(['diorama', 'card']).default('card'),
-  cast: z.array(Id).default([]),
-  props: z.array(Id).default([]),
   /** Diorama elements for this beat, offsets from the stage anchor. */
   elements: z.array(Element).default([]),
   /** Lighting cue for the world while this moment is current. */

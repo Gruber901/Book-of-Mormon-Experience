@@ -1,0 +1,12 @@
+id: moriantons-flight
+name: Morianton's people flee northward
+moment: a18-morianton
+travelers: [ morianton, teancum ]
+party: The people of Morianton
+vehicle: foot
+refs: [ alma.50.33-35 ]
+waypoints:
+  - { at: city-of-morianton, year: -68 }
+  - { at: city-of-mulek, year: -68, t: 0.2 }
+  - { at: city-bountiful, year: -68, t: 0.35 }
+  - { at: narrow-neck, year: -68, t: 0.5, ref: alma.50.34 }

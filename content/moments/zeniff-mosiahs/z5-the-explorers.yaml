@@ -1,0 +1,13 @@
+id: z5-the-explorers
+step: Z5
+title: Limhi's explorers find the Jaredite ruins
+era: zeniff-mosiahs
+year: -122
+approx: true
+order: -1
+stage: hill-ramah
+journey: limhis-explorers
+cast: [ limhi ]
+props: [ jaredite-plates ]
+summary: Limhi sends forty-three men to find Zarahemla. They are lost and instead find a land covered with bones and ruined buildings, and bring back twenty-four plates of pure gold full of engravings, the record of the Jaredites.
+refs: [ mosiah.8.7-11, mosiah.21 ]

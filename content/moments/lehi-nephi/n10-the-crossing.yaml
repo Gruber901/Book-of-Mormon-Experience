@@ -1,0 +1,14 @@
+id: n10-the-crossing
+step: N10
+title: "Crossing: storm and rebellion"
+era: lehi-nephi
+year: -590
+approx: true
+order: 1
+focus: { lat: -2, lon: 120 }
+journey: lehis-ship
+lighting: storm
+cast: [ nephi, laman, lemuel, lehi, sariah, jacob, joseph ]
+props: [ nephis-ship, liahona ]
+summary: At sea, Laman and Lemuel make merry and bind Nephi, and the Liahona ceases to work. A terrible storm drives the ship back for four days until they repent and loose him; Nephi prays, the storm ceases, and he guides the ship toward the promised land.
+refs: [ 1ne.18.5-22 ]

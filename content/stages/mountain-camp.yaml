@@ -1,0 +1,10 @@
+id: mountain-camp
+name: The Mountain Camp
+location: mountain-camp
+region: arabia
+terrain: mountain
+radius: 600
+summary: A camp in the wilderness below a mountain where Nephi hunted.
+states:
+  - range: { from: -596, to: -596 }
+    appearance: tents

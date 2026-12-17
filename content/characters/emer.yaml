@@ -1,0 +1,7 @@
+id: emer
+name: Emer
+group: jaredite
+roles: [ king ]
+parents: [ omer ]
+summary: Son of Omer, a righteous king who sees the Son of Righteousness.
+refs: [ ether.1.28, ether.9.14-22 ]

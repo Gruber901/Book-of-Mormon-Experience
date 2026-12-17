@@ -1,0 +1,7 @@
+id: com
+name: Com
+group: jaredite
+roles: [ king ]
+parents: [ coriantum ]
+summary: Son of Coriantum, whose son Heth slays him.
+refs: [ ether.1.26, ether.9.24-25 ]

@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: hill-manti
+name: Hill Manti
+kind: hill
+position: { lat: 8.4, lon: -89.7 }
+region: land-of-zarahemla
+labelRank: 3
+interpreted: true
+summary: Where Nehor was taken to suffer the sentence of the law.
+refs: [ alma.1.15 ]

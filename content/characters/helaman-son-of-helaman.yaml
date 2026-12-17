@@ -1,0 +1,7 @@
+id: helaman-son-of-helaman
+name: Helaman
+group: nephite
+roles: [ chief-judge, record-keeper ]
+parents: [ helaman ]
+summary: Son of Helaman, chief judge and record keeper, who teaches his sons to build on Christ.
+refs: [ alma.63.11, hel.2.2, hel.3.37 ]

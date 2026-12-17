@@ -1,8 +1,10 @@
-# Placement is an artistic interpretation near the Red Sea's eastern gulf.
+# Position is an artistic interpretation; see docs/geography.md.
 id: valley-of-lemuel
 name: Valley of Lemuel
 kind: valley
-position: { lat: 28.9, lon: 34.8 }
+position: { lat: 28.85, lon: 34.85 }
 region: arabia
+labelRank: 2
+interpreted: true
 summary: Lehi's family camps in tents by the river Laman, which runs into the Red Sea.
-refs: [1ne.2.6-15]
+refs: [ 1ne.2.6-15 ]

@@ -1,0 +1,7 @@
+id: nephi-son-of-helaman
+name: Nephi
+group: nephite
+roles: [ prophet, chief-judge, record-keeper ]
+parents: [ helaman-son-of-helaman ]
+summary: Son of Helaman, who gives up the judgment-seat to preach and is given the sealing power.
+refs: [ hel.5.1-4, hel.10.4-7 ]

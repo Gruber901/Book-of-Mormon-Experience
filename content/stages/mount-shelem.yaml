@@ -1,0 +1,10 @@
+id: mount-shelem
+name: Mount Shelem
+location: mount-shelem
+region: mesopotamia
+terrain: mountain
+radius: 600
+summary: A mount of exceeding height above the sea.
+states:
+  - range: { from: -2200, to: -2200 }
+    appearance: wild

@@ -1,0 +1,7 @@
+id: omni
+name: Omni
+group: nephite
+roles: [ record-keeper ]
+parents: [ jarom ]
+summary: Jarom's son, a warrior who keeps the plates briefly.
+refs: [ omni.1.1-3 ]

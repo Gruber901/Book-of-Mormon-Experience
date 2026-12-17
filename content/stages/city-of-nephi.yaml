@@ -1,0 +1,27 @@
+id: city-of-nephi
+name: City of Nephi
+location: city-of-nephi
+region: land-of-nephi
+terrain: hills
+radius: 900
+summary: Nephi's city and temple; later Lehi-Nephi of Zeniff and Noah, then the Lamanite capital.
+states:
+  - range: { from: -587, to: -571 }
+    appearance: village
+    note: Nephi's people build
+    refs: [ 2ne.5.15 ]
+  - range: { from: -570, to: -201 }
+    appearance: temple
+    note: The temple after the manner of Solomon's
+    refs: [ 2ne.5.16 ]
+  - range: { from: -200, to: -161 }
+    appearance: fortified
+    note: Zeniff repairs the walls
+    refs: [ mosiah.9.8 ]
+  - range: { from: -160, to: -121 }
+    appearance: city
+    note: King Noah's palace and tower
+    refs: [ mosiah.11.8-13 ]
+  - range: { from: -120, to: 421 }
+    appearance: city
+    note: Capital of the Lamanite king

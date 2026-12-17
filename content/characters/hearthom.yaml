@@ -1,0 +1,7 @@
+id: hearthom
+name: Hearthom
+group: jaredite
+roles: [ king ]
+parents: [ lib ]
+summary: Son of Lib, brought into captivity.
+refs: [ ether.1.17, ether.10.29-30 ]

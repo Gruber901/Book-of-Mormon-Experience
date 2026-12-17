@@ -1,0 +1,27 @@
+id: mulek-crossing
+name: The people of Mulek cross the sea
+moment: s9-mulek-crosses
+travelers: [ mulek ]
+party: Mulek and those who came with him
+vehicle: ship
+path: greatCircle
+refs: [ omni.1.15-16, hel.6.10 ]
+waypoints:
+  - { at: jerusalem, year: -587, ref: omni.1.15 }
+  - at: { lat: 33, lon: 20 }
+    year: -587
+    t: 0.15
+  - at: { lat: 36, lon: -6 }
+    year: -587
+    t: 0.3
+  - at: { lat: 25, lon: -40 }
+    year: -587
+    t: 0.5
+  - at: { lat: 16, lon: -70 }
+    year: -587
+    t: 0.7
+  - at: { lat: 13.8, lon: -84 }
+    year: -587
+    t: 0.8
+  - { at: mulek-landing, year: -587, t: 0.9, ref: alma.22.30 }
+  - { at: zarahemla, year: -560, ref: omni.1.16 }

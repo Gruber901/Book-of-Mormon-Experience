@@ -1,0 +1,10 @@
+id: manti
+name: Manti
+location: manti
+region: land-of-zarahemla
+terrain: jungle
+radius: 800
+summary: A city near the head of the Sidon on the southern frontier.
+states:
+  - range: { from: -91, to: -62 }
+    appearance: fortified

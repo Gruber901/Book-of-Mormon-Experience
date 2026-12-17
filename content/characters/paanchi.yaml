@@ -1,0 +1,6 @@
+id: paanchi
+name: Paanchi
+group: nephite
+parents: [ pahoran ]
+summary: Pahoran's son, condemned for rebellion.
+refs: [ hel.1.3-8 ]

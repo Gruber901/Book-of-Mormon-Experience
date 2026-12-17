@@ -1,0 +1,7 @@
+id: pacumeni
+name: Pacumeni
+group: nephite
+roles: [ chief-judge ]
+parents: [ pahoran ]
+summary: Pahoran's son, chief judge when Coriantumr takes Zarahemla.
+refs: [ hel.1.3, hel.1.13, hel.1.21 ]

@@ -1,0 +1,12 @@
+id: limhis-escape
+name: Limhi's people escape
+moment: z8-limhis-escape
+travelers: [ limhi, gideon, ammon-mulekite ]
+party: Limhi's people with their flocks
+vehicle: foot
+refs: [ mosiah.22.11-13 ]
+waypoints:
+  - { at: city-of-nephi, year: -121, t: 0.5, ref: mosiah.22.11 }
+  - { at: shilom, year: -121, t: 0.55, ref: mosiah.22.11 }
+  - { at: narrow-strip-of-wilderness, year: -121, t: 0.7 }
+  - { at: zarahemla, year: -121, t: 0.9, ref: mosiah.22.13 }

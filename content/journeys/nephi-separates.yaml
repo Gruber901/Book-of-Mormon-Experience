@@ -1,0 +1,16 @@
+id: nephi-separates
+name: Nephi's people flee into the wilderness
+moment: s2-city-of-nephi
+travelers: [ nephi, sam, jacob, joseph, zoram ]
+party: All who believed in the warnings of God
+vehicle: foot
+refs: [ 2ne.5.5-8 ]
+waypoints:
+  - { at: land-of-first-inheritance, year: -587 }
+  - at: { lat: 3.7, lon: -91.8 }
+    year: -587
+    t: 0.2
+  - at: { lat: 4.1, lon: -90.6 }
+    year: -587
+    t: 0.4
+  - { at: city-of-nephi, year: -587, t: 0.6, ref: 2ne.5.8 }

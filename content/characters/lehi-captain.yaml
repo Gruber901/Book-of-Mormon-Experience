@@ -1,0 +1,6 @@
+id: lehi-captain
+name: Lehi (the captain)
+group: nephite
+roles: [ captain ]
+summary: A Nephite captain who serves with Moroni and Moronihah.
+refs: [ alma.43.35, alma.53.2 ]

@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: land-of-amulon
+name: Amulon
+kind: land
+position: { lat: 5.2, lon: -88 }
+region: land-of-nephi
+labelRank: 3
+interpreted: true
+summary: Where Amulon and the priests of Noah settled.
+refs: [ mosiah.23.31 ]

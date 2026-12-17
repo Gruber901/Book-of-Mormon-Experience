@@ -1,0 +1,15 @@
+id: moron
+name: Moron
+location: moron
+region: land-northward
+terrain: hills
+radius: 800
+summary: The land of the Jaredite kings near Desolation.
+states:
+  - range: { from: -2199, to: -2100 }
+    appearance: tents
+  - range: { from: -2099, to: -590 }
+    appearance: city
+    note: The Jaredite capital
+  - range: { from: -589, to: 421 }
+    appearance: ruins

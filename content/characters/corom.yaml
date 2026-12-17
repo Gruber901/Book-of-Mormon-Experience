@@ -1,0 +1,7 @@
+id: corom
+name: Corom
+group: jaredite
+roles: [ king ]
+parents: [ levi ]
+summary: Son of Levi, who does good all his days.
+refs: [ ether.1.20, ether.10.16-17 ]

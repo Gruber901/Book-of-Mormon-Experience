@@ -1,0 +1,12 @@
+id: helam
+name: Helam
+location: land-of-helam
+region: land-of-nephi
+terrain: valley
+radius: 600
+summary: A very beautiful and pleasant land of pure water, eight days' journey from Mormon.
+states:
+  - range: { from: -145, to: -120 }
+    appearance: village
+    note: Alma's people build a city
+    refs: [ mosiah.23.20 ]

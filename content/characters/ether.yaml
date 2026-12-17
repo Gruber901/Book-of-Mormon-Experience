@@ -1,0 +1,7 @@
+id: ether
+name: Ether
+group: jaredite
+roles: [ prophet, record-keeper ]
+parents: [ coriantor ]
+summary: The last Jaredite prophet, who writes his people's history and sees the days of Christ. "Wherefore, whoso believeth in God might with surety hope for a better world."
+refs: [ ether.1.6, ether.12.2-5, ether.15.33-34 ]

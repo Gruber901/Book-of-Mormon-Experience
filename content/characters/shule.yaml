@@ -1,0 +1,7 @@
+id: shule
+name: Shule
+group: jaredite
+roles: [ king ]
+parents: [ kib ]
+summary: Son of Kib, who restores his father's kingdom and remembers the Lord.
+refs: [ ether.1.30, ether.7.8-27 ]

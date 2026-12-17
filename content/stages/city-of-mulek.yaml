@@ -1,0 +1,10 @@
+id: city-of-mulek
+name: City of Mulek
+location: city-of-mulek
+region: land-of-zarahemla
+terrain: coast
+radius: 700
+summary: An east-coast stronghold.
+states:
+  - range: { from: -72, to: -61 }
+    appearance: fortified

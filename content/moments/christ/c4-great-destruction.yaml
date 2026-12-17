@@ -1,0 +1,11 @@
+id: c4-great-destruction
+step: C4
+title: The great destruction and three days of darkness
+era: christ
+year: 34
+textDate: the fourth day of the first month of the thirty and fourth year
+focus: { lat: 9.5, lon: -89.2 }
+lighting: darkness
+cast: [ jesus-christ ]
+summary: 'In the thirty-fourth year, a great storm, earthquakes and fire destroy many cities, and thick darkness covers the land for three days. Out of the darkness the voice of Jesus Christ declares that He has redeemed His people and invites all who are spared: "Will ye not now return unto me?"'
+refs: [ 3ne.8, 3ne.9, 3ne.10 ]

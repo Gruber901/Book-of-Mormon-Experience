@@ -1,0 +1,60 @@
+id: small-plates
+name: The Small Plates of Nephi
+object: plates-of-nephi
+thread: small-plates
+summary: "Nephi's plates for \"the things of God\": prophecies and the ministry, kept for a wise purpose and placed with Mormon's record."
+refs: [ 1ne.9.3-5, 2ne.5.30-32, wom.1.3-7 ]
+handoffs:
+  - to: nephi
+    year: -570
+    approx: true
+    place: city-of-nephi
+    how: Made at the Lord's command
+    refs: [ 2ne.5.30-32 ]
+  - to: jacob
+    year: -544
+    approx: true
+    place: city-of-nephi
+    how: Given charge of the small plates
+    refs: [ jacob.1.1-2 ]
+  - to: enos
+    year: -500
+    approx: true
+    place: city-of-nephi
+    refs: [ jacob.7.27 ]
+  - to: jarom
+    year: -420
+    approx: true
+    place: city-of-nephi
+    refs: [ jarom.1.1 ]
+  - to: omni
+    year: -361
+    approx: true
+    place: city-of-nephi
+    refs: [ jarom.1.15, omni.1.1 ]
+  - to: amaron
+    year: -317
+    place: city-of-nephi
+    refs: [ omni.1.3-4 ]
+  - to: chemish
+    year: -300
+    approx: true
+    place: city-of-nephi
+    refs: [ omni.1.8 ]
+  - to: abinadom
+    year: -280
+    approx: true
+    place: city-of-nephi
+    refs: [ omni.1.10 ]
+  - to: amaleki
+    year: -230
+    approx: true
+    place: zarahemla
+    how: Carried to Zarahemla with Mosiah's people
+    refs: [ omni.1.12 ]
+  - to: king-benjamin
+    year: -130
+    approx: true
+    place: zarahemla
+    how: Delivered by Amaleki, who had no seed
+    refs: [ omni.1.25 ]

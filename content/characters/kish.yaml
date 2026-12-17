@@ -1,0 +1,7 @@
+id: kish
+name: Kish
+group: jaredite
+roles: [ king ]
+parents: [ corom ]
+summary: Son of Corom.
+refs: [ ether.1.19, ether.10.17-18 ]

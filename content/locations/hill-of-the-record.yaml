@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: hill-of-the-record
+name: A Hill in the Land Northward
+kind: hill
+position: { lat: 18.6, lon: -89.9 }
+region: land-northward
+labelRank: 3
+interpreted: true
+summary: Where Moroni hid up the record. The text does not name the place; this site is a storytelling choice.
+refs: [ moro.10.1-2 ]

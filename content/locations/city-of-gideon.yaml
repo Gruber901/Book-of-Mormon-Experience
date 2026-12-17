@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: city-of-gideon
+name: Gideon
+kind: city
+position: { lat: 8.25, lon: -88.95 }
+region: land-of-zarahemla
+labelRank: 2
+interpreted: true
+summary: A city in the valley east of the river Sidon, named after the aged Gideon.
+refs: [ alma.6.7, alma.2.20 ]

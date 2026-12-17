@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: mount-shelem
+name: Mount Shelem
+kind: mountain
+position: { lat: 25.9, lon: 62.3 }
+region: mesopotamia
+labelRank: 3
+interpreted: true
+summary: A mount of exceeding height where the brother of Jared saw the finger of the Lord.
+refs: [ ether.3.1 ]

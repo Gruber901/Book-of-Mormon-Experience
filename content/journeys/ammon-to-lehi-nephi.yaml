@@ -1,0 +1,13 @@
+id: ammon-to-lehi-nephi
+name: Ammon searches for the people of Zeniff
+moment: z7-ammon-finds-limhi
+travelers: [ ammon-mulekite ]
+party: Sixteen strong men
+vehicle: foot
+refs: [ mosiah.7.1-7 ]
+waypoints:
+  - { at: zarahemla, year: -121, ref: mosiah.7.2 }
+  - { at: manti, year: -121, t: 0.05 }
+  - { at: narrow-strip-of-wilderness, year: -121, t: 0.15, ref: mosiah.7.4 }
+  - { at: shilom, year: -121, t: 0.3, ref: mosiah.7.5 }
+  - { at: city-of-nephi, year: -121, t: 0.32 }

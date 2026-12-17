@@ -1,0 +1,7 @@
+id: lamoni
+name: Lamoni
+group: lamanite
+roles: [ king ]
+parents: [ lamonis-father ]
+summary: King over the land of Ishmael, converted through his servant Ammon. "I have seen my Redeemer."
+refs: [ alma.17.21, alma.18.40-41, alma.19.12-13 ]

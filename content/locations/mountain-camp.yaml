@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: mountain-camp
+name: The Mountain Camp
+kind: camp
+position: { lat: 24.7, lon: 39.2 }
+region: arabia
+labelRank: 3
+interpreted: true
+summary: Where Nephi's bow broke and he went up into the mountain to hunt.
+refs: [ 1ne.16.30 ]

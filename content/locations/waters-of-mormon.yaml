@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: waters-of-mormon
+name: Waters of Mormon
+kind: waters
+position: { lat: 4.95, lon: -89 }
+region: land-of-nephi
+labelRank: 2
+interpreted: true
+summary: A fountain of pure water by a thicket in the borders of the land, where Alma baptized.
+refs: [ mosiah.18.4-5 ]

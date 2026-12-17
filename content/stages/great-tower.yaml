@@ -1,0 +1,11 @@
+id: great-tower
+name: The Great Tower
+location: great-tower
+region: mesopotamia
+terrain: fields
+radius: 900
+summary: The great tower on the plains, where the Lord confounded the languages.
+states:
+  - range: { from: -2210, to: -2190 }
+    appearance: city
+    note: The tower half built

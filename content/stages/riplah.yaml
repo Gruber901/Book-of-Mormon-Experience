@@ -1,0 +1,10 @@
+id: riplah
+name: Riplah and the Sidon
+location: riplah
+region: land-of-zarahemla
+terrain: valley
+radius: 800
+summary: A hill and the river crossing south of Zarahemla.
+states:
+  - range: { from: -74, to: -74 }
+    appearance: wild

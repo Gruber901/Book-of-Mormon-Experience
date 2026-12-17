@@ -1,0 +1,15 @@
+id: jaredites-to-the-sea
+name: The Jaredites travel to the sea
+moment: j2-valley-of-nimrod
+travelers: [ jared, brother-of-jared ]
+party: Jared, his brother, their families and friends
+vehicle: foot
+refs: [ ether.2.1-13 ]
+waypoints:
+  - { at: great-tower, year: -2200, ref: ether.1.41-42 }
+  - { at: valley-of-nimrod, year: -2200, t: 0.1, ref: ether.2.1 }
+  - at: { lat: 31.5, lon: 52 }
+    year: -2200
+    t: 0.3
+    ref: ether.2.5-7
+  - { at: moriancumer, year: -2200, t: 0.5, ref: ether.2.13 }

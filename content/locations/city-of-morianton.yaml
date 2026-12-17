@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: city-of-morianton
+name: City of Morianton
+kind: city
+position: { lat: 8.95, lon: -87.35 }
+region: land-of-zarahemla
+labelRank: 3
+interpreted: true
+summary: A city by the borders of Lehi.
+refs: [ alma.50.25 ]

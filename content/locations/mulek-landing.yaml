@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: mulek-landing
+name: Mulek's Landing
+kind: coast
+position: { lat: 13.45, lon: -90.95 }
+region: land-northward
+labelRank: 3
+interpreted: true
+summary: The people of Mulek first landed in the land northward, the place later called Desolation.
+refs: [ alma.22.30-31, hel.6.10 ]

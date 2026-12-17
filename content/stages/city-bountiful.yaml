@@ -1,0 +1,23 @@
+id: city-bountiful
+name: City of Bountiful
+location: city-bountiful
+region: bountiful-and-the-neck
+terrain: coast
+radius: 900
+summary: A city near the east sea with a temple, where the risen Christ appeared.
+states:
+  - range: { from: -72, to: -68 }
+    appearance: city
+  - range: { from: -67, to: -60 }
+    appearance: fortified
+    note: A ditch and a bank of earth
+    refs: [ alma.53.3-4 ]
+  - range: { from: -59, to: 33 }
+    appearance: temple
+    note: The temple
+    refs: [ 3ne.11.1 ]
+  - range: { from: 34, to: 34 }
+    appearance: temple
+    note: "After the destruction: the temple still stands"
+  - range: { from: 35, to: 400 }
+    appearance: temple

@@ -1,0 +1,12 @@
+id: waters-of-mormon
+name: Waters of Mormon
+location: waters-of-mormon
+region: land-of-nephi
+terrain: forest
+radius: 500
+summary: A fountain of pure water in a thicket near the city of Nephi.
+states:
+  - range: { from: -147, to: -145 }
+    appearance: wild
+    note: A fountain by a thicket of small trees
+    refs: [ mosiah.18.5 ]

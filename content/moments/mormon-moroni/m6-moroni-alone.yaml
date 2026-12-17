@@ -1,0 +1,13 @@
+id: m6-moroni-alone
+step: M6
+title: Moroni alone
+era: mormon-moroni
+year: 400
+until: 421
+approx: true
+textDate: four hundred years have passed away
+focus: { lat: 17.5, lon: -89.5 }
+cast: [ moroni ]
+props: [ gold-plates ]
+summary: Alone, Moroni finishes his father's record, abridges the Jaredite record and writes his own words. He testifies that Christ is the same yesterday, today and forever, and records his father's sermons and letters on faith, hope and charity.
+refs: [ morm.7, morm.8, morm.9, moro.1-9 ]

@@ -1,0 +1,10 @@
+id: city-of-gid
+name: City of Gid
+location: city-of-gid
+region: land-of-zarahemla
+terrain: coast
+radius: 700
+summary: An east-coast city held by the Lamanites with Nephite prisoners.
+states:
+  - range: { from: -72, to: -61 }
+    appearance: fortified

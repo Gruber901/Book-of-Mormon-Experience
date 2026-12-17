@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: city-of-lehi
+name: City of Lehi
+kind: city
+position: { lat: 8.05, lon: -87.35 }
+region: land-of-zarahemla
+labelRank: 3
+interpreted: true
+summary: A city in the north by the borders of the seashore.
+refs: [ alma.50.15 ]

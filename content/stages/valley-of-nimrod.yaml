@@ -1,0 +1,10 @@
+id: valley-of-nimrod
+name: Valley of Nimrod
+location: valley-of-nimrod
+region: mesopotamia
+terrain: valley
+radius: 600
+summary: The gathering place of the Jaredites' flocks, seeds and bees.
+states:
+  - range: { from: -2200, to: -2200 }
+    appearance: camp

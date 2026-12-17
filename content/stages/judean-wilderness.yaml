@@ -1,0 +1,10 @@
+id: judean-wilderness
+name: The Wilderness Road
+location: judean-wilderness
+region: arabia
+terrain: desert
+radius: 500
+summary: The desert road between Jerusalem and the valley of Lemuel.
+states:
+  - range: { from: -600, to: -598 }
+    appearance: wild

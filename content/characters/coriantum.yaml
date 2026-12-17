@@ -1,0 +1,7 @@
+id: coriantum
+name: Coriantum
+group: jaredite
+roles: [ king ]
+parents: [ emer ]
+summary: Son of Emer, who builds many mighty cities.
+refs: [ ether.1.27, ether.9.21-24 ]

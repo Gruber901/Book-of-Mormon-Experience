@@ -1,0 +1,8 @@
+id: aaron-jaredite
+name: Aaron (the Jaredite)
+group: jaredite
+descendsFrom:
+  id: heth-2
+  refs: [ ether.1.16 ]
+summary: A descendant of Heth, who dwells in captivity.
+refs: [ ether.10.31 ]

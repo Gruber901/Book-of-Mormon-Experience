@@ -1,0 +1,12 @@
+id: omers-flight
+name: Omer's flight to Ablom
+moment: j8-omers-flight
+travelers: [ omer ]
+party: Omer and his family
+vehicle: foot
+refs: [ ether.9.3 ]
+waypoints:
+  - { at: moron, year: -2000 }
+  - { at: hill-shim, year: -2000, t: 0.3 }
+  - { at: hill-ramah, year: -2000, t: 0.5 }
+  - { at: ablom, year: -2000, t: 0.8, ref: ether.9.3 }

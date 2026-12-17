@@ -1,0 +1,16 @@
+id: almas-seed
+title: The seed
+frameMoment: a11-rameumptom
+world: seed
+summary: Alma's seed swells, sprouts and grows into a tree as you step through Alma 32.
+refs: [ alma.32.28-43, alma.33.22-23 ]
+symbols:
+  - label: The seed
+    meaning: "The word of God: plant it in your heart and it will begin to swell."
+    refs: [ alma.32.28 ]
+  - label: The tree
+    meaning: Nourished with faith, diligence and patience, a tree springing up unto everlasting life.
+    refs: [ alma.32.41 ]
+  - label: The word to plant
+    meaning: Believe in the Son of God, that He will come, suffer, die and rise again.
+    refs: [ alma.33.22-23 ]

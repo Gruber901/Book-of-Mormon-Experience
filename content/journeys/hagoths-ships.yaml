@@ -1,0 +1,16 @@
+id: hagoths-ships
+name: Hagoth's ships sail northward
+moment: a27-hagoth
+travelers: [ hagoth ]
+party: Many Nephites with their families
+vehicle: ship
+fadesOut: true
+refs: [ alma.63.5-8 ]
+waypoints:
+  - { at: west-sea-shipyard, year: -55, ref: alma.63.5 }
+  - at: { lat: 14.5, lon: -94.5 }
+    year: -55
+    t: 0.4
+  - at: { lat: 18, lon: -99 }
+    year: -54
+    ref: alma.63.8

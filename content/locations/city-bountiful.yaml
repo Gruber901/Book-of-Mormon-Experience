@@ -1,0 +1,10 @@
+# Position is an artistic interpretation; see docs/geography.md.
+id: city-bountiful
+name: City of Bountiful
+kind: city
+position: { lat: 11.45, lon: -87.75 }
+region: bountiful-and-the-neck
+labelRank: 1
+interpreted: true
+summary: A city near the east sea; at its temple the risen Christ appeared.
+refs: [ alma.52.9, 3ne.11.1 ]

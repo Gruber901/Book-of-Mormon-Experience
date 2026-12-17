@@ -1,0 +1,7 @@
+id: amos
+name: Amos
+group: nephite
+roles: [ record-keeper ]
+parents: [ nephi-son-of-the-disciple ]
+summary: Keeps the record for eighty-four years of peace.
+refs: [ 4ne.1.19-21 ]

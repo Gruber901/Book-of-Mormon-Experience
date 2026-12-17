@@ -1,0 +1,7 @@
+id: omer
+name: Omer
+group: jaredite
+roles: [ king ]
+parents: [ shule ]
+summary: Son of Shule, warned in a dream to flee his kingdom.
+refs: [ ether.1.29, ether.8.1-6, ether.9.3 ]

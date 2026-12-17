@@ -1,0 +1,15 @@
+id: mormons-retreat
+name: The Nephite retreat north
+moment: m2-the-retreat
+travelers: [ mormon ]
+party: The Nephite armies and people
+vehicle: army
+refs: [ morm.2.3-21 ]
+waypoints:
+  - { at: zarahemla, year: 327, ref: morm.2.3 }
+  - { at: angola, year: 327, t: 0.5, ref: morm.2.4 }
+  - { at: land-of-david, year: 328, ref: morm.2.5 }
+  - { at: land-of-joshua, year: 330, ref: morm.2.6 }
+  - { at: narrow-neck, year: 340 }
+  - { at: jashon, year: 345, ref: morm.2.16 }
+  - { at: shem, year: 346, ref: morm.2.20 }

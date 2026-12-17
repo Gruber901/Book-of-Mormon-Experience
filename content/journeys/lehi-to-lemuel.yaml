@@ -1,7 +1,14 @@
 id: lehi-to-lemuel
 name: Lehi's family leaves Jerusalem
-travelers: [lehi, nephi]
+moment: n2-into-the-wilderness
+travelers: [ lehi, sariah, laman, lemuel, sam, nephi ]
+vehicle: foot
+refs: [ 1ne.2.2-6 ]
 waypoints:
-  - { at: jerusalem, year: -600, ref: 1ne.2.2-4 }
-  - { at: valley-of-lemuel, year: -600, t: 0.3, ref: 1ne.2.5-6 }
-refs: [1ne.2.2-6]
+  - { at: jerusalem, year: -600, t: 0.2, ref: 1ne.2.4 }
+  - { at: judean-wilderness, year: -600, t: 0.3 }
+  - at: { lat: 29.5, lon: 35 }
+    year: -600
+    t: 0.4
+    ref: 1ne.2.5
+  - { at: valley-of-lemuel, year: -600, t: 0.5, ref: 1ne.2.6 }

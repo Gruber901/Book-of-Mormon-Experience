@@ -1,0 +1,7 @@
+id: com-2
+name: Com (son of Coriantum)
+group: jaredite
+roles: [ king ]
+parents: [ coriantum-2 ]
+summary: Son of Coriantum, who regains half the kingdom; in his days many prophets come.
+refs: [ ether.1.13, ether.10.31-34, ether.11.1 ]

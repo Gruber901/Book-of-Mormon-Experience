@@ -1,0 +1,10 @@
+id: antiparah
+name: Antiparah
+location: antiparah
+region: land-of-zarahemla
+terrain: jungle
+radius: 800
+summary: A Lamanite-held city near the west seashore.
+states:
+  - range: { from: -66, to: -62 }
+    appearance: fortified

@@ -5,8 +5,10 @@ era: lehi-nephi
 year: -599
 approx: true
 stage: jerusalem
-tier: card
-cast: [nephi, laban]
-props: [plates-of-brass]
-refs: [1ne.3-5, 1ne.6]
-summary: After two failed attempts, Nephi returns alone by night and brings back the plates.
+journey: return-for-the-plates
+tier: diorama
+lighting: night
+cast: [ nephi, laman, lemuel, sam, laban, zoram, lehi, sariah ]
+props: [ plates-of-brass, sword-of-laban ]
+summary: Nephi and his brothers return to Jerusalem for the plates of brass. After Laban refuses them and takes their property, Nephi goes alone by night, "not knowing beforehand the things which I should do," is led by the Spirit, obtains the plates, and brings Zoram back with him.
+refs: [ 1ne.3, 1ne.4, 1ne.5, 1ne.6 ]

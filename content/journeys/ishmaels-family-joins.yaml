@@ -1,0 +1,12 @@
+id: ishmaels-family-joins
+name: Ishmael's family joins
+moment: n4-ishmaels-family
+travelers: [ nephi, ishmael ]
+party: Lehi's sons and the household of Ishmael
+vehicle: foot
+refs: [ 1ne.7.3-22 ]
+waypoints:
+  - { at: valley-of-lemuel, year: -599, t: 0.5 }
+  - { at: jerusalem, year: -599, t: 0.65, ref: 1ne.7.4 }
+  - { at: judean-wilderness, year: -599, t: 0.75, ref: 1ne.7.16 }
+  - { at: valley-of-lemuel, year: -599, t: 0.9, ref: 1ne.7.22 }
