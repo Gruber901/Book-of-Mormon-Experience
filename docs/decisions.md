@@ -73,3 +73,8 @@ One line per notable decision, with the reason. Newest at the bottom of each sec
 - **The stage camera rests on the open tile** (`src/stage/openTile.ts`), not the coarse terrain under it.
 - **Tests reach the 3D scene through `window.__app`** (`src/dev/TestHooks.tsx`): visible journeys, element screen positions and the live view. Playwright uses the installed Chrome (`channel: 'chrome'`) and reuses the dev server on port 5173, because Vite 8 refuses a second dev server for the same project.
 - **`npm test` builds the content first** (`pretest`), because the timeline tests read the built index.
+
+## Handoff (Milestone 6)
+- **Four docs carry the project between sessions**: `status.md` (what's done and next, the backlog by phase), `architecture.md` (how the code fits and where to extend it), `authoring.md` (how to add content, with examples), and this file. `CLAUDE.md` keeps the purpose word for word and points to them, with the commands and conventions.
+- **`npm run dev` builds the content first**, because `public/data` is gitignored and a fresh clone would otherwise start empty.
+- **Open questions for the user** are listed in `status.md` under known gaps: approving an OFL font for troika labels, and the Joseph Smith history file before the coda.

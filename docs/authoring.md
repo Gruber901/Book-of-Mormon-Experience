@@ -1,0 +1,152 @@
+# Authoring guide
+
+How to add and change content. Everything lives in `content/` as YAML; `npm run build:content` checks it. Run `npm run dev` while you work: it rebuilds the content on start, and a reload picks up a rebuild.
+
+**Two rules come before everything else** (from [CLAUDE.md](../CLAUDE.md) and the storyboard):
+- **Read the verses first. Never author from memory.** Every summary, quotation and placement must come from the text. Use `public/data/scripture/<book>.json` after a build, or `content/scripture/verses.json`.
+- **Point to Christ where the text does.** Where a moment prophesies of Him, teaches His atonement or shows His visit, the summary says so plainly. Never invent doctrine or events.
+
+Conventions:
+- **Years** are signed and stored as written: 600 BC is `-600`, AD 34 is `34`, and there is no year 0. Judges year N is `N - 92` (the first year of the judges is 91 BC). Mark uncertain years `approx: true`.
+- **Refs** look like `1ne.3.7`, `1ne.3.7-15`, `alma.43-44` (whole chapters) or `1ne.3.29-4.3`. Book ids: `1ne 2ne jacob enos jarom omni wom mosiah alma hel 3ne 4ne morm ether moro`.
+- **Ids** are lowercase-kebab-case, unique across locations, characters and objects. Steps are `<step-number>-<slug>`, e.g. `n3-plates-of-brass`.
+- **Quotations** in any text field must match the verse text word for word; use `…` to skip words. The build checks them.
+- **Licensing**: the text is Gutenberg #17. No Church art, logos or modern Church-edition text. Assets must be CC0 or made by us.
+
+## Add a moment
+
+A moment is one beat on a stage at a point in time. Put it in `content/moments/<era>/<step-id>.yaml`:
+
+```yaml
+id: n4-ishmaels-family
+step: N4                       # storyboard number
+title: Ishmael's family joins
+era: lehi-nephi
+year: -599
+approx: true
+order: 1                       # tie-breaker within the year
+stage: judean-wilderness       # or `focus: { lat, lon }` for a moment with no place (a sea crossing)
+journey: ishmaels-family-joins # optional: the journey this moment tells
+cast: [nephi, ishmael, laman, lemuel]
+summary: The brothers return to Jerusalem again, and Ishmael and his household come with them into the wilderness. When Laman and Lemuel bind Nephi, he prays for strength and the cords are loosed; they repent, and the family gives thanks at Lehi's tent.
+refs: [1ne.7]                  # the first ref fixes the reading order
+```
+
+- `tier` defaults to `card` (a marker and a panel card). `lighting` defaults to `day`; others are `dusk`, `night`, `storm`, `darkness`, `glory` and `night-light`.
+- Reading order, flashback banners and the scrubber position are derived. Don't author them, except `flashback:` to override a banner's wording.
+- Check: `npm run build:content` warns about any chapter no step references.
+
+## Upgrade a card to a diorama
+
+Follow N3 (`content/moments/lehi-nephi/n3-plates-of-brass.yaml` and `content/stages/jerusalem.yaml`).
+
+1. **Make sure the stage exists** (`content/stages/<id>.yaml`) with `states` for the years it appears and a `camera`. Put persistent things (walls, houses, temple) in the **stage's** `elements`, with `states: [city]` so they vanish when the city is ruins.
+2. **Set `tier: diorama`** on the moment and add the beat's own `elements`: people, objects and the buildings that matter to this beat.
+3. **Place things** with placement mode (below), or by hand: offsets are `[east, north]` metres from the stage anchor, and the tile's radius is the stage `radius` (default 600 m). Kit pieces draw at 4× life size and standees bigger still, so leave 40–60 m between houses.
+4. **Make the story clickable**: give the key places and objects a `hotspot` with a title, a sentence and refs.
+5. Run `npm run dev`, open `/?step=<moment-id>`, and look. Add a screenshot to `tools/screenshots.ts` if it is a reference scene.
+
+```yaml
+tier: diorama
+lighting: night
+elements:
+  - id: laban-house
+    type: kit
+    piece: house-large          # see src/data/kit-pieces.ts
+    offset: [70, 90]
+    rotation: -10               # degrees clockwise from north
+    hotspot:
+      title: The house of Laban
+      text: By night Nephi comes near the house again, led by the Spirit.
+      refs: [1ne.3-4]
+  - id: nephi
+    type: cutout
+    character: nephi            # a teaching by Nephi on this moment adds its banner automatically
+    offset: [-5, 35]
+  - id: plates-of-brass
+    type: object
+    object: plates-of-brass
+    offset: [160, 12]
+  - id: led-by-the-spirit
+    type: caption
+    text: "\"I was led by the Spirit, not knowing beforehand the things which I should do.\" (1 Ne 4:6)"
+    offset: [20, 150]
+```
+
+Other element types: `crowd` (`people`, `count`, `spread`, `label`) for armies and multitudes, and `portal` (`portal: <id>`) for a vision frame. Any element can take `range: { from, to }` (only shown in those years), `states: [...]` (only in those stage appearances) and `scale`.
+
+**Depiction rules** (style bible): Christ is a clearly human figure in white with no facial detail, radiating light; angels likewise, with no wings. **Violence is implied, not shown**: banners, armies facing each other, smoke, ruins and aftermath; never blood, wounds or killing blows.
+
+## Add a teaching
+
+`content/teachings/<id>.yaml`. It shows on the moment's panel and as a banner over the speaker in the diorama, and gives the moment a scroll tick on the scrubber.
+
+```yaml
+id: i-will-go-and-do
+title: '"I will go and do"'
+speakers: [nephi]
+audience: Lehi, and then his brothers
+moment: n3-plates-of-brass
+summary: Nephi answers his father that the Lord gives no commandment without preparing a way to accomplish it, and reminds his brothers that the Lord who delivered Moses is mightier than Laban.
+keyVerses: [1ne.3.7, 1ne.3.15, 1ne.4.1, 1ne.4.6]   # 3–5 verses, readable in under a minute
+refs: [1ne.3.7, 1ne.3.15-21, 1ne.4.1-3]            # the full text level
+themes: [faith, obedience]
+testifiesOfChrist: false
+```
+
+Set `testifiesOfChrist: true` when the teaching itself testifies of Him (Benjamin, Abinadi, Alma 32–34, the Sermon at the Temple). The panel then says so.
+
+## Add a journey
+
+`content/journeys/<id>.yaml`. Journeys draw up to the current time, with a token where the travellers are, and linger faded for 15 years after they end.
+
+```yaml
+id: return-for-the-plates
+name: The brothers return for the plates
+moment: n3-plates-of-brass
+travelers: [nephi, laman, lemuel, sam]
+vehicle: foot                   # foot, ship, barges or army
+refs: [1ne.3.9, 1ne.4.38, 1ne.5.1]
+waypoints:
+  - { at: valley-of-lemuel, year: -599, ref: 1ne.3.9 }
+  - { at: judean-wilderness, year: -599, t: 0.1 }
+  - { at: jerusalem, year: -599, t: 0.2, ref: 1ne.3.9 }
+  - { at: { lat: 30.9, lon: 35.6 }, year: -599, t: 0.35 }   # a bare point works too
+  - { at: valley-of-lemuel, year: -599, t: 0.45, ref: 1ne.5.1 }
+```
+
+- `t` is the fraction of the year (0..1); waypoints must not go back in time.
+- `path: greatCircle` suits sea crossings; `fadesOut: true` removes the trail within a year of its end.
+
+## Place things with placement mode
+
+1. `npm run dev`, then open the place, e.g. `/?lat=31.778&lon=35.235&d=0.8&tilt=50&year=-599`.
+2. **Press `P`.** Click the ground, the sea or a stage tile.
+3. The panel shows the lat/lon or, on an open stage, the offset in metres east and north of the anchor, with YAML ready to copy (`position: { lat, lon }` or `offset: [e, n]`).
+4. New World places must satisfy [geography.md](geography.md). Run `npm test`: `src/data/geography.test.ts` fails if a move breaks a constraint from the text.
+
+Useful URL parameters (`src/urlState.ts`): `lat`, `lon`, `d` (camera distance in km), `tilt`, `heading`, `year`, `step`, `morph` (0..1), `quality=low`, `light=darkness`, `perf`.
+
+## Write a summary in the right voice
+
+Summaries are one or two sentences: **reverent, plain and accurate to the verses**. Use the text's own words where you can, and check quotations (the build will). Name Christ where the text does.
+
+**Good**:
+> The brother of Jared carries sixteen clear stones up Mount Shelem and asks the Lord to touch them so they will shine. Because of his faith the veil is taken away, and he sees the finger of the Lord and then the Lord Himself, who declares, "I am Jesus Christ." (J4)
+
+> Nephi and his brothers return to Jerusalem for the plates of brass. After Laban refuses them and takes their property, Nephi goes alone by night, "not knowing beforehand the things which I should do," is led by the Spirit, obtains the plates, and brings Zoram back with him. (N3)
+
+> The brothers return to Jerusalem again, and Ishmael and his household come with them into the wilderness. When Laman and Lemuel bind Nephi, he prays for strength and the cords are loosed; they repent, and the family gives thanks at Lehi's tent. (N4)
+
+**Bad**:
+> In an epic showdown, brave Nephi slays the evil Laban and steals the ancient scriptures, proving that sometimes the ends justify the means.
+
+It sensationalizes ("epic showdown"), shows the violence instead of implying it, says "steals" where the text says the Lord delivered Laban and Nephi obeyed the Spirit, and adds a moral the text never states. It also points nowhere near Christ.
+
+## Check your work
+```
+npm run build:content   # schemas, refs, quotations, cross-references, coverage
+npm test                # unit tests, including the geography constraints
+npm run dev             # look at it: /?step=<id>
+npm run test:e2e        # the smoke test, if you touched the app
+```
