@@ -61,7 +61,7 @@ The plan was settled in an interview with the user on 2026-12-17. The full brief
   - **Batch 1 art is cut and in the game.**
   - N3 already plays as five beats on today's Jerusalem layout, with the painted cast, plates and cave.
 - **Still open from milestone 1:** stage tag declutter and the night sky are in milestone 7. N1 is still a card (milestone 3).
-- **Milestone 2 (N3 rebuild) is built and waiting for the user's approval** (2026-12-17):
+- **Milestone 2 (N3 rebuild) is approved by the user and pushed** (2026-12-17). Later feedback was folded in: scenes land closer, and the camp tents are large enough to walk into.
   - Jerusalem is 1.5× wider with half the houses.
   - Laban's compound and treasury are in.
   - The cave scene has room between figures.
