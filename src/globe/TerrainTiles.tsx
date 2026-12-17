@@ -15,13 +15,15 @@ import { useStore } from '../state/store';
 const TARGET_PX = { high: 14, low: 20 } as const;
 /** Requests each worker may have in flight. */
 const PER_WORKER = 2;
+/** A split tile merges back once its cells shrink below this share of the target. */
+const MERGE_AT = 0.8;
 const CACHE_MAX = 500;
 
 type Entry = { key: string; mesh: Mesh; used: number; level: number };
 type Node = { t: TileKey; key: string; center: Vector3; radius: number; angle: number; maxLevel: number };
 
 /** Exposed for tests and the perf overlay. */
-export const terrainStats = { tiles: 0, built: 0, wanted: 0, inFlight: 0, levels: [] as number[] };
+export const terrainStats = { tiles: 0, built: 0, wanted: 0, inFlight: 0, levels: [] as number[], record: false, keys: [] as string[] };
 
 /**
  * Full detail is only built where the story happens (a user decision, docs/decisions.md): the Old World
@@ -90,6 +92,9 @@ export function Terrain({ surface, material }: { surface: Surface; material: Mat
   const cache = useMemo(() => new Map<string, Entry>(), []);
   const nodes = useMemo(() => new Map<string, Node>(), []);
   const inFlight = useMemo(() => new Set<string>(), []);
+  // Tiles split last frame. A split tile merges again only once its cells are well under the target,
+  // so a tile near the threshold doesn't flip between levels while the camera settles.
+  const split = useRef(new Set<string>());
   const frame = useRef(0);
 
   const nodeOf = (t: TileKey) => {
@@ -134,6 +139,10 @@ export function Terrain({ surface, material }: { surface: Surface; material: Mat
     const cam = camera as PerspectiveCamera;
     const focal = size.height / (2 * Math.tan((cam.fov * Math.PI) / 360));
     const target = TARGET_PX[quality];
+    // The camera rig has just moved the camera (useFrame priority -1), but three only refreshes its
+    // matrices at render time. Culling with last frame's matrix dropped edge tiles for a frame on every
+    // wheel tick.
+    cam.updateMatrixWorld();
     pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
     frustum.setFromProjectionMatrix(pm);
     const camLen = cam.position.length();
@@ -142,6 +151,8 @@ export function Terrain({ surface, material }: { surface: Surface; material: Mat
     const horizon = Math.acos(Math.min(1, EARTH_RADIUS / Math.max(camLen, EARTH_RADIUS + 0.01))) + 0.03;
 
     const want: { n: Node; d: number }[] = [];
+    const wasSplit = split.current;
+    const nowSplit = new Set<string>();
     const culled = (n: Node) => {
       // Cull tiles past the horizon or outside the view.
       const ang = camDir.angleTo(sphere.center.copy(n.center).normalize());
@@ -176,7 +187,8 @@ export function Terrain({ surface, material }: { surface: Surface; material: Mat
       const dist = Math.max(1e-3, cam.position.distanceTo(n.center) - n.radius);
       const px = (cellKmAt(n.t.level) / dist) * focal;
       const self = cache.get(n.key);
-      if (px > target && n.t.level < n.maxLevel) {
+      if (px > (wasSplit.has(n.key) ? target * MERGE_AT : target) && n.t.level < n.maxLevel) {
+        nowSplit.add(n.key);
         const kids = children(n.t).map(nodeOf);
         for (const k of kids) if (!cache.has(k.key)) want.push({ n: k, d: dist });
         const out: Entry[] = [];
@@ -206,6 +218,7 @@ export function Terrain({ surface, material }: { surface: Surface; material: Mat
       }
     const draw: Entry[] = [];
     for (const r of roots) draw.push(...(visit(r) ?? use(cache.get(r.key)!)));
+    split.current = nowSplit;
 
     // Ask the workers for what's wanted, coarse and near first.
     want.sort((a, b) => a.n.t.level - b.n.t.level || a.d - b.d);
@@ -226,11 +239,29 @@ export function Terrain({ surface, material }: { surface: Surface; material: Mat
     for (const m of [...g.children]) if (!drawn.has(m as Mesh)) g.remove(m);
     for (const m of drawn) if (m.parent !== g) g.add(m);
     terrainStats.tiles = drawn.size;
+    // For the terrain regression test (tests/terrain.spec.ts): the drawn tiles, only while it records.
+    if (terrainStats.record) terrainStats.keys = draw.map((e) => e.key);
     terrainStats.levels = draw.reduce((h, e) => ((h[e.level] = (h[e.level] ?? 0) + 1), h), [] as number[]);
 
-    // Forget the least recently used tiles once the cache is full (never the roots).
+    // Forget the least recently used tiles once the cache is full: never the roots, and never an ancestor
+    // of a drawn tile. The ancestors are what fills in when one finer tile is missing; without them a
+    // single gap fell back to a level-2 tile over the whole region for a few frames (the ground flicker).
     if (cache.size > CACHE_MAX) {
-      const old = [...cache.values()].filter((e) => !drawn.has(e.mesh) && e.level > 0).sort((a, b) => a.used - b.used);
+      const keep = new Set<string>();
+      for (const e of draw) {
+        const n = nodes.get(e.key);
+        if (!n) continue;
+        let { face, level, x, y } = n.t;
+        while (level > 0) {
+          level--;
+          x >>= 1;
+          y >>= 1;
+          const k = keyOf({ face, level, x, y });
+          if (keep.has(k)) break;
+          keep.add(k);
+        }
+      }
+      const old = [...cache.values()].filter((e) => !drawn.has(e.mesh) && e.level > 0 && !keep.has(e.key)).sort((a, b) => a.used - b.used);
       for (const e of old.slice(0, cache.size - CACHE_MAX)) {
         e.mesh.geometry.dispose();
         cache.delete(e.key);

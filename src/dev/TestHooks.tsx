@@ -17,6 +17,8 @@ type AppHooks = {
   view: () => typeof liveView;
   /** Terrain tiles drawn, baked so far, wanted and in flight. */
   terrain: () => typeof terrainStats;
+  /** Start or stop recording the drawn tile keys each frame (terrainStats.keys). */
+  recordTerrain: (on: boolean) => void;
 };
 
 declare global {
@@ -36,6 +38,9 @@ export function TestHooks() {
       state: () => useStore.getState(),
       visibleJourneys: () => journeys,
       terrain: () => ({ ...terrainStats }),
+      recordTerrain: (on) => {
+        terrainStats.record = on;
+      },
       elementScreen: (id) => {
         const o = elementObjects.get(id);
         if (!o) return null;
