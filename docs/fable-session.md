@@ -1,6 +1,6 @@
-# Session brief: "Set up the world" (one long session)
+# Session brief: "Set up the world" (Fable: decisions and foundations)
 
-_Written 2026-12-17. This is a one-time brief for a single long, autonomous session. Later sessions work from [status.md](status.md) and the handoff docs this session writes._
+_Revised 2026-12-16. A one-time brief for a single Fable session. Fable makes the choices that are hard to undo and need judgment across the whole book, proves them where paper isn't enough, and writes the plan that Opus sessions build from. Later sessions work from [status.md](status.md) and the docs this session writes._
 
 ## How to start the session
 
@@ -10,161 +10,119 @@ Paste this as the first message:
 
 ---
 
-## Why this session is different
+## Who does what
 
-Every later session builds on what this one decides: the data model, the shape of the world, the look, and the engine's seams. Those choices are hard to undo, and they need judgment across the whole book. Content authoring (one book after another), more dioramas, and UI features are repetitive work on stable foundations, so later sessions handle them.
+**Fable (this session) decides.** The data contract, the New World geography, the art direction, the engine architecture, and the ordered work plan for Opus.
 
-**This session's job:** leave behind a world that is complete, true to the text, and good to look at. That means a globe with the real Old World and the invented New World, all 107 storyboard steps in the data and on a working scrubber, and an engine whose patterns later sessions copy instead of invent.
+**Opus (later sessions) builds.** Authoring the 107 steps, teachings and characters. The world-map build tool, the globe, post-processing and labels. The store, camera, scrubber, tour and info panel. The N3 reference diorama, placement mode, and the tests and screenshots for all of it.
 
-**It is not this session's job** to build dioramas beyond one reference stage, to make character art, or to finish the whole UI.
+**Rule of thumb:** if a choice would be expensive to change once Opus has written content or code against it, Fable makes it here and writes it down. If the work applies a pattern that is already decided, leave it for Opus.
 
 ## Ground rules
 
-1. **Purpose first.** `CLAUDE.md`: every scene, summary and design choice is a testimony of Jesus Christ. Summaries are reverent and accurate to the text. Where a moment points to Christ (prophecies of Him, the atonement, His visit), the summary says so plainly. Never invent doctrine or events; quote or paraphrase the verses.
-2. **The storyboard wins** over the plan where they differ. Decisions marked "decided" in `storyboard.md` are final. Don't reopen them.
-3. **The code is an engine and the stories are data.** Any per-moment, per-place or per-person fact goes in `content/`, never in `src/`.
-4. **Verify everything you build.** At each milestone these must pass: `npm test`, `npm run build:content`, `tsc -b`, and `vite build`. For anything visual, take Playwright screenshots (Chromium is pre-installed; don't run `playwright install`), look at them, and iterate until they look right. Keep the final screenshots in `docs/screenshots/`.
-5. **Commit and push at the end of each milestone** to the current working branch, with a clear message.
-6. **Network:** `naturalearthdata.com` and most data sites are blocked. GitHub is reachable: use `raw.githubusercontent.com/nvkelso/natural-earth-vector/...` for Natural Earth. If you can't get real elevation data, derive Old World relief from Natural Earth land, lakes, rivers and a hand-made relief mask rather than stalling.
-7. **Licensing:** the scripture text is Gutenberg #17 (public domain). Use no Church art, logos, or the modern Church edition's text. Assets must be CC0 or made by us.
+1. **Purpose first.** `CLAUDE.md`: every scene, summary and design choice is a testimony of Jesus Christ. Summaries are reverent and accurate to the text, say plainly where a moment points to Christ, and never invent doctrine or events.
+2. **The storyboard wins** over the plan where they differ. Items marked "decided" in `storyboard.md` are final.
+3. **The code is an engine and the stories are data.** Per-moment, per-place and per-person facts go in `content/`, never in `src/`.
+4. **Keep the build green.** At each milestone, `npm test`, `npm run build:content` and `tsc -b` pass.
+5. **Commit and push at the end of each milestone** to the current working branch.
+6. **Network:** `naturalearthdata.com` is blocked; use `raw.githubusercontent.com/nvkelso/natural-earth-vector/...`.
+7. **Licensing:** scripture is Gutenberg #17. No Church art, logos or modern-edition text. Assets are CC0 or ours.
 
 ### Ask before doing
 - Changing any "decided" item in the storyboard.
-- Adding a dependency over about 200 KB gzipped to the app bundle. Dev-only tools are fine.
-- Anything touching the coda (X1–X3) beyond placeholder cards. The user supplies the Joseph Smith source text later.
+- Adding a dependency over about 200 KB gzipped to the app bundle.
+- Anything touching the coda (X1–X3) beyond placeholder cards. The user supplies the Joseph Smith source later.
 
 ### Decide yourself, and record it
-Anything else: library choices, file layout, exact coordinates, colors, shader details. Write each notable decision as one line in `docs/decisions.md` (create it), with the reason.
+Everything else. Write each notable decision as one line in `docs/decisions.md` (create it), with the reason.
 
 ---
 
-## Milestone 1: Data model v2 (the contract everything else uses)
+## Milestone 1: The data contract
 
-Implement the "Next: Phase 1, step 1" list in `status.md`, designed carefully because every later session writes content against it.
+Everything Opus writes is written against this, so design it carefully.
 
-- **Schemas** (`src/data/schema.ts`):
-  - **Stage:** place, anchor, radius, region, appearance states over time, camera default, and optional base elements.
-  - **Moment:** stage, `year` (plus `range` if it spans years), `order` within the year, `tier: diorama | card`, cast, props, element placements (offsets in meters), captions/hotspots, refs, summary, `era`, and optional `chapterTitle` (for the visit of Christ).
+- **Schemas** in `src/data/schema.ts`:
+  - **Stage:** place, anchor, radius, region, appearance states over time, camera default, optional base elements.
+  - **Moment:** stage, `year` (plus `range`), `order` within the year, `tier: diorama | card`, cast, props, element placements (meter offsets), captions/hotspots, refs, summary, `era`, optional `chapterTitle`.
   - **ChronicleCard, Teaching, VisionPortal, Journey** as in the storyboard. Journey waypoints can point at stages or lat/lon.
-  - **Character** `relations` must be enough to build the family trees in storyboard §5 (parents, spouses, children). **Record-keeper handoffs** must be modelled in data so the "Follow the Plates" thread can be derived later.
+  - **Character** relations rich enough for the family trees in storyboard §5, and **record-keeper handoffs** modelled so "Follow the Plates" can be derived.
   - **Era** loses `scrubberWeight`.
-- **Derived data in the build:**
-  - The ordered step list for the scrubber, sorted by `(year, order)`.
-  - Reading order, derived from each step's first ref.
-  - Flashback labels: whenever reading order jumps back in time, generate text such as "80 years earlier".
-  - The chapter-coverage warning.
-  - An index bundle plus per-stage bundles.
-- **Fix a doc inconsistency:** `plan.md` says 600 BC is stored as -599, but `src/data/time.ts` stores years as written (-600). Keep the `time.ts` convention and fix the plan text.
-- **Migrate** the sample content to the new shapes and delete the old `scenes/` and `events/` types.
-- **Tests:** reading-order derivation (including the Ether and Zeniff flashbacks), step ordering, coverage, and the relation graph.
+- **`docs/data-model.md`:** specify the derived data precisely enough that Opus can implement it without judgment calls: step order by `(year, order)`, reading order from each step's first ref, flashback labels ("80 years earlier"), the chapter-coverage warning, and the index and per-stage bundles. Cover the edge cases: the Ether and Zeniff flashbacks, moments spanning years, `approx` years, and "the Nth year of the judges" = 92 − N BC.
+- **Exemplars:** migrate the sample content, and write one of each shape for Opus to copy: N3 as a diorama moment, one card moment, one teaching with key verses and summary, one journey, and Lehi with full relations. Write them from the verses in `content/scripture/verses.json`. They must validate.
+- **Fix the doc inconsistency:** `plan.md` says 600 BC is stored as -599; `time.ts` stores -600. Keep `time.ts` and fix the plan.
 
-## Milestone 2: The 107-step skeleton (all of the book in data)
+**Leave to Opus:** implementing the derived data in the build, and its tests.
 
-Author every step in `storyboard.md` §8 as content, so the scrubber and tour are complete from day one.
+## Milestone 2: The geography
 
-- **For every step:** id (use the storyboard numbers in the id, e.g. `n3-plates-of-brass`), stage or card, year (with `approx` and the text's own date phrase where there is one), refs, era, `tier: card` by default, and a 1–2 sentence summary written from the verses.
-- **Every stage** (about 40) gets a location entry. Coordinates for New World stages come from Milestone 3, so do that first or iterate.
-- **About 16 journeys**, with waypoints and years.
-- **Teachings:** create all of them (about 40) with title, speakers, audience, moment and refs. For the 1 Nephi teachings and the visit of Christ (C5a–C7c), also choose the key verses and write the summaries. For the rest, leave `keyVerses` empty; later sessions fill them in.
-- **Characters:** everyone named in 1 Nephi, with full relations, plus the record keepers and kings the genealogy layers need.
-- **The build must report zero uncovered chapters.**
-- Read the actual verses for each step (`content/scripture/verses.json`). Don't author from memory. Check years against the text's dates, e.g. "the Nth year of the reign of the judges" is year 92 − N BC.
+The New World is one artistic interpretation that must satisfy the text's internal geography. This is the hardest creative call in the project.
 
-## Milestone 3: The world map (the hardest creative work, so do it with care)
+- **`docs/geography.md`:** write out the constraints, each with its refs, before drawing anything:
+  - Land southward and land northward joined by a **narrow neck** with a "narrow pass", about a day and a half across (Alma 22:32).
+  - The **narrow strip of wilderness** from east sea to west sea, dividing Nephi from Zarahemla (Alma 22:27).
+  - **The Sidon** rises near Manti and flows north past Zarahemla; Gideon to its east, Melek and Ammonihah to the west.
+  - Nephi lies higher than Zarahemla. Lehi lands on the west coast.
+  - The east-coast forts near the east sea; Antiparah, Judea and Cumeni on the south-west frontier; Bountiful just south of Desolation at the neck.
+  - Land northward: Desolation, the hill Shim, Ramah/Cumorah by Ripliancum, Moron.
+  - Stated travel times roughly consistent with map distances (include a check table).
+- **The map design:** `content/world/newworld.geojson` with coastlines, rivers, named regions and the control shapes for relief (ridges, valleys, the Sidon basin). Scale about that of Central America, in the Americas' longitude band.
+- **Coordinates for every stage** (about 40) in content.
+- **A rendered map image** in `docs/geography.md`. A quick script is fine; it only has to show that the constraints hold.
 
-Design the New World. It is one artistic interpretation, and it must satisfy the text's internal geography. Write the constraints out first in `docs/geography.md`, each with its refs, then draw the map to meet them:
+**Leave to Opus:** `tools/build-world-map.ts`, the Natural Earth merge, heightmap generation and the `public/` outputs.
 
-- Land southward and land northward, joined by a **narrow neck** with a "narrow pass", about a day and a half's journey across for a Nephite (Alma 22:32).
-- The **narrow strip of wilderness** runs from the east sea to the west sea and divides Nephi from Zarahemla (Alma 22:27).
-- **The Sidon** rises in the southern wilderness near Manti and flows north past Zarahemla. Gideon is on its east side. Melek and Ammonihah are to the west.
-- The land of Nephi lies higher than Zarahemla ("up" and "down" in the text). Lehi lands on the west coast (the land of first inheritance).
-- The east-coast forts (Moroni, Lehi, Morianton, Gid, Mulek, Nephihah, Omner) lie near the east sea. Antiparah, Judea and Cumeni are on the south-west frontier. Bountiful lies just south of Desolation at the neck.
-- Land northward: Desolation, the hill Shim, Ramah/Cumorah "by the waters of Ripliancum", Moron.
-- Travel times stated in the text should be roughly consistent with the distances on the map.
+## Milestone 3: The art direction
 
-**Outputs:**
-- `content/world/newworld.geojson` (coastlines, rivers and named regions).
-- A painted heightmap. Generate it in code from control shapes (ridges, valleys, the Sidon basin) so it can be edited and regenerated.
-- `tools/build-world-map.ts`. It combines Natural Earth (with the Americas removed) and the New World into an equirectangular biome/color map, a heightmap and coastline line data in `public/`.
-- Coordinates for every stage.
+- Start from the user's chosen style-board images in `docs/art/` (from [art/style-board-prompts.md](art/style-board-prompts.md)). **If none are there, ask the user for them before locking the palette.**
+- **`docs/style-bible.md`:** palette hex codes (biomes, ocean bands, era colors, people tints), toon ramp, outline weight, paper grain, cutout rules (white border, base disk), the depiction of Christ and angels, and "violence implied, not shown". Include the era-lighting intent (golden in the Era of Peace, cooling after AD 201, the three days of darkness at AD 34) and the X1 morph intent.
+- **One small proof:** a test scene with a patch of globe terrain, the ocean bands and one cutout, rendered to `docs/screenshots/` with Playwright (Chromium is pre-installed; don't run `playwright install`). It only needs to show that the bible produces the intended look. Mark the code as a starting point.
 
-The New World sits in the Americas' longitude band. Keep it believable in size: about the scale of Central America, not a continent.
+**Leave to Opus:** the full globe, ocean, post-processing, labels, era lighting, the X1 morph and performance work.
 
-Also write `docs/geography.md`: the constraints and the refs that support each one, plus a rendered map image. This document is what later sessions follow when they place anything.
+## Milestone 4: The architecture
 
-## Milestone 4: The globe and the art direction
+**`docs/architecture.md`**, written as the design Opus builds:
+- the module map and data flow (YAML → build → bundles → store → render);
+- the store shape (zustand state and actions: step, derived year, mode, selection, camera target);
+- the camera rig and zoom tiers (plan §5);
+- the local tangent-frame math (meter offsets to sphere positions), as a formula Opus can implement and test;
+- LOD and loading;
+- the diorama pattern: stage loading, element types, cutouts, hotspots and fade-in;
+- the extension points (a new element type, appearance or portal world);
+- the performance budgets from plan §5.
 
-Build the visual language that every later diorama must match. Start from the user's chosen style-board images in `docs/art/` (made from [art/style-board-prompts.md](art/style-board-prompts.md)): a warm, painterly family-board-game look, with characters detailed enough to be charming but simple enough to reproduce. If no images are there yet, ask the user for them before you lock the palette. Write `docs/style-bible.md` first: palette hex codes (terrain biomes, ocean bands, era colors, people tints), toon ramp, outline weight, paper grain, cutout rules (white border, base disk), the depiction rules for Christ and angels, and "violence implied, not shown".
+Where a type is the contract between modules (the element registry, the store), put it in `src/` as a typed stub.
 
-Then build:
-- **Globe:** a low-poly cube-sphere displaced by the heightmap and flat-shaded by biome. A toon ocean with banded color and coastal foam. Coastline outlines. An atmosphere rim.
-- **Post-processing:** outlines, paper grain and warm grading, with a quality toggle.
-- **Labels:** troika SDF text that fades with altitude.
-- **Era lighting hooks,** wired to the year even if they're simple at first:
-  - the globe goes golden for the Era of Peace and cools after AD 201;
-  - the three days of darkness at AD 34.
-- **Prove the morph:** the X1 cross-fade from the imagined New World to the real Americas. A basic version is enough.
+Also start **`docs/authoring.md`** with the parts that need judgment: the summary voice (three good examples and one bad one) and pointers to the exemplars from Milestone 1. Opus writes the step-by-step guides.
 
-Iterate with screenshots until it looks like a hand-made storybook globe, not a default Three.js demo. Check performance against plan §5. Use r3f-perf in dev.
-
-## Milestone 5: Engine skeleton (the patterns later sessions will copy)
-
-- **Store** (zustand): current step, year derived from the step, mode (tour, explore, or inside a portal), selection, and camera target.
-- **Camera rig:** globe orbit, fly-to a lat/lon and distance, and the zoom tiers (globe, region, stage) from plan §5.
-- **Local tangent-frame math:** converting meter offsets to positions on the sphere, with tests.
-- **Scrubber:** step-based widths, era bands, scroll-shaped ticks on moments with a teaching, the star at AD 34, the year label, keyboard control.
-- **Tour:** Next, Previous and Play; reading order by default with a chronological toggle; the flashback banner.
-- **Info panel:** the moment card (summary, refs, verses loaded from the per-book files), and teaching cards with their three levels.
-- **Map markers:** card-tier moments, journeys drawn up to the current year, and stage appearance by year.
-- **One reference diorama: N3 (the plates of brass) at Jerusalem.** Use simple kit pieces (primitive or CC0, recolored to the palette) and placeholder cutouts: a colored silhouette on a base disk with a name label. Its job is to set the patterns for stage loading, element placement, cutouts, hotspots and the scene fade-in, so make the code clean and reusable.
-- **Dev placement mode:** click the terrain, get lat/lon or a stage offset, copy YAML.
-- **Playwright smoke test:**
-  - the app loads;
-  - scrubbing to 590 BC shows Lehi's trail;
-  - zooming into Jerusalem loads N3;
-  - clicking Laban's house opens 1 Ne 3–4.
-
-## Milestone 6: Handoff (as important as the code)
+## Milestone 5: The Opus work plan
 
 Later sessions keep going with only these docs and the code, so write them for a capable engineer who missed this session.
 
-- **`docs/architecture.md`:** module map, data flow (YAML → build → bundles → store → render), how LOD and loading work, where to add new things, and the extension points (a new element type, a new appearance, a new portal world).
-- **`docs/authoring.md`:** step-by-step guides with copy-paste examples:
-  - add a moment;
-  - upgrade a card to a diorama;
-  - add a teaching;
-  - add a journey;
-  - place things with placement mode;
-  - write a summary in the right voice (three good examples and one bad one).
-- **`docs/status.md`:** rewritten to show what's done, what's next, and a short prioritised backlog. The backlog should follow the Phase 2–8 roadmap below.
-- **`CLAUDE.md`:** keep the purpose section word for word. Add short sections for commands, conventions (years, refs, ids) and "read these docs first".
+- **Rewrite `docs/status.md`** as what's done plus an ordered list of work packages, each sized for one Opus session, with its goal, the docs to read, the outputs, dependencies, and a definition of done (the checks above plus `vite build` and screenshots for visual work). Suggested order:
+  1. **Content build v2:** derived data, tests (including the Ether and Zeniff flashbacks).
+  2. **The 107-step skeleton**, split by book range: every step with id (`n3-plates-of-brass`), year, refs, era, tier and a 1–2 sentence summary from the verses; about 16 journeys; all teachings (key verses for 1 Nephi and C5a–C7c only); characters for 1 Nephi plus record keepers and kings. Done when the build reports zero uncovered chapters.
+  3. **World-map build tool.**
+  4. **Globe and art,** following the style bible.
+  5. **Engine:** store, camera, scrubber, tour, info panel, map markers.
+  6. **N3 reference diorama,** placement mode and the Playwright smoke test (app loads; 590 BC shows Lehi's trail; zooming to Jerusalem loads N3; clicking Laban's house opens 1 Ne 3–4).
+  7. **Phases 2–8,** as in "What comes after".
+- **`CLAUDE.md`:** keep the purpose section word for word. Add commands, conventions (years, refs, ids), the docs to read first, and a line that geography, the style bible and `decisions.md` aren't reopened without asking the user.
 - **`docs/decisions.md`:** complete.
 
 ---
 
 ## If time runs short
 
-Cut in this order, from first to cut to last:
-1. Polish of the X1 morph
-2. Placement mode
-3. Era lighting beyond a basic version
-4. Teaching summaries outside 1 Nephi and 3 Nephi
-5. The N3 diorama's level of detail (keep the patterns, cut the dressing)
+Cut in this order: the art proof render, the travel-time check table, the exemplars beyond N3 and Lehi, the typed stubs in `src/`.
 
-**Never cut:** the data model, the 107 steps with refs, the geography doc and map, the style bible, or the handoff docs.
+**Never cut:** the schemas, the data-model spec, the geography doc with stage coordinates, the style bible, the architecture doc, or the Opus work plan.
 
 ## What comes after (for later sessions)
 
-1. **Phase 2, the 1 Nephi release:**
-   - N1–N11 as dioramas, following N3's pattern.
-   - The Tree of Life portal.
-   - The Lehi household tree.
-   - "Follow the Plates", first stretch.
-   - About 15 cutouts.
-2. **Phases 3–7, book by book.** Each one:
-   - fill in key verses and teaching summaries;
-   - upgrade the "diorama first" moments from the storyboard's priority list;
-   - add the people and their relations.
+1. **Phase 2, the 1 Nephi release:** N1–N11 as dioramas on N3's pattern, the Tree of Life portal, the Lehi household tree, the first stretch of "Follow the Plates", and about 15 cutouts.
+2. **Phases 3–7, book by book:** key verses and teaching summaries, the "diorama first" moments from the storyboard's priority list, and the people with their relations.
 3. **Phase 8, polish:** search, deep links, accessibility, touch.
 
-Each later session should start from `docs/status.md` and end by updating it.
+Each later session starts from `docs/status.md` and ends by updating it.
