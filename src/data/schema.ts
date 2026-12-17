@@ -229,7 +229,8 @@ const SceneryElement = z.strictObject({
   /** The painting (public/art/manifest.json scenery). Without one, the kit piece of the same name, or of the
    * name's first part (`tent-lehi` falls back to `tent`). */
   art: Id,
-  /** Width in metres before the piece scale. */
+  /** The painting's width in metres before the piece scale; the element's `scale` doesn't change it (it
+   * sizes the kit fallback). */
   width: z.number().positive().default(30),
   /** Lies flat on the ground (a painted ground mat) instead of standing like a pop-up page. */
   lie: z.boolean().default(false),

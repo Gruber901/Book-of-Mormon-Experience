@@ -154,7 +154,8 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
       const img = art.scenery[el.art];
       const piece = isKitPiece(el.art) ? el.art : el.art.split('-')[0];
       body = img ? (
-        <PaintedFlat art={img} width={el.width} billboard={false} base={false} lie={el.lie} />
+        // `width` is the painting's own size; `scale` only enlarges the kit piece shown until it arrives.
+        <PaintedFlat art={img} width={el.width / el.scale} billboard={false} base={false} lie={el.lie} />
       ) : !el.lie && isKitPiece(piece) ? (
         <KitPiece el={{ id: el.id, type: 'kit', piece, offset: el.offset, rotation: el.rotation, scale: el.scale }} />
       ) : null;
