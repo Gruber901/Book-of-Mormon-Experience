@@ -4,7 +4,7 @@ _Last updated 2026-12-16. Read this first when starting a session._
 
 ## Documents
 - [art/style-board-prompts.md](art/style-board-prompts.md): image-generation prompts for the style board; the chosen images go in `docs/art/`.
-- [fable-session.md](fable-session.md): the brief for the one-time Fable session that makes the Phase 1 foundation decisions and writes the work plan for Opus sessions.
+- [first-build-session.md](first-build-session.md): the brief for the first build session (Opus), which lays the Phase 1 foundations: data model, all 107 steps, the world map, the globe and art direction, the engine skeleton, and handoff docs.
 - [plan.md](plan.md): the approved technical plan (stack, data model, LOD, roadmap).
 - [storyboard.md](storyboard.md): the decided story layout, with all 107 steps, the timeline rules, teachings, genealogy, vision portals and the visit of Christ. It wins where it differs from the plan.
 - [../CLAUDE.md](../CLAUDE.md): the project's purpose, which every scene, summary and design choice should serve.
