@@ -141,8 +141,6 @@ function facetColor(surface: Surface, a: GridVertex, b: GridVertex, c: GridVerte
   const mean = (ha + hb + hc) / 3, lo = Math.min(ha, hb, hc), hi = Math.max(ha, hb, hc);
   let biome = surface.biome(cen, ll, real, cellKm);
   if (!real) {
-    const pad = surface.padAt(cen);
-    if (pad && pad.w > 0.55) biome = pad.pad.biome;
   }
   if (hi < 0) return biomeRgb[BIOME.water] ?? SAND; // under the sea: the shader paints it as water
   if (biome === BIOME.water) biome = BIOME.sand; // any part above the sea is shore, never sea

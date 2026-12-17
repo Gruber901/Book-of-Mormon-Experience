@@ -71,8 +71,8 @@ export class Surface {
     readonly stages: StageSite[],
   ) {
     for (const s of stages) {
-      // The level pad covers the settled middle of the stage; hills rise again toward its edge.
-      const radiusKm = (s.radius * 0.75 * STAGE_SCALE) / 1000;
+      // The level pad covers the whole stage; the land rises again beyond it.
+      const radiusKm = (s.radius * STAGE_SCALE) / 1000;
       const dir = latLonToVec3(s.anchor, 1);
       // The pad's level: the natural ground under its middle, never below the shore.
       let sum = 0;
@@ -116,12 +116,13 @@ export class Surface {
   }
 
   /** The pad a point lies on, with its blend weight (1 inside the radius, easing to 0 at its edge). */
-  padAt(dir: Vector3): { pad: Pad; w: number } | null {
+  padAt(dir: Vector3, growKm = 0): { pad: Pad; w: number } | null {
     for (const pad of this.pads) {
       const c = dir.dot(pad.dir);
-      if (c < pad.cosOuter) continue;
+      if (c < Math.cos(Math.acos(pad.cosOuter) + (growKm * PAD_BLEND) / EARTH_RADIUS)) continue;
       const d = Math.acos(Math.min(1, c)) * EARTH_RADIUS;
-      const w = 1 - smoothstep(pad.radiusKm, pad.radiusKm * PAD_BLEND, d);
+      const r = pad.radiusKm + growKm;
+      const w = 1 - smoothstep(r, r * PAD_BLEND, d);
       if (w > 0) return { pad, w };
     }
     return null;
@@ -131,7 +132,9 @@ export class Surface {
   height(dir: Vector3, ll: LatLon, real: boolean, minKm: number): number {
     const h = this.natural(dir, ll, real, minKm);
     if (real) return h;
-    const p = this.padAt(dir);
+    // Coarse tiles flatten a wider pad (by about two cells), so their big facets never rise through the
+    // diorama's ground while finer tiles load.
+    const p = this.padAt(dir, minKm >= 0.1 ? minKm : 0);
     return p ? h + (p.pad.heightKm - h) * p.w : h;
   }
 

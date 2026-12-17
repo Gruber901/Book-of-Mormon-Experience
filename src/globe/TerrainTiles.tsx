@@ -141,30 +141,60 @@ export function Terrain({ surface, material }: { surface: Surface; material: Mat
     // The horizon, widened a little for mountains that rise above it.
     const horizon = Math.acos(Math.min(1, EARTH_RADIUS / Math.max(camLen, EARTH_RADIUS + 0.01))) + 0.03;
 
-    const draw: Entry[] = [];
     const want: { n: Node; d: number }[] = [];
-    const visit = (n: Node) => {
+    const culled = (n: Node) => {
       // Cull tiles past the horizon or outside the view.
       const ang = camDir.angleTo(sphere.center.copy(n.center).normalize());
-      if (ang > horizon + n.angle) return;
+      if (ang > horizon + n.angle) return true;
       sphere.center.copy(n.center);
       sphere.radius = n.radius;
-      if (!frustum.intersectsSphere(sphere)) return;
+      return !frustum.intersectsSphere(sphere);
+    };
+    const use = (e: Entry) => {
+      e.used = frame.current;
+      return [e];
+    };
+    // Cached tiles that cover a node completely: itself, or finer tiles already built (when zooming out
+    // past a tile that was forgotten). Null when there is a gap.
+    const cached = (n: Node, depth: number): Entry[] | null => {
+      if (culled(n)) return [];
+      const self = cache.get(n.key);
+      if (self) return use(self);
+      if (depth <= 0 || n.t.level >= n.maxLevel) return null;
+      const out: Entry[] = [];
+      for (const k of children(n.t)) {
+        const r = cached(nodeOf(k), depth - 1);
+        if (!r) return null;
+        out.push(...r);
+      }
+      return out;
+    };
+    // The tiles to draw for a node, never leaving a hole: until finer tiles are ready, the coarser one
+    // stays, and while a coarse one is missing, finer ones fill in. Null when nothing can cover it yet.
+    const visit = (n: Node): Entry[] | null => {
+      if (culled(n)) return [];
       const dist = Math.max(1e-3, cam.position.distanceTo(n.center) - n.radius);
       const px = (cellKmAt(n.t.level) / dist) * focal;
       const self = cache.get(n.key);
       if (px > target && n.t.level < n.maxLevel) {
         const kids = children(n.t).map(nodeOf);
-        if (kids.every((k) => cache.has(k.key))) {
-          for (const k of kids) visit(k);
-          return;
-        }
         for (const k of kids) if (!cache.has(k.key)) want.push({ n: k, d: dist });
+        const out: Entry[] = [];
+        let ok = true;
+        for (const k of kids) {
+          const r = cache.has(k.key) ? visit(k) : cached(k, 2);
+          if (!r) {
+            ok = false;
+            break;
+          }
+          out.push(...r);
+        }
+        if (ok) return out;
+        return self ? use(self) : null;
       }
-      if (self) {
-        self.used = frame.current;
-        draw.push(self);
-      } else want.push({ n, d: dist });
+      if (self) return use(self);
+      want.push({ n, d: dist });
+      return cached(n, 3);
     };
 
     const roots = [0, 1, 2, 3, 4, 5].map((face) => nodeOf({ face, level: 0, x: 0, y: 0 }));
@@ -174,7 +204,8 @@ export function Terrain({ surface, material }: { surface: Surface; material: Mat
         const { arrays, center } = buildTile(surface, r.t);
         add(r.key, arrays, center);
       }
-    for (const r of roots) visit(r);
+    const draw: Entry[] = [];
+    for (const r of roots) draw.push(...(visit(r) ?? use(cache.get(r.key)!)));
 
     // Ask the workers for what's wanted, coarse and near first.
     want.sort((a, b) => a.n.t.level - b.n.t.level || a.d - b.d);

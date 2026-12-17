@@ -227,9 +227,9 @@ function addGround(b: Builder, elements: ElementT[], color: string, seed: number
     const a = (i / N) * Math.PI * 2;
     const c = Math.cos(a), sn = Math.sin(a);
     const k = 1 + 0.07 * noise3(c * 2.5 + seed, sn * 2.5, seed * 0.31);
-    rim.push([cx + Math.sign(c) * Math.pow(Math.abs(c), 0.45) * rx * k, 0.35, -(cn + Math.sign(sn) * Math.pow(Math.abs(sn), 0.45) * rn * k)]);
+    rim.push([cx + Math.sign(c) * Math.pow(Math.abs(c), 0.45) * rx * k, 0.6, -(cn + Math.sign(sn) * Math.pow(Math.abs(sn), 0.45) * rn * k)]);
   }
-  const center: [number, number, number] = [cx, 0.35, -cn];
+  const center: [number, number, number] = [cx, 0.6, -cn];
   for (let i = 0; i < N; i++) {
     const p = [center, rim[(i + 1) % N], rim[i]];
     b.poly(p, color, PAT.earth, p.map((q) => [q[0] * 0.25, q[2] * 0.25] as [number, number]));
@@ -250,6 +250,8 @@ export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; ancho
   // Every kit piece without a hotspot, and the settled ground, in one mesh.
   const merged = useMemo(() => {
     const b = new Builder();
+    // The ground is there from the start (no pop-up), so the land never shows through it.
+    b.delay = -100;
     if (groundColor) addGround(b, elements, groundColor, stage.id.length);
     const ground = b.geometry();
     const kit = elements
