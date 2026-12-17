@@ -90,6 +90,8 @@ export function Labels() {
       // Region names give way to place names as the camera comes down.
       if (l.rank === 0) a *= Math.min(1, Math.max(0, (camDist - 1600) / 900));
       if (l.interpreted) a *= 1 - morph;
+      // Inside a diorama the stage's own tags take over.
+      a *= Math.min(1, Math.max(0, (camDist - 2) / 3));
       // Hide past the horizon.
       normal.copy(s.position).normalize();
       toCam.copy(camera.position).sub(s.position).normalize();

@@ -8,6 +8,8 @@ import { cameraPose, clipPlanes, flight, MAX_DISTANCE_KM, MIN_DISTANCE_KM, tierO
 import { useStore } from '../state/store';
 import { loadWorld } from '../globe/worldData';
 import { terrainHeightKm } from '../globe/terrain';
+import { distanceKm } from '../globe/geo';
+import { openTile } from '../stage/openTile';
 
 /** The view as of the last frame. Read it in useFrame; never mutate it. */
 export const liveView: View & { groundKm: number; tier: ReturnType<typeof tierOf> } = {
@@ -128,9 +130,10 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
     }
     const v = view.current;
     // Follow the terrain under the focus, smoothed so hills don't jolt the camera.
-    const g = Math.max(0, terrainHeightKm(v.focus, world.globe, world.detail));
+    // On an open stage, rest on its tile; elsewhere on the terrain.
+    const onTile = openTile.id && distanceKm(v.focus, openTile.anchor) < openTile.radiusKm * 3;
+    const g = onTile ? openTile.heightKm : Math.max(0, terrainHeightKm(v.focus, world.globe, world.detail));
     ground.current = ground.current === null ? g : ground.current + (g - ground.current) * Math.min(1, dt * 4);
-    // Never let the camera sink below the ground in front of it.
     const pose = cameraPose(v, ground.current);
     camera.position.copy(pose.position);
     camera.up.copy(pose.up);

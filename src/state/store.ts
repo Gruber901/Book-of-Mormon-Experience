@@ -13,6 +13,9 @@ export type CameraTarget = { at: LatLon; distanceKm: number; tilt?: number; head
 
 export type Selection = { kind: 'step' | 'teaching' | 'location' | 'stage' | 'hotspot'; id: string; title?: string; text?: string; refs?: string[] } | null;
 
+/** What placement mode last picked: a point on the globe and, inside an open stage, its offset in metres. */
+export type PlacementHit = { lat: number; lon: number; stage?: string; offset?: [number, number] } | null;
+
 type State = {
   /** The current step id (moment or card). */
   stepId: string | null;
@@ -29,6 +32,7 @@ type State = {
   morph: number;
   quality: Quality;
   placement: boolean;
+  placementHit: PlacementHit;
   /** The stage currently open as a diorama. */
   openStage: string | null;
 
@@ -42,6 +46,7 @@ type State = {
   setMorph(morph: number): void;
   setQuality(q: Quality): void;
   setPlacement(on: boolean): void;
+  setPlacementHit(hit: PlacementHit): void;
   setOpenStage(id: string | null): void;
 };
 
@@ -59,6 +64,7 @@ export const useStore = create<State>((set) => ({
   morph: 0,
   quality: savedQuality,
   placement: false,
+  placementHit: null,
   openStage: null,
 
   setStep: (stepId, year, lighting) => set((s) => ({ stepId, year: year ?? s.year, lighting })),
@@ -73,6 +79,7 @@ export const useStore = create<State>((set) => ({
     if (typeof localStorage !== 'undefined') localStorage.setItem('quality', quality);
     set({ quality });
   },
-  setPlacement: (placement) => set({ placement }),
+  setPlacement: (placement) => set({ placement, placementHit: null }),
+  setPlacementHit: (placementHit) => set({ placementHit }),
   setOpenStage: (openStage) => set({ openStage }),
 }));

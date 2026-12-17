@@ -23,6 +23,9 @@ export const SHOTS: Record<string, string> = {
   'era-darkness-ad34': 'lat=10&lon=-80&d=11000&year=34&light=darkness',
   'morph-real-americas': 'lat=15&lon=-85&d=9000&morph=1&year=1827',
   'quality-low': 'lat=7.5&lon=-89.5&d=700&tilt=50&quality=low',
+  'diorama-n3-jerusalem': 'step=n3-plates-of-brass',
+  'tour-590bc-lehis-trail': 'step=n10-the-crossing&lat=10&lon=10&d=13000',
+  'tour-n3-from-region': 'step=n3-plates-of-brass&lat=26&lon=38&d=1800&tilt=25',
 };
 
 async function launch(): Promise<Browser> {

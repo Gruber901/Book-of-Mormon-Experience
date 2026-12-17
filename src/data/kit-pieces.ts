@@ -1,5 +1,5 @@
 // The architecture kit's piece names. Content may only use these in `type: kit` elements; the content build
-// checks it, and src/scene/kit.tsx must implement every one (a test checks that too).
+// checks it, and src/stage/kit.tsx must implement every one (its PIECES record is typed by this list, so tsc checks it).
 export const KIT_PIECES = [
   'house', // mud-brick house, flat roof
   'house-large', // two-storey house with courtyard wall

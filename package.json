@@ -13,7 +13,9 @@
     "parse:scripture": "tsx tools/parse-scripture.ts",
     "build:world": "tsx tools/build-world-map.ts",
     "build:content": "tsx tools/build-content.ts && tsx tools/check-quotes.ts",
-    "screenshots": "tsx tools/screenshots.ts"
+    "screenshots": "tsx tools/screenshots.ts",
+    "test:e2e": "playwright test",
+    "pretest": "tsx tools/build-content.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

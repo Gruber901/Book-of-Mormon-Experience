@@ -7,6 +7,15 @@ import { CameraRig } from './camera/CameraRig';
 import { LookController, PostFX, currentLook } from './render/PostFX';
 import { useStore } from './state/store';
 import { readUrlState } from './urlState';
+import { Journeys } from './world/Journeys';
+import { Markers } from './world/Markers';
+import { StageLoader } from './stage/StageLoader';
+import { PlacementPanel, PlacementPicker } from './dev/Placement';
+import { TestHooks } from './dev/TestHooks';
+import { InfoPanel } from './ui/InfoPanel';
+import { FlashbackBanner, Scrubber, TourControls, useTourKeys } from './ui/Timeline';
+import { loadIndex } from './data/content';
+import { goToStep } from './state/actions';
 
 
 // r3f-perf is a dev tool: in production builds this is null and the import is dropped.
@@ -63,6 +72,30 @@ function Background() {
   return null;
 }
 
+/** The DOM interface around the canvas: panel, timeline, banner. */
+function Chrome() {
+  useTourKeys();
+  // A ?step= in the URL opens that step (tests, shared links), arriving without a flight.
+  useEffect(() => {
+    if (!url.step) return;
+    loadIndex().then((index) => {
+      goToStep(index, url.step!, { fly: false });
+      const s = index.steps.find((x) => x.id === url.step);
+      if (s && !url.view.focus) import('./state/actions').then(({ cameraFor }) => useStore.getState().flyTo({ ...cameraFor(index, s), instant: true }));
+    });
+  }, []);
+  return (
+    <>
+      <InfoPanel />
+      <FlashbackBanner />
+      <div className="timeline">
+        <TourControls />
+        <Scrubber />
+      </div>
+    </>
+  );
+}
+
 export function App() {
   const quality = useStore((s) => s.quality);
   const setQuality = useStore((s) => s.setQuality);
@@ -93,6 +126,11 @@ export function App() {
           <Labels />
           <LookController />
           <PostFX />
+          <Journeys />
+          <Markers />
+          <StageLoader />
+          <PlacementPicker />
+          <TestHooks />
           <ReadySignal />
         </Suspense>
         {Perf && url.perf && (
@@ -102,6 +140,10 @@ export function App() {
         )}
       </Canvas>
       <LookOverlay />
+      <Suspense fallback={<div className="loading-screen">Opening the record…</div>}>
+        <Chrome />
+      </Suspense>
+      <PlacementPanel />
       <button className="quality" onClick={() => setQuality(quality === 'high' ? 'low' : 'high')} title="Graphics quality">
         {quality === 'high' ? 'High quality' : 'Low quality'}
       </button>

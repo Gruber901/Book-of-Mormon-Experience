@@ -12,3 +12,69 @@ cast: [ nephi, laman, lemuel, sam, laban, zoram, lehi, sariah ]
 props: [ plates-of-brass, sword-of-laban ]
 summary: Nephi and his brothers return to Jerusalem for the plates of brass. After Laban refuses them and takes their property, Nephi goes alone by night, "not knowing beforehand the things which I should do," is led by the Spirit, obtains the plates, and brings Zoram back with him.
 refs: [ 1ne.3, 1ne.4, 1ne.5, 1ne.6 ]
+# The night Nephi returns alone (1 Ne 4:5-38). Laban's fall is not shown: violence is implied, not shown.
+elements:
+  - id: laban-house
+    type: kit
+    piece: house-large
+    offset: [70, 90]
+    rotation: -10
+    hotspot:
+      title: The house of Laban
+      text: Laman goes in first; then the brothers offer their gold and silver, and Laban takes it and sends his servants after them. By night Nephi comes near the house again, led by the Spirit.
+      refs: [1ne.3-4]
+  - id: treasury
+    type: kit
+    piece: house
+    offset: [150, 50]
+    rotation: 8
+    color: "#d9c79c"
+    hotspot:
+      title: The treasury of Laban
+      text: Nephi meets the servant who has the keys of the treasury and goes in with him for the engravings on the plates of brass.
+      refs: [1ne.4.20-26]
+  - id: nephi
+    type: cutout
+    character: nephi
+    offset: [-5, 35]
+  - id: zoram
+    type: cutout
+    character: zoram
+    offset: [125, 30]
+    hotspot:
+      title: Zoram, the servant of Laban
+      text: Zoram takes courage at Nephi's words and makes an oath to tarry with them from that time forth.
+      refs: [1ne.4.20, 1ne.4.30-37]
+  - id: plates-of-brass
+    type: object
+    object: plates-of-brass
+    offset: [160, 12]
+    hotspot:
+      title: The plates of brass
+      text: The record of the Jews and a genealogy of Lehi's forefathers, engraven upon plates of brass.
+      refs: [1ne.3.3, 1ne.5.10-16]
+  - id: cavity-of-a-rock
+    type: kit
+    piece: cave
+    offset: [-130, -150]
+    rotation: 20
+    hotspot:
+      title: The cavity of a rock
+      text: The brothers hide here after Laban's servants chase them. An angel of the Lord comes and tells them to go up to Jerusalem again.
+      refs: [1ne.3.27-31]
+  - id: laman
+    type: cutout
+    character: laman
+    offset: [-90, -128]
+  - id: lemuel
+    type: cutout
+    character: lemuel
+    offset: [-55, -138]
+  - id: sam
+    type: cutout
+    character: sam
+    offset: [-112, -108]
+  - id: led-by-the-spirit
+    type: caption
+    text: "\"I was led by the Spirit, not knowing beforehand the things which I should do.\" (1 Ne 4:6)"
+    offset: [20, 150]

@@ -12,5 +12,5 @@
     "isolatedModules": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src", "tools"]
+  "include": ["src", "tools", "tests", "playwright.config.ts"]
 }

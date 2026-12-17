@@ -171,7 +171,7 @@ const ElementBase = {
   hotspot: z.strictObject({ title: z.string(), text: z.string().optional(), refs: z.array(Ref).min(1) }).optional(),
 };
 
-/** A piece of the architecture kit (src/scene/kit.ts), e.g. "house", "wall", "tower". */
+/** A piece of the architecture kit (src/stage/kit.tsx), e.g. "house", "wall", "tower". */
 const KitElement = z.strictObject({ ...ElementBase, type: z.literal('kit'), piece: z.string(), color: HexColor.optional() });
 /** A character standee. */
 const CutoutElement = z.strictObject({
