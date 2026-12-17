@@ -248,20 +248,73 @@ function temple(b: Builder, o: PieceOpts) {
   b.cylinder(1.0, 1.2, 0.9, 10, [-5.8, 2.6, 4.4], '#b08a4a');
 }
 
+/**
+ * A Bedouin-style "house of hair": a long, low tent of goat-hair cloth woven in dark stripes, its roof sagging
+ * between rows of poles and pulled out by guy ropes, the back and sides walled with cloth and the front open
+ * on a rug, with jars and a rolled blanket. Seeds vary the size, the cloth and the props.
+ */
 function tent(b: Builder, o: PieceOpts) {
   const r = rng(o.seed);
-  const c = o.color ?? pick(r, [C.cloth, C.cloth, '#e6d6b0']);
-  const striped = r() < 0.35;
-  const L = 4.2, W = 3.6, H = 2.6;
-  const roof = striped ? C.stripe : c;
-  b.quad([-L / 2, 0, W / 2], [L / 2, 0, W / 2], [L / 2, H, 0], [-L / 2, H, 0], roof, PAT.cloth);
-  b.quad([L / 2, 0, -W / 2], [-L / 2, 0, -W / 2], [-L / 2, H, 0], [L / 2, H, 0], roof, PAT.cloth);
-  b.poly([[L / 2, 0, W / 2], [L / 2, 0, -W / 2], [L / 2, H, 0]], c, PAT.cloth, [[0, 0], [W, 0], [W / 2, H]], [0, 0]);
-  b.poly([[-L / 2, 0, -W / 2], [-L / 2, 0, W / 2], [-L / 2, H, 0]], c, PAT.cloth, [[0, 0], [W, 0], [W / 2, H]], [0, 0]);
-  b.poly([[L / 2 + 0.02, 0, 0.7], [L / 2 + 0.02, 0, -0.7], [L / 2 + 0.02, H * 0.7, 0]], C.open, PAT.plain, [[0, 0], [1.4, 0], [0.7, 1.8]]);
-  for (const x of [-L / 2 - 0.1, L / 2 + 0.1]) b.box([0.12, H + 0.5, 0.12], [x, 0, 0], C.wood, PAT.wood);
-  for (const x of [-L / 2 - 0.1, L / 2 + 0.1]) b.with({ at: [x * 1.25, 0, 0], rotZ: x > 0 ? -0.75 : 0.75 }, () => b.box([0.04, 3.4, 0.04], [0, 0, 0], '#7a6a50', PAT.plain, { ink: false }));
-  if (r() < 0.5) jars(b, r, [L / 2 + 0.6, 0, 1.2]);
+  const L = 7 + r() * 2.5, D = 4.6 + r() * 0.8;
+  const front = 1.9, ridge = 2.5, back = 1.3;
+  const light = o.color !== undefined || r() < 0.2;
+  const stripes = light ? [o.color ?? '#d9c6a0', '#c8b088', '#e3d3b0', '#b0563a'] : ['#4a3a2e', '#5e4a3a', '#3e3128', '#6e5a44'];
+  const under = light ? '#a8926e' : '#2e241d';
+  const bays = 3;
+  const sag = 0.28;
+  // Roof height across the tent (z: +D/2 front, 0 ridge, -D/2 back) and along it (sagging between pole rows).
+  const y = (x: number, z: number) => {
+    const t = z >= 0 ? z / (D / 2) : -z / (D / 2);
+    const base = z >= 0 ? ridge + (front - ridge) * t : ridge + (back - ridge) * t;
+    const u = ((x + L / 2) / L) * bays;
+    return base - sag * Math.pow(Math.sin(Math.PI * u), 2) * (1 - 0.5 * t);
+  };
+  const nx = bays * 4, nz = 6;
+  for (let iz = 0; iz < nz; iz++) {
+    const z0 = D / 2 - (iz * D) / nz, z1 = D / 2 - ((iz + 1) * D) / nz;
+    const color = stripes[iz % stripes.length];
+    for (let ix = 0; ix < nx; ix++) {
+      const x0 = -L / 2 + (ix * L) / nx, x1 = -L / 2 + ((ix + 1) * L) / nx;
+      const p: V3[] = [[x0, y(x0, z0), z0], [x1, y(x1, z0), z0], [x1, y(x1, z1), z1], [x0, y(x0, z1), z1]];
+      b.quad(p[0], p[1], p[2], p[3], color, PAT.cloth, false);
+      b.quad(p[3], p[2], p[1], p[0], under, PAT.cloth, false); // the underside, seen through the open front
+    }
+  }
+  // Cloth walls: the back, and each side from the back to the ridge; the front half of the sides is open.
+  const wall = light ? '#cbb68e' : '#46372b';
+  for (let ix = 0; ix < nx; ix++) {
+    const x0 = -L / 2 + (ix * L) / nx, x1 = -L / 2 + ((ix + 1) * L) / nx;
+    const q: V3[] = [[x1, 0, -D / 2], [x0, 0, -D / 2], [x0, y(x0, -D / 2), -D / 2], [x1, y(x1, -D / 2), -D / 2]];
+    b.quad(q[0], q[1], q[2], q[3], wall, PAT.cloth, false);
+    b.quad(q[3], q[2], q[1], q[0], under, PAT.cloth, false); // its inside, seen through the open front
+    // A short valance hanging from the front edge, both faces.
+    const f0: V3 = [x0, y(x0, D / 2), D / 2], f1: V3 = [x1, y(x1, D / 2), D / 2];
+    const v: V3[] = [[x0, f0[1] - 0.45, D / 2], [x1, f1[1] - 0.45, D / 2], f1, f0];
+    b.quad(v[0], v[1], v[2], v[3], stripes[0], PAT.cloth, false);
+    b.quad(v[3], v[2], v[1], v[0], under, PAT.cloth, false);
+  }
+  for (const sx of [-1, 1]) {
+    const x = (sx * L) / 2;
+    const pts: V3[] = [[x, 0, -D / 2], [x, 0, 0.3], [x, y(x, 0.3), 0.3], [x, y(x, 0), 0], [x, y(x, -D / 2), -D / 2]];
+    b.poly(sx > 0 ? pts : [...pts].reverse(), wall, PAT.cloth, pts.map((q) => [q[2], q[1]] as [number, number]));
+    b.poly(sx > 0 ? [...pts].reverse() : pts, under, PAT.cloth, pts.map((q) => [q[2], q[1]] as [number, number]));
+  }
+  // Poles under each row, a rug on the floor inside, and the guy ropes and pegs in front and behind.
+  for (let k = 0; k <= bays; k++) {
+    const x = -L / 2 + (k * L) / bays;
+    for (const z of [D / 2, 0]) b.box([0.12, y(x, z), 0.12], [x, 0, z], C.wood, PAT.wood);
+    for (const [z, dir] of [[D / 2, 1], [-D / 2, -1]] as const)
+      b.with({ at: [x, y(x, z) * 0.98, z], rotX: -dir * 0.95 }, () => {
+        const len = (y(x, z) * 0.98) / Math.cos(0.95);
+        b.box([0.03, len, 0.03], [0, -len, 0], '#b9a682', PAT.plain, { ink: false });
+        b.box([0.1, 0.3, 0.1], [0, -len - 0.1, 0], C.wood, PAT.wood, { ink: false });
+      });
+  }
+  b.box([L * 0.7, 0.04, D * 0.55], [0, 0, D * 0.12], pick(r, ['#9e3b2c', '#8a4a2a', '#7a3a3a']), PAT.cloth, { ink: false });
+  // A rolled blanket and a few jars by the door.
+  b.with({ at: [-L * 0.28, 0.25, D / 2 + 0.4], rotZ: Math.PI / 2 }, () => b.cylinder(0.25, 0.25, 1.2, 8, [0, -0.6, 0], '#c9b48e', PAT.cloth));
+  jars(b, r, [L * 0.25, 0, D / 2 + 0.6]);
+  if (r() < 0.6) jars(b, r, [-L / 2 - 0.5, 0, D * 0.1]);
 }
 
 function tree(b: Builder, o: PieceOpts, at: V3 = [0, 0, 0], k = 1) {

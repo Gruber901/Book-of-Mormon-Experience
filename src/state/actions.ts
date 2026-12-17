@@ -19,6 +19,12 @@ export function beatStage(step: Step, beat: number): string | undefined {
 }
 
 /** Where the camera frames a step (and, for a diorama with beats, one of its beats). */
+/**
+ * Every diorama camera lands this much closer than its authored distance (user feedback, Phase 2: landing on
+ * a scene should be a little more zoomed in). One knob, so content distances keep their proportions.
+ */
+export const LANDING_ZOOM = 0.82;
+
 export function cameraFor(index: ContentIndex, step: Step, beat = 0): CameraTarget {
   const loc = (id?: string) => (id ? index.locations.find((l) => l.id === id)?.position : undefined);
   if (step.kind === 'moment') {
@@ -30,7 +36,7 @@ export function cameraFor(index: ContentIndex, step: Step, beat = 0): CameraTarg
       // move it.
       const c = { ...stage.camera, ...b?.camera };
       const at = b?.camera?.at ? offsetLatLon(stage.anchor, b.camera.at) : stage.anchor;
-      return { at, distanceKm: (c.distance * STAGE_SCALE) / 1000, tilt: c.tilt, heading: c.heading };
+      return { at, distanceKm: (c.distance * STAGE_SCALE * LANDING_ZOOM) / 1000, tilt: c.tilt, heading: c.heading };
     }
     const journey = step.journey ? index.journeys.find((j) => j.id === step.journey) : undefined;
     if (journey && !stage) return frame(journey.waypoints.map((w) => (typeof w.at === 'string' ? loc(w.at) : w.at)).filter((p): p is LatLon => !!p));
