@@ -46,7 +46,7 @@ Battles are told by banners, armies facing each other, smoke, ruins and the afte
 | forest | `#62904a` | sand (beach) | `#ead3a0` |
 | valley | `#8db85a` | tundra | `#a8ae8e` |
 
-Each terrain facet is one flat color (its biome) lit by the toon ramp, plus a small per-facet brightness jitter (±4%) so large plains read as painted, not plastic.
+Each terrain facet has its biome color (blended with its neighbours where biomes meet), a small per-facet brightness jitter (±4%), and the shader's colour drift, so large plains read as painted, not plastic.
 
 ### Ocean bands (by distance from the shore)
 | From | Hex | |
@@ -87,7 +87,8 @@ Lamanite and Nephite are distinguished by banner color and clothing, not by skin
 
 ## Lighting
 - **Key light** from the upper left of the view (warm, `#fff1d6`), **fill** from the sky (`#cfe3f0`, low). No hard shadows.
-- **Toon ramp:** 3 steps for terrain and kit pieces: shadow 0.62, mid 0.84, lit 1.0 (multiplied into the base color). Steps are hard edges.
+- **Toon ramp:** 3 steps for terrain and kit pieces: shadow 0.62, mid 0.84, lit 1.0 (multiplied into the base color). Steps are hard edges on kit pieces and trees. The land uses smooth normals with a hint of the facet, and the steps have soft shoulders.
+- **Warm light, cool shadow** on the land: lit faces lean gold, shadows lean violet-blue. Hollows are a little darker and ridges a little lighter, and the colour drifts in soft patches at several sizes (`src/globe/materials.ts`).
 - **Era moods** (`MOODS` in the palette):
   - neutral: a faint warm grade (`#fff4e0`, 8%);
   - golden, for the visit of Christ and the Era of Peace: warmer and brighter (`#ffd27a`, 32%);

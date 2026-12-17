@@ -9,7 +9,7 @@
 import { BufferAttribute, BufferGeometry, Vector3 } from 'three';
 import { BIOME } from './biomes';
 import { BIOME_COLORS, hexToRgb, PALETTE } from '../style/palette';
-import { EARTH_RADIUS, vec3ToLatLon, type LatLon } from './geo';
+import { EARTH_RADIUS, latLonToVec3, vec3ToLatLon, type LatLon } from './geo';
 import { hash3, noise3 } from './noise';
 import type { Surface } from './surface';
 
@@ -91,6 +91,10 @@ const TREE_DENSITY: Record<number, number> = {
 /** Biomes whose trees are pointed (pines) rather than round. */
 const PINES = new Set<number>([BIOME.mountain, BIOME.jungleHighland]);
 
+/** Offsets (in blend radii) of the biome samples blended into a fine facet's colour. */
+const BLEND_TAPS = [[0.7, 0.2], [-0.2, 0.7], [-0.7, -0.2], [0.2, -0.7], [0, 0]] as const;
+const tapDir = new Vector3();
+
 const mixRgb = (a: Rgb, b: Rgb, t: number): Rgb => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
 // ------------------------------------------------------------------------------------------- building
@@ -101,7 +105,12 @@ class Out {
   col: number[] = [];
   col2: number[] = [];
   hh: number[] = [];
-  vert(p: Vector3, p2: Vector3, c: Rgb, c2: Rgb, h: number, h2: number) {
+  nrm: number[] = [];
+  nrm2: number[] = [];
+  /** `n`, `n2`: smooth ground normals (world space); leave out for pieces lit by their own facets (trees, skirts). */
+  vert(p: Vector3, p2: Vector3, c: Rgb, c2: Rgb, h: number, h2: number, n: Vector3 = ZERO, n2: Vector3 = ZERO) {
+    this.nrm.push(n.x, n.y, n.z);
+    this.nrm2.push(n2.x, n2.y, n2.z);
     this.pos.push(p.x, p.y, p.z);
     this.pos2.push(p2.x, p2.y, p2.z);
     this.col.push(c[0], c[1], c[2]);
@@ -110,12 +119,15 @@ class Out {
   }
   arrays(): TileArrays {
     const u8 = (a: number[]) => Uint8Array.from(a, (v) => Math.max(0, Math.min(255, Math.round(v * 255))));
-    return { pos: new Float32Array(this.pos), pos2: new Float32Array(this.pos2), col: u8(this.col), col2: u8(this.col2), hh: new Float32Array(this.hh) };
+    const i8 = (a: number[]) => Int8Array.from(a, (v) => Math.round(v * 127));
+    return { pos: new Float32Array(this.pos), pos2: new Float32Array(this.pos2), col: u8(this.col), col2: u8(this.col2), hh: new Float32Array(this.hh), nrm: i8(this.nrm), nrm2: i8(this.nrm2) };
   }
 }
 
 /** A baked tile as plain arrays, so a worker can transfer it. Colors are sRGB bytes (converted in the shader). */
-export type TileArrays = { pos: Float32Array; pos2: Float32Array; col: Uint8Array; col2: Uint8Array; hh: Float32Array };
+export type TileArrays = { pos: Float32Array; pos2: Float32Array; col: Uint8Array; col2: Uint8Array; hh: Float32Array; nrm: Int8Array; nrm2: Int8Array };
+
+const ZERO = new Vector3();
 
 export function tileGeometry(a: TileArrays): BufferGeometry {
   const g = new BufferGeometry();
@@ -124,11 +136,13 @@ export function tileGeometry(a: TileArrays): BufferGeometry {
   g.setAttribute('color', new BufferAttribute(a.col, 3, true));
   g.setAttribute('color2', new BufferAttribute(a.col2, 3, true));
   g.setAttribute('heights', new BufferAttribute(a.hh, 2));
+  g.setAttribute('normal', new BufferAttribute(a.nrm, 3, true));
+  g.setAttribute('normal2', new BufferAttribute(a.nrm2, 3, true));
   g.computeBoundingSphere();
   return g;
 }
 
-type GridVertex = { dir: Vector3; ll: LatLon; h: number; h2: number; p: Vector3; p2: Vector3 };
+type GridVertex = { dir: Vector3; ll: LatLon; h: number; h2: number; p: Vector3; p2: Vector3; n: Vector3; n2: Vector3; cav: number };
 
 const e1 = new Vector3(), e2 = new Vector3(), fn = new Vector3(), cen = new Vector3();
 
@@ -140,13 +154,28 @@ function facetColor(surface: Surface, a: GridVertex, b: GridVertex, c: GridVerte
   const ll = vec3ToLatLon(cen);
   const mean = (ha + hb + hc) / 3, lo = Math.min(ha, hb, hc), hi = Math.max(ha, hb, hc);
   let biome = surface.biome(cen, ll, real, cellKm);
-  if (!real) {
-  }
   if (hi < 0) return biomeRgb[BIOME.water] ?? SAND; // under the sea: the shader paints it as water
   if (biome === BIOME.water) biome = BIOME.sand; // any part above the sea is shore, never sea
   let k: Rgb = biomeRgb[biome] ?? biomeRgb[BIOME.hills];
-  // Beaches where the land meets the sea, once the camera is close enough for them to read.
-  if (cellKm < 14 && mean > 0 && lo < 0.25 && biome !== BIOME.snow) k = SAND;
+  // Once facets are smaller than the biome map's pixels, blend the biome colours around the facet, so
+  // the map's pixels never show as hard-edged blocks: borders read as soft, brushed transitions.
+  const pxKm = surface.biomePxDeg(ll, real) * 111.2;
+  if (cellKm < pxKm * 0.7) {
+    const r = pxKm * 0.9;
+    const sum: Rgb = [0, 0, 0];
+    for (const [dx, dy] of BLEND_TAPS) {
+      const q = { lat: ll.lat + (dy * r) / 111.2, lon: ll.lon + (dx * r) / (111.2 * Math.cos((ll.lat * Math.PI) / 180)) };
+      let bq = surface.biome(latLonToVec3(q, 1, tapDir), q, real, cellKm);
+      if (bq === BIOME.water) bq = BIOME.sand;
+      const kq = biomeRgb[bq] ?? k;
+      sum[0] += kq[0]; sum[1] += kq[1]; sum[2] += kq[2];
+    }
+    const n = BLEND_TAPS.length;
+    k = mixRgb(k, [sum[0] / n, sum[1] / n, sum[2] / n], 0.6);
+  }
+  // Beaches where the land meets the sea (at every tile size, so neighbouring tiles agree).
+  // The sand fades out up the slope rather than stopping at a line.
+  if (mean > 0 && lo < 0.3 && biome !== BIOME.snow) k = mixRgb(k, SAND, 1 - Math.min(1, Math.max(0, (mean - 0.08) / 0.25)));
   // Steep faces show their earth or stone: cliffs, bluffs and canyon walls.
   e1.subVectors(pb, pa);
   e2.subVectors(pc, pa);
@@ -155,6 +184,13 @@ function facetColor(surface: Surface, a: GridVertex, b: GridVertex, c: GridVerte
   if (tilt < 0.88 && mean > 0.3) {
     const rock = biome === BIOME.mountain || biome === BIOME.snow || biome === BIOME.jungleHighland ? CLIFF_STONE : CLIFF_EARTH;
     k = mixRgb(k, rock, Math.min(0.75, (0.88 - tilt) * 5));
+  }
+  // Hollows (valleys, wadis, the foot of a slope) a little darker and ridges a little lighter, like a
+  // painter's shading; the shader adds the colour drift and the warm light and cool shadow.
+  if (!real && hi > 0) {
+    const cav = (a.cav + b.cav + c.cav) / 3;
+    const f = cav > 0 ? 1 - Math.min(0.16, cav * 0.55) : 1 + Math.min(0.07, -cav * 0.3);
+    k = [k[0] * f, k[1] * f, k[2] * f];
   }
   // Painted variety: broad patches, then a small per-facet jitter (style bible: ±4%).
   const x = cen.x * EARTH_RADIUS, y = cen.y * EARTH_RADIUS, z = cen.z * EARTH_RADIUS;
@@ -239,14 +275,30 @@ export function buildTile(surface: Surface, t: TileKey): { arrays: TileArrays; c
       const h2 = surface.height(dir, ll, true, Math.max(minKm, 3));
       const p = dir.clone().multiplyScalar(EARTH_RADIUS + Math.max(0, h)).sub(origin);
       const p2 = dir.clone().multiplyScalar(EARTH_RADIUS + Math.max(0, h2)).sub(origin);
-      grid.push({ dir, ll, h, h2, p, p2 });
+      grid.push({ dir, ll, h, h2, p, p2, n: new Vector3(), n2: new Vector3(), cav: 0 });
     }
   const at = (i: number, j: number) => grid[j * (N + 1) + i];
+  // Smooth ground normals (central differences across the grid, one-sided at the edges), so light rolls
+  // over hills instead of breaking on every facet, and each vertex's hollowness for the shading above.
+  const cl = (v: number) => Math.max(0, Math.min(N, v));
+  for (let j = 0; j <= N; j++)
+    for (let i = 0; i <= N; i++) {
+      const v = at(i, j);
+      const L = at(cl(i - 1), j), R = at(cl(i + 1), j), D = at(i, cl(j - 1)), U = at(i, cl(j + 1));
+      v.n.crossVectors(e1.subVectors(R.p, L.p), e2.subVectors(U.p, D.p)).normalize();
+      if (v.n.dot(v.dir) < 0) v.n.negate();
+      v.n2.crossVectors(e1.subVectors(R.p2, L.p2), e2.subVectors(U.p2, D.p2)).normalize();
+      if (v.n2.dot(v.dir) < 0) v.n2.negate();
+      // How far the ground two cells around sits above this point, in cells (positive in a hollow).
+      let sum = 0;
+      for (const [di, dj] of [[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -2], [2, 2], [-2, 2], [2, -2]]) sum += Math.max(0, at(cl(i + di), cl(j + dj)).h);
+      v.cav = (sum / 8 - Math.max(0, v.h)) / cellKm;
+    }
   const out = new Out();
   const tri = (a: GridVertex, b: GridVertex, c: GridVertex) => {
     const k1 = facetColor(surface, a, b, c, false, cellKm, center);
     const k2 = facetColor(surface, a, b, c, true, cellKm, center);
-    for (const v of [a, b, c]) out.vert(v.p, v.p2, k1, k2, v.h, v.h2);
+    for (const v of [a, b, c]) out.vert(v.p, v.p2, k1, k2, v.h, v.h2, v.n, v.n2);
   };
   for (let j = 0; j < N; j++)
     for (let i = 0; i < N; i++) {

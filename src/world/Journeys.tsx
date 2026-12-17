@@ -1,17 +1,18 @@
 // Journeys drawn up to the current time (storyboard §3): the route so far, with a token where the
-// travellers are. Finished trails linger, fading, for TRAIL_MEMORY_YEARS.
-import { use, useMemo, useRef } from 'react';
+// travellers are. Finished trails linger, fading, for TRAIL_MEMORY_YEARS. The trails themselves are
+// painted into the ground by the terrain shader (src/globe/trails.ts); this draws the tokens.
+import { use, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Line } from '@react-three/drei';
 import { Group, Sprite, Vector3 } from 'three';
 import { dotIcon } from './icons';
 import { loadIndex } from '../data/content';
-import { EARTH_RADIUS, latLonToVec3, slerpLatLon, distanceKm, type LatLon } from '../globe/geo';
+import { EARTH_RADIUS, latLonToVec3, type LatLon } from '../globe/geo';
 import { loadSurface } from '../globe/surface';
 import { useLift } from '../globe/Coastlines';
 import { liveView } from '../camera/CameraRig';
 import { journeyAt, stepTime, type JourneyAt } from '../state/timeline';
 import { useStore } from '../state/store';
+import { setTrails, TRAIL_UNIFORMS } from '../globe/trails';
 import { PALETTE } from '../style/palette';
 
 const VEHICLE_COLOR: Record<string, string> = { foot: PALETTE.terracotta, ship: PALETTE.softWhite, barges: PALETTE.softWhite, army: '#7a2f2a' };
@@ -30,49 +31,41 @@ export function useVisibleJourneys(): JourneyAt[] {
   }, [index, year, stepId]);
 }
 
-/** Densifies a route along great circles and lifts it just above the land or sea. */
-function routePoints(points: LatLon[], height: (p: LatLon) => number): Vector3[] {
-  const out: Vector3[] = [];
-  for (let i = 0; i < points.length; i++) {
-    if (i === 0) {
-      out.push(latLonToVec3(points[0], EARTH_RADIUS + height(points[0])));
-      continue;
-    }
-    const a = points[i - 1], b = points[i];
-    const n = Math.max(1, Math.ceil(distanceKm(a, b) / 25));
-    for (let k = 1; k <= n; k++) {
-      const p = slerpLatLon(a, b, k / n);
-      out.push(latLonToVec3(p, EARTH_RADIUS + height(p)));
-    }
-  }
-  return out;
-}
-
 export function Journeys() {
   const surface = use(loadSurface());
   const visible = useVisibleJourneys();
   const height = (p: LatLon) => surface.groundKm(p) + 0.2;
   const group = useRef<Group>(null);
   useLift(group);
+  const colorOf = (vehicle: string) => VEHICLE_COLOR[vehicle] ?? PALETTE.terracotta;
+  useEffect(() => {
+    setTrails(
+      visible
+        .filter((v) => v.drawn.length >= 2)
+        .map(({ journey, drawn, opacity }) => ({
+          points: drawn,
+          color: colorOf(journey.vehicle),
+          opacity,
+          dashed: journey.vehicle === 'ship' || journey.vehicle === 'barges',
+        })),
+    );
+  }, [visible]);
+  useEffect(() => () => setTrails([]), []);
   // Down among a diorama's pieces the trail gives way to the standees.
   useFrame(() => {
-    if (group.current) group.current.visible = liveView.distanceKm > 30;
+    const d = liveView.distanceKm;
+    TRAIL_UNIFORMS.uTrailFade.value = Math.min(1, Math.max(0, (d - 25) / 15));
+    if (group.current) group.current.visible = d > 30;
   });
   return (
     <group name="journeys" ref={group}>
-      {visible.map(({ journey, drawn, opacity, done }) => {
-        if (drawn.length < 2) return null;
-        const pts = routePoints(drawn, height);
-        const color = VEHICLE_COLOR[journey.vehicle] ?? PALETTE.terracotta;
-        const sea = journey.vehicle === 'ship' || journey.vehicle === 'barges';
+      {visible.map(({ journey, drawn, done }) => {
+        if (drawn.length < 2 || done) return null;
+        const last = drawn[drawn.length - 1];
+        const end = latLonToVec3(last, EARTH_RADIUS + height(last));
         return (
           <group key={journey.id} name={`journey-${journey.id}`}>
-            {/* An ink underline keeps light routes readable on sand and sea. */}
-            <Line points={pts} color={PALETTE.ink} lineWidth={4.5} transparent opacity={0.35 * opacity} depthWrite={false} />
-            <Line points={pts} color={color} lineWidth={2.6} dashed={sea} dashSize={30} gapSize={18} transparent opacity={opacity} depthWrite={false} />
-            {!done && (
-              <JourneyToken position={pts[pts.length - 1]} color={color} />
-            )}
+            <JourneyToken position={end} color={colorOf(journey.vehicle)} />
           </group>
         );
       })}

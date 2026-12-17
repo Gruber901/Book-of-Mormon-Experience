@@ -19,5 +19,5 @@ self.onmessage = (e: MessageEvent<WorkerInit | WorkerBuild>) => {
   }
   if (!surface) return;
   const { arrays, center } = buildTile(surface, msg.tile);
-  (self as unknown as Worker).postMessage({ key: msg.key, arrays, center }, [arrays.pos.buffer, arrays.pos2.buffer, arrays.col.buffer, arrays.col2.buffer, arrays.hh.buffer]);
+  (self as unknown as Worker).postMessage({ key: msg.key, arrays, center }, [arrays.pos.buffer, arrays.pos2.buffer, arrays.col.buffer, arrays.col2.buffer, arrays.hh.buffer, arrays.nrm.buffer, arrays.nrm2.buffer]);
 };

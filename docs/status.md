@@ -49,7 +49,7 @@ The plan was settled in an interview with the user on 2026-12-17. The full brief
 4. **The Tree of Life portal.**
 5. After those, if time allows: N4, N6, N7, N8, N10; Nephi's vision; night sky and animation; the family tree and Follow the Plates.
 
-**Art:** the user generates the main cast and key objects with Nano Banana from prompt files (`docs/art/prompts-batch-<n>.md`; batch 1 is N3) and drops them in `art-src/incoming/`.
+**Art:** the user generates the main cast and key objects with ChatGPT (Nano Banana before 2026-12-17) from prompt files (`docs/art/prompts-batch-<n>.md`; batch 1 is N3) and drops them in `art-src/incoming/`.
 
 ### Progress
 - **Milestone 1 (engine) is done** (2026-12-17):
@@ -68,6 +68,8 @@ The plan was settled in an interview with the user on 2026-12-17. The full brief
   - Names show on hover or click, and figures stand on shadows instead of bases.
   - The camp waits for batch 2 art (`docs/art/prompts-batch-2.md`: tents, the altar and a painted ground mat).
   - Night beats don't darken the scene yet (milestone 7).
+- **The painted land** (2026-12-17, from user feedback at the Valley of Lemuel; awaiting the user's look): trails painted onto the ground, smooth-lit slopes with warm light and cool shadow, colour drift, darker hollows, blended biome edges, coasts that slope up from the sea, and wider pad blends. See decisions.md, "The painted land". **Images are now generated with ChatGPT**, not Nano Banana.
+  - Still rough: the sea's shallow band shows a rectangular edge near the Gulf of Aqaba (the detail map's box), and the three trails between Jerusalem and the valley run side by side.
 - **Next, after approval:** milestone 3 (N1, N2, N5, N9, N11).
 
 ## Backlog, by phase

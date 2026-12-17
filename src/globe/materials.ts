@@ -3,6 +3,7 @@
 import { AdditiveBlending, BackSide, Color, ShaderMaterial, Texture, Vector4 } from 'three';
 import { EARTH_RADIUS } from './geo';
 import { OCEAN_BANDS, PALETTE } from '../style/palette';
+import { TRAIL_UNIFORMS, TRAILS_GLSL } from './trails';
 
 export const WORLD_UNIFORMS = {
   uTime: { value: 0 },
@@ -24,6 +25,13 @@ const LIGHTING = /* glsl */ `
   float toon(vec3 nView, vec3 upView) {
     float d = dot(nView, KEY) - dot(upView, KEY);
     return d < -0.13 ? 0.62 : d < -0.035 ? 0.84 : d > 0.09 ? 1.07 : 1.0;
+  }
+  // The same steps with soft shoulders, for the land's smooth normals: light still falls in bands, but
+  // the bands' edges are brushed rather than cut.
+  float softToon(vec3 nView, vec3 upView, float soft) {
+    float d = dot(nView, KEY) - dot(upView, KEY);
+    return 0.62 + 0.22 * smoothstep(-0.13 - soft, -0.13 + soft, d) + 0.16 * smoothstep(-0.035 - soft, -0.035 + soft, d)
+      + 0.07 * smoothstep(0.09 - soft, 0.09 + soft, d);
   }
   vec2 latLonOf(vec3 p) {
     vec3 n = normalize(p);
@@ -56,12 +64,15 @@ export function terrainMaterial(globe: Texture, real: Texture, detail: Texture, 
       uDetail: { value: detail },
       uBox: { value: detailBox },
       uOceanKm: { value: oceanKm },
+      ...TRAIL_UNIFORMS,
     },
     vertexShader: /* glsl */ `
       attribute vec3 position2;
       attribute vec3 color2;
       attribute vec2 heights;
+      attribute vec3 normal2;
       uniform float uMorph;
+      varying vec3 vNormal;
       varying vec3 vView;
       varying vec3 vUpView;
       varying vec3 vColor;
@@ -73,6 +84,8 @@ export function terrainMaterial(globe: Texture, real: Texture, detail: Texture, 
         vWorld = w.xyz;
         vColor = mix(color, color2, uMorph);
         vH = mix(heights.x, heights.y, uMorph);
+        // Tiles are only translated, so world-space normals go straight to view space.
+        vNormal = (viewMatrix * vec4(mix(normal, normal2, uMorph), 0.0)).xyz;
         vec4 mv = viewMatrix * w;
         vView = mv.xyz;
         vUpView = normalize((viewMatrix * vec4(normalize(w.xyz), 0.0)).xyz);
@@ -88,7 +101,30 @@ export function terrainMaterial(globe: Texture, real: Texture, detail: Texture, 
       varying vec3 vColor;
       varying vec3 vWorld;
       varying float vH;
+      varying vec3 vNormal;
       ${LIGHTING}
+      ${TRAILS_GLSL}
+      // Value noise on a lattice wrapped every 289 cells, so it stays precise far from the origin.
+      float h3(vec3 p) { p = mod(p, 289.0); return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+      float vnoise(vec3 p) {
+        vec3 i = floor(p), f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
+                   mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z) * 2.0 - 1.0;
+      }
+      // Painted colour drift: patches at several sizes, each fading out before it is too small to see,
+      // so the land stays lively and never shimmers at any zoom.
+      float drift(vec3 w, float pxKm) {
+        float v = 0.0, tot = 0.0;
+        float scale = 90.0;
+        for (int k = 0; k < 5; k++) {
+          float a = 1.0 - smoothstep(scale * 0.04, scale * 0.12, pxKm);
+          v += a * vnoise(w / scale + float(k) * 17.3);
+          tot += a;
+          scale *= 0.28;
+        }
+        return tot > 0.0 ? v / tot : 0.0;
+      }
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p) {
         vec2 i = floor(p), f = fract(p);
@@ -120,10 +156,30 @@ export function terrainMaterial(globe: Texture, real: Texture, detail: Texture, 
           // The sea: flat, banded, lit only by the gentle sphere term.
           c = sea(latLonOf(vWorld)) * sphereShade(up); // band colors are already linear (three.js Color)
         } else {
-          vec3 n = normalize(cross(dFdx(vView), dFdy(vView)));
+          vec3 nf = normalize(cross(dFdx(vView), dFdy(vView)));
+          float pxKm = length(fwidth(vWorld));
+          vec3 base = srgbToLinear(vColor);
+          float light;
+          if (dot(vNormal, vNormal) > 0.25) {
+            // Ground: the smooth normal with a hint of the facet, so it reads low-poly but not jagged.
+            vec3 n = normalize(mix(nf, normalize(vNormal), 0.72));
+            light = softToon(n, up, 0.03);
+            // Colour drift: warmer and rosier one way, paler and greener the other.
+            float v = drift(vWorld, pxKm);
+            base *= mix(vec3(0.93, 0.97, 1.02), vec3(1.06, 0.98, 0.90), v * 0.5 + 0.5) * (1.0 + 0.05 * v);
+          } else {
+            light = toon(nf, up); // trees and tile skirts keep their crisp facets
+          }
+          // Warm light, cool shadow: shade toward violet-blue instead of grey, and gild the lit faces.
+          float sh = clamp((light - 0.62) / 0.45, 0.0, 1.0);
+          vec3 tint = mix(vec3(0.80, 0.80, 0.98), vec3(1.05, 1.0, 0.92), sh);
           // Higher ground is a touch lighter, so plateaus and ridges read even where they are flat.
           float lift = 0.9 + 0.2 * clamp(vH / 24.0, 0.0, 1.0);
-          c = srgbToLinear(vColor) * toon(n, up) * sphereShade(up) * lift;
+          c = base * light * tint * sphereShade(up) * lift;
+        }
+        {
+          vec3 inkLin = vec3(${ink.r.toFixed(4)}, ${ink.g.toFixed(4)}, ${ink.b.toFixed(4)});
+          c = paintTrails(c, normalize(vWorld), length(fwidth(vWorld)), inkLin);
         }
         // The coastline: an ink line about 1.5 px wide where the height crosses sea level.
         float e = abs(vH) / max(fwidth(vH), 1e-5);

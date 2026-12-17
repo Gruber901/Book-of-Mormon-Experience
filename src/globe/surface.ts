@@ -10,9 +10,20 @@ import { fbm, noise3 } from './noise';
 import { loadWorld, type DataMap } from './worldData';
 import { loadIndex } from '../data/content';
 
-/** Height above sea level in km for a relief value from DataMap.relief. */
+const smoothstep = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * Height above sea level in km for a relief value from DataMap.relief. Continuous through the shore: the
+ * land's base height and the sea's first drop ease in over the last fraction of a map pixel, so coasts
+ * slope up from the water instead of standing as a wall (a map pixel's lowest land relief is 1/255).
+ */
 export function reliefToKm(relief: number): number {
-  return relief > 0 ? LAND_BASE_KM + relief * RELIEF_KM : relief * RELIEF_KM * 3 - 1;
+  return relief > 0
+    ? LAND_BASE_KM * smoothstep(0, 1 / 255, relief) + relief * RELIEF_KM
+    : relief * RELIEF_KM * 3 - smoothstep(0, 0.02, -relief);
 }
 
 /** How steep each biome's small hills are (rise over run of every octave). */
@@ -49,8 +60,8 @@ const PAD_BIOME: Record<string, number> = {
 const DETAIL_MAX_KM = 40;
 /** The finest detail anything samples (the camera and markers use it). */
 export const FINEST_KM = 0.02;
-/** Pads blend into the land between radius and this many radii. */
-const PAD_BLEND = 1.6;
+/** Pads blend into the land between radius and this many radii (wide, so the ground eases down to a pad instead of stepping). */
+const PAD_BLEND = 2.4;
 
 /** What a surface needs to know about a stage (also sent to the tile workers). */
 export type StageSite = { id: string; anchor: LatLon; radius: number; terrain: string };
@@ -58,10 +69,6 @@ export type SurfaceMaps = { globe: DataMap; real: DataMap; detail: DataMap };
 
 export type Pad = { id: string; anchor: LatLon; dir: Vector3; radiusKm: number; heightKm: number; biome: number; cosOuter: number };
 
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
 
 export class Surface {
   readonly pads: Pad[] = [];
@@ -150,6 +157,12 @@ export class Surface {
     const x = dir.x * EARTH_RADIUS * k, y = dir.y * EARTH_RADIUS * k, z = dir.z * EARTH_RADIUS * k;
     const wl = { lat: ll.lat + noise3(x, y, z) * pxDeg * 0.9, lon: ll.lon + noise3(x + 31.7, y - 11.3, z + 5.1) * pxDeg * 0.9 };
     return map.nearest(wl, 2);
+  }
+
+  /** The size of a biome map pixel at a point, in degrees. */
+  biomePxDeg(ll: LatLon, real: boolean): number {
+    const map = real ? this.maps.real : this.imaginedMap(ll);
+    return (map.box.lat1 - map.box.lat0) / map.h;
   }
 
   /** Height of the dry ground at a point (km, 0 over the sea), at full detail. */
