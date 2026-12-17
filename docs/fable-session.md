@@ -94,7 +94,7 @@ Also write `docs/geography.md`: the constraints and the refs that support each o
 
 ## Milestone 4: The globe and the art direction
 
-Build the visual language that every later diorama must match. Write `docs/style-bible.md` first: palette hex codes (terrain biomes, ocean bands, era colors, people tints), toon ramp, outline weight, paper grain, cutout rules (white border, base disk), the depiction rules for Christ and angels, and "violence implied, not shown".
+Build the visual language that every later diorama must match. Start from the user's chosen style-board images in `docs/art/` (made from [art/style-board-prompts.md](art/style-board-prompts.md)): a warm, painterly family-board-game look, with characters detailed enough to be charming but simple enough to reproduce. If no images are there yet, ask the user for them before you lock the palette. Write `docs/style-bible.md` first: palette hex codes (terrain biomes, ocean bands, era colors, people tints), toon ramp, outline weight, paper grain, cutout rules (white border, base disk), the depiction rules for Christ and angels, and "violence implied, not shown".
 
 Then build:
 - **Globe:** a low-poly cube-sphere displaced by the heightmap and flat-shaded by biome. A toon ocean with banded color and coastal foam. Coastline outlines. An atmosphere rim.
