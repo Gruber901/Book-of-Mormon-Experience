@@ -20,12 +20,14 @@ const MANIFEST = join(OUT, 'manifest.json');
 type Sheet =
   | { kind: 'figure'; character: string; cells: string[] }
   | { kind: 'object'; cells: { object: string; variant: string }[] }
-  | { kind: 'scenery'; scenery: string };
+  | { kind: 'scenery'; scenery: string }
+  | { kind: 'scenery'; cells: string[] }
+  | { kind: 'ground'; scenery: string };
 type Image = { src: string; w: number; h: number };
 type Manifest = { figures: Record<string, Record<string, Image>>; objects: Record<string, Record<string, Image>>; scenery: Record<string, Image> };
 
 /** Longest side, in pixels, by kind: figures stay sharp at the stage camera without wasting memory. */
-const MAX_PX = { figure: 640, object: 512, scenery: 1024 } as const;
+const MAX_PX = { figure: 640, object: 512, scenery: 1024, ground: 1536 } as const;
 
 const sheets: Record<string, Sheet> = parse(readFileSync(join(ROOT, 'art-src', 'sheets.yaml'), 'utf8'));
 const manifest: Manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : { figures: {}, objects: {}, scenery: {} };
@@ -143,7 +145,8 @@ for (const file of files) {
     failed++;
     continue;
   }
-  const cells = sheet.kind === 'scenery' ? [sheet.scenery] : sheet.cells;
+  // Scenery sheets hold one set-piece (`scenery`) or several (`cells`); a ground mat is one big piece.
+  const cells = 'scenery' in sheet ? [sheet.scenery] : sheet.cells;
   const mime = /\.png$/i.test(file) ? 'image/png' : /\.webp$/i.test(file) ? 'image/webp' : 'image/jpeg';
   const dataUrl = `data:${mime};base64,${readFileSync(path).toString('base64')}`;
   const res = (await page.evaluate(`(${CUT})(${JSON.stringify({ dataUrl, expected: cells.length, maxPx: MAX_PX[sheet.kind] })})`)) as
@@ -167,7 +170,10 @@ for (const file of files) {
     } else if (sheet.kind === 'object') {
       const { object, variant } = sheet.cells[i];
       (manifest.objects[object] ??= {})[variant] = write('objects', `${object}-${variant}`);
-    } else manifest.scenery[sheet.scenery] = write('scenery', sheet.scenery);
+    } else {
+      const name = 'scenery' in sheet ? sheet.scenery : sheet.cells[i];
+      manifest.scenery[name] = write('scenery', name);
+    }
   });
   if (path.startsWith(INCOMING)) {
     mkdirSync(ORIGINALS, { recursive: true });

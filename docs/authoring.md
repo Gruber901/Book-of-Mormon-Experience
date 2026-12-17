@@ -73,7 +73,7 @@ elements:
     offset: [20, 150]
 ```
 
-Other element types: `crowd` (`people`, `count`, `spread`, `label`) for armies and multitudes, `portal` (`portal: <id>`) for a vision frame, and `scenery` (`art: cave`, `width` in metres) for a painted set-piece that faces its `rotation`. Any element can take `range: { from, to }` (only shown in those years), `states: [...]` (only in those stage appearances) and `scale`.
+Other element types: `crowd` (`people`, `count`, `spread`, `label`) for armies and multitudes, `portal` (`portal: <id>`) for a vision frame, and `scenery` (`art: cave`, `width` in metres) for a painted set-piece that faces its `rotation`; add `lie: true` for a painted ground mat. Without its painting, a scenery element shows the kit piece named by its art's first part (`tent-lehi` shows a `tent`), so a scene can be laid out before its art arrives. A figure's name shows when hovered or clicked, so standees can stand close without their tags colliding. Any element can take `range: { from, to }` (only shown in those years), `states: [...]` (only in those stage appearances) and `scale`.
 
 **Depiction rules** (style bible): Christ is a clearly human figure in white with no facial detail, radiating light. Angels are figures in white with a simple, kind face, a soft glow and no wings. **Violence is implied, not shown**: banners, armies facing each other, smoke, ruins and aftermath; never blood, wounds or killing blows.
 

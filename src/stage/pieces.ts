@@ -160,6 +160,43 @@ function wall(b: Builder, o: PieceOpts) {
   }
 }
 
+/** A plastered courtyard wall with a stone coping, lower than a city wall. */
+function wallLow(b: Builder, o: PieceOpts) {
+  const s = o.color ?? '#e6cc9c';
+  b.box([10, 2.6, 0.7], [0, 0, 0], s, PAT.plaster, { top: C.stoneDark, topPattern: PAT.flag });
+  b.box([10.2, 0.3, 0.95], [0, 2.6, 0], C.stone, PAT.stone);
+}
+
+/**
+ * A rich man's treasury (1 Ne 4:20): a squat stone strongroom on a plinth, with a heavy double door banded in
+ * bronze, small barred windows high up, and a lamp either side of the door.
+ */
+function treasury(b: Builder, o: PieceOpts) {
+  const s = o.color ?? '#cbbd9c';
+  b.box([7.4, 0.6, 6.2], [0, 0, 0], C.stoneDark, PAT.stone);
+  b.box([6.6, 4.6, 5.4], [0, 0.6, 0], s, PAT.stone, { top: C.stoneDark, topPattern: PAT.flag });
+  b.box([7, 0.5, 5.8], [0, 5.2, 0], C.stone, PAT.stone);
+  for (const x of [-2.6, -1.3, 0, 1.3, 2.6]) b.box([0.7, 0.6, 0.6], [x, 5.7, 2.6], C.stone, PAT.stone);
+  // Steps up to the door.
+  b.box([2.8, 0.3, 0.9], [0, 0, 3.4], C.stone, PAT.stone);
+  // The double door, banded and studded in bronze.
+  const bronze = '#b5833a';
+  b.box([2.2, 2.9, 0.14], [0, 0.6, 2.75], C.door, PAT.wood);
+  for (const y of [1.1, 2.0, 2.9]) b.box([2.3, 0.18, 0.1], [0, 0.6 + y - 0.5, 2.84], bronze);
+  b.box([0.12, 2.9, 0.1], [0, 0.6, 2.84], bronze);
+  b.box([3.0, 0.45, 0.5], [0, 3.5, 2.85], C.stoneDark, PAT.stone);
+  // Barred windows, high up.
+  for (const x of [-2.2, 2.2]) {
+    b.box([0.7, 0.45, 0.06], [x, 3.9, 2.73], C.open, PAT.window);
+    for (const dx of [-0.18, 0, 0.18]) b.box([0.05, 0.45, 0.05], [x + dx, 3.9, 2.78], bronze, PAT.plain, { ink: false });
+  }
+  // Lamps beside the door.
+  for (const x of [-1.6, 1.6]) {
+    b.box([0.12, 0.12, 0.4], [x, 2.6, 2.9], bronze, PAT.plain, { ink: false });
+    b.cylinder(0.14, 0.02, 0.35, 6, [x, 2.72, 3.1], '#ffd27a', PAT.glow, { cap: false });
+  }
+}
+
 function tower(b: Builder, o: PieceOpts, h = 9) {
   const s = o.color ?? C.stone;
   b.box([4.6, 1, 4.6], [0, 0, 0], C.stoneDark, PAT.stone);
@@ -389,6 +426,8 @@ export const PIECE_BUILDERS: Record<KitPiece, (b: Builder, o: PieceOpts) => void
   'house-large': houseLarge,
   houses,
   wall,
+  'wall-low': wallLow,
+  treasury,
   gate,
   tower: (b, o) => tower(b, o),
   tent,

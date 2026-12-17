@@ -100,6 +100,8 @@ function Chrome() {
 export function App() {
   const quality = useStore((s) => s.quality);
   const setQuality = useStore((s) => s.setQuality);
+  const showNames = useStore((s) => s.showNames);
+  const setShowNames = useStore((s) => s.setShowNames);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -145,6 +147,9 @@ export function App() {
         <Chrome />
       </Suspense>
       <PlacementPanel />
+      <button className="quality names" aria-pressed={showNames} onClick={() => setShowNames(!showNames)} title="Show everyone's name (or hover over a figure)">
+        {showNames ? 'Hide names' : 'Show names'}
+      </button>
       <button className="quality" onClick={() => setQuality(quality === 'high' ? 'low' : 'high')} title="Graphics quality">
         {quality === 'high' ? 'High quality' : 'Low quality'}
       </button>

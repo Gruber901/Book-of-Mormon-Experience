@@ -1,14 +1,16 @@
-// Paper-cutout standees (style bible: Cutouts): a painted figure (src/stage/figures.ts) with a white paper
-// border, on a round wooden base, with a name label. Christ and heavenly beings follow the depiction rule:
+// Paper-cutout standees (style bible: Cutouts): a painted figure (the user's art, or src/stage/figures.ts)
+// with a white paper border, standing on a soft shadow. Its name shows on hover, when clicked, or when
+// names are switched on (Phase 2 feedback: tags overlapped in a crowd). Christ and heavenly beings follow the depiction rule:
 // white, no facial detail, radiating light.
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { AdditiveBlending, CanvasTexture, DoubleSide, Group, Sprite, SRGBColorSpace, Vector3 } from 'three';
 import { figureTexture } from './figures';
 import { useArtTexture, type ArtImage } from './art';
 import type { CharacterT, LookT } from '../data/schema';
 import { PALETTE } from '../style/palette';
-import { PIECE_SCALE, toon } from './kit';
+import { PIECE_SCALE } from './kit';
+import { useStore } from '../state/store';
 
 /**
  * Figure height in metres before PIECE_SCALE. Standees are drawn about twice as large as the buildings
@@ -90,6 +92,61 @@ export function Tag({ sprite, position, onClick }: { sprite: Sprite; position: [
   );
 }
 
+/** A soft round shadow on the ground under a standee, instead of a base. */
+let shadowTex: CanvasTexture | null = null;
+function shadowTexture() {
+  if (shadowTex) return shadowTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  const grad = g.createRadialGradient(32, 32, 2, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(60, 40, 20, 0.45)');
+  grad.addColorStop(0.6, 'rgba(60, 40, 20, 0.22)');
+  grad.addColorStop(1, 'rgba(60, 40, 20, 0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  shadowTex = new CanvasTexture(c);
+  shadowTex.colorSpace = SRGBColorSpace;
+  return shadowTex;
+}
+
+export function GroundShadow({ width, depth }: { width: number; depth: number }) {
+  return (
+    <mesh position={[0, 0.15, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}>
+      <planeGeometry args={[width, depth]} />
+      <meshBasicMaterial map={shadowTexture()} transparent depthWrite={false} toneMapped={false} />
+    </mesh>
+  );
+}
+
+/**
+ * Whether a standee's name shows: on hover, once clicked (until clicked again), or when names are on.
+ * Returns the flag and the pointer handlers for the standee's card.
+ */
+export function useNameOnHover() {
+  const all = useStore((s) => s.showNames);
+  const [hover, setHover] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => () => void (hover && (document.body.style.cursor = '')), [hover]);
+  return {
+    shown: all || hover || pinned,
+    handlers: {
+      onPointerOver: (e: { stopPropagation(): void }) => {
+        e.stopPropagation();
+        setHover(true);
+        document.body.style.cursor = 'pointer';
+      },
+      onPointerOut: () => {
+        setHover(false);
+        document.body.style.cursor = '';
+      },
+      onClick: (e: { delta: number }) => {
+        if (e.delta <= 4) setPinned((p) => !p);
+      },
+    },
+  };
+}
+
 /** A soft light behind heavenly beings' painted art (the code-painted standee paints its own). */
 let glowTex: CanvasTexture | null = null;
 function glowTexture() {
@@ -151,25 +208,23 @@ export function Cutout({ character, look, art, lying, banner, onBannerClick }: C
     else [w, ch] = [h * aspect, h];
   } else if (lying) rotZ = Math.PI / 2;
   const top = rotZ ? w : ch;
+  const name_ = useNameOnHover();
   return (
     <group>
-      {/* The wooden base. */}
-      <mesh position={[0, 0.25, 0]} material={toon('#a07a52')}>
-        <cylinderGeometry args={[h * 0.24, h * 0.26, 0.5, 18]} />
-      </mesh>
-      <group ref={card} position={[0, 0.5, 0]}>
+      <GroundShadow width={Math.max(w, ch * 0.5) * 0.9} depth={h * 0.3} />
+      <group ref={card} position={[0, 0, 0]}>
         {divine && painted && (
           <sprite position={[0, ch * 0.5, -0.5]} scale={[h * 1.3, h * 1.3, 1]}>
             <spriteMaterial map={glowTexture()} transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
           </sprite>
         )}
-        <mesh position={[0, rotZ ? w / 2 : ch / 2, 0]} rotation={[0, 0, rotZ]}>
+        <mesh position={[0, rotZ ? w / 2 : ch / 2, 0]} rotation={[0, 0, rotZ]} {...name_.handlers}>
           <planeGeometry args={[w, ch]} />
           <meshBasicMaterial map={painted ?? fallback} transparent alphaTest={0.05} side={DoubleSide} toneMapped={false} />
         </mesh>
       </group>
       {divine && <pointLight position={[0, h * 0.6, 0]} intensity={40} distance={h * 6} color="#fff6dc" />}
-      <Tag sprite={label} position={[0, -1, 0]} />
+      {name_.shown && <Tag sprite={label} position={[0, -1, 0]} />}
       {bannerTag && <Tag sprite={bannerTag} position={[0, top + 3, 0]} onClick={onBannerClick} />}
     </group>
   );
@@ -179,7 +234,7 @@ export function Cutout({ character, look, art, lying, banner, onBannerClick }: C
  * A painted flat standing in the diorama: an object standee (billboarded, on a small base) or a set-piece
  * (fixed, facing its element's rotation, like a pop-up page). Width in metres before the piece scale.
  */
-export function PaintedFlat({ art, width, billboard, base }: { art: ArtImage; width: number; billboard: boolean; base: boolean }) {
+export function PaintedFlat({ art, width, billboard, base, lie = false }: { art: ArtImage; width: number; billboard: boolean; base: boolean; lie?: boolean }) {
   const tex = useArtTexture(art);
   const card = useRef<Group>(null);
   useFrame(({ camera }) => {
@@ -191,14 +246,18 @@ export function PaintedFlat({ art, width, billboard, base }: { art: ArtImage; wi
   const w = width * PIECE_SCALE;
   const h = (w * art.h) / art.w;
   if (!tex) return null;
+  if (lie)
+    // A ground mat: flat on the ground, under the figures and their shadows.
+    return (
+      <mesh position={[0, 0.1, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={0}>
+        <planeGeometry args={[w, h]} />
+        <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} />
+      </mesh>
+    );
   return (
     <group>
-      {base && (
-        <mesh position={[0, 0.25, 0]} material={toon('#a07a52')}>
-          <cylinderGeometry args={[w * 0.32, w * 0.34, 0.5, 18]} />
-        </mesh>
-      )}
-      <group ref={card} position={[0, base ? 0.5 : 0, 0]}>
+      {base && <GroundShadow width={w * 0.9} depth={w * 0.35} />}
+      <group ref={card}>
         <mesh position={[0, h / 2, 0]}>
           <planeGeometry args={[w, h]} />
           <meshBasicMaterial map={tex} transparent alphaTest={0.05} side={DoubleSide} toneMapped={false} />

@@ -19,7 +19,7 @@ import { buildKit, KIT_MATERIAL, toon, PIECE_SCALE } from './kit';
 import { KIT_UNIFORMS } from './kitMaterial';
 import { Builder, PAT } from './builder';
 import { noise3 } from '../globe/noise';
-import { Cutout, PaintedFlat, Tag, tagSprite, FIGURE_M } from './Cutout';
+import { Cutout, PaintedFlat, Tag, tagSprite, useNameOnHover, FIGURE_M } from './Cutout';
 import { PALETTE, PEOPLE_COLORS } from '../style/palette';
 import { formatRef } from '../data/refs';
 
@@ -152,10 +152,11 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
     }
     case 'scenery': {
       const img = art.scenery[el.art];
+      const piece = isKitPiece(el.art) ? el.art : el.art.split('-')[0];
       body = img ? (
-        <PaintedFlat art={img} width={el.width} billboard={false} base={false} />
-      ) : isKitPiece(el.art) ? (
-        <KitPiece el={{ ...el, type: 'kit', piece: el.art }} />
+        <PaintedFlat art={img} width={el.width} billboard={false} base={false} lie={el.lie} />
+      ) : !el.lie && isKitPiece(piece) ? (
+        <KitPiece el={{ id: el.id, type: 'kit', piece, offset: el.offset, rotation: el.rotation, scale: el.scale }} />
       ) : null;
       break;
     }
@@ -197,12 +198,13 @@ function ObjectStandee({ name, kind }: { name: string; kind: string }) {
     t.center.set(0.5, 1);
     return t;
   }, [name]);
+  const name_ = useNameOnHover();
   return (
     <group>
-      <mesh position={[0, 0.4 * s, 0]} material={toon(color, kind === 'liahona' ? '#8a6a20' : undefined)}>
+      <mesh position={[0, 0.4 * s, 0]} material={toon(color, kind === 'liahona' ? '#8a6a20' : undefined)} {...name_.handlers}>
         {kind === 'liahona' ? <sphereGeometry args={[0.4 * s, 10, 8]} /> : kind === 'sword' ? <boxGeometry args={[0.08 * s, 0.9 * s, 0.02 * s]} /> : <boxGeometry args={[0.5 * s, 0.6 * s, 0.12 * s]} />}
       </mesh>
-      <Tag sprite={label} position={[0, -0.5, 0]} />
+      {name_.shown && <Tag sprite={label} position={[0, -0.5, 0]} />}
     </group>
   );
 }

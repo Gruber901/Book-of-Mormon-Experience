@@ -33,6 +33,8 @@ type State = {
   /** 0..1, the X1 morph to the real Americas. Driven by the coda, or by hand in dev. */
   morph: number;
   quality: Quality;
+  /** Show every standee's name (otherwise names show on hover or click). */
+  showNames: boolean;
   placement: boolean;
   placementHit: PlacementHit;
   /** The stage currently open as a diorama. */
@@ -48,6 +50,7 @@ type State = {
   flyTo(target: CameraTarget): void;
   setMorph(morph: number): void;
   setQuality(q: Quality): void;
+  setShowNames(on: boolean): void;
   setPlacement(on: boolean): void;
   setPlacementHit(hit: PlacementHit): void;
   setOpenStage(id: string | null): void;
@@ -67,6 +70,7 @@ export const useStore = create<State>((set) => ({
   lighting: undefined,
   morph: 0,
   quality: savedQuality,
+  showNames: false,
   placement: false,
   placementHit: null,
   openStage: null,
@@ -80,6 +84,7 @@ export const useStore = create<State>((set) => ({
   select: (selection) => set({ selection }),
   flyTo: (cameraTarget) => set({ cameraTarget }),
   setMorph: (morph) => set({ morph: Math.max(0, Math.min(1, morph)) }),
+  setShowNames: (showNames) => set({ showNames }),
   setQuality: (quality) => {
     if (typeof localStorage !== 'undefined') localStorage.setItem('quality', quality);
     set({ quality });

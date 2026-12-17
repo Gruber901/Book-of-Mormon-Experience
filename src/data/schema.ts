@@ -223,7 +223,17 @@ const ObjectElement = z.strictObject({ ...ElementBase, type: z.literal('object')
  * public/art/manifest.json "scenery", `width` metres wide before the piece scale, facing `rotation`.
  * Until its painting exists, the kit piece of the same name stands in (if there is one).
  */
-const SceneryElement = z.strictObject({ ...ElementBase, type: z.literal('scenery'), art: Id, width: z.number().positive().default(30) });
+const SceneryElement = z.strictObject({
+  ...ElementBase,
+  type: z.literal('scenery'),
+  /** The painting (public/art/manifest.json scenery). Without one, the kit piece of the same name, or of the
+   * name's first part (`tent-lehi` falls back to `tent`). */
+  art: Id,
+  /** Width in metres before the piece scale. */
+  width: z.number().positive().default(30),
+  /** Lies flat on the ground (a painted ground mat) instead of standing like a pop-up page. */
+  lie: z.boolean().default(false),
+});
 /** A vision portal frame. */
 const PortalElement = z.strictObject({ ...ElementBase, type: z.literal('portal'), portal: Id });
 /** A floating caption. */

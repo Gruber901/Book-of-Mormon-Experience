@@ -24,3 +24,7 @@ objects-plates:
     - { object: lehis-property, variant: treasure }
     - { object: keys-of-the-treasury, variant: default }
 cave: { kind: scenery, scenery: cave }
+
+# Batch 2: Lehi's camp in the Valley of Lemuel.
+tents: { kind: scenery, cells: [tent-lehi, tent-family, tent-small, altar-of-stones] }
+camp-ground: { kind: ground, scenery: camp-ground }

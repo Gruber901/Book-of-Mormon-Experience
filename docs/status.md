@@ -61,7 +61,14 @@ The plan was settled in an interview with the user on 2026-12-17. The full brief
   - **Batch 1 art is cut and in the game.**
   - N3 already plays as five beats on today's Jerusalem layout, with the painted cast, plates and cave.
 - **Still open from milestone 1:** stage tag declutter and the night sky are in milestone 7. N1 is still a card (milestone 3).
-- **Next: milestone 2.** Rebuild Jerusalem (1.5× wider, half the houses, Laban's compound) around N3's beats, then show the user screenshots and wait for approval.
+- **Milestone 2 (N3 rebuild) is built and waiting for the user's approval** (2026-12-17):
+  - Jerusalem is 1.5× wider with half the houses.
+  - Laban's compound and treasury are in.
+  - The cave scene has room between figures.
+  - Names show on hover or click, and figures stand on shadows instead of bases.
+  - The camp waits for batch 2 art (`docs/art/prompts-batch-2.md`: tents, the altar and a painted ground mat).
+  - Night beats don't darken the scene yet (milestone 7).
+- **Next, after approval:** milestone 3 (N1, N2, N5, N9, N11).
 
 ## Backlog, by phase
 - **Phase 3, 2 Nephi – Omni**: the Nephi/Laman split and the city of Nephi with its temple; the people tints splitting at S2; the Mulekites and Zarahemla; Mosiah I's migration; Coriantumr found. Key verses for these teachings.

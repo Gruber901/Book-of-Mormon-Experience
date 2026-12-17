@@ -3,6 +3,7 @@ body { font-family: system-ui, 'Segoe UI', sans-serif; color: #3b2a1e; }
 .app { position: relative; width: 100%; height: 100%; }
 .scene { position: absolute !important; inset: 0; touch-action: none; }
 .overlay { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.quality.names { right: 124px; }
 .quality {
   position: absolute; top: 12px; right: 12px; font: 600 12px system-ui, sans-serif;
   background: #f3e9d2; color: #3b2a1e; border: 1px solid #c9b48e; border-radius: 6px; padding: 6px 10px; cursor: pointer;

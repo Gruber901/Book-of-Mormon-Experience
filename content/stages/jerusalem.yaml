@@ -14,75 +14,137 @@ states:
     appearance: ruins
     note: Destroyed by Babylon
     refs: [ 2ne.6.8 ]
-camera: { distance: 560, tilt: 50, heading: 0 }
-# The city: walls, gate, towers, houses and the temple, standing while Jerusalem stands. Kit pieces are
-# drawn at 4x life size (src/stage/kit.tsx PIECE_SCALE); offsets are metres east and north of the anchor.
+camera: { distance: 840, tilt: 50, heading: 0 }
+# Kit pieces are drawn at 4x life size (src/stage/kit.tsx PIECE_SCALE); offsets are metres east and north of
+# the anchor. Laid out for Phase 2 (docs/phase-2-session.md, milestone 2).
 elements:
-  - { id: south-gate, type: kit, piece: gate, offset: [0, -60], states: [city] }
-  - { id: south-wall-1, type: kit, piece: wall, offset: [-202, -60], states: [city] }
-  - { id: south-wall-2, type: kit, piece: wall, offset: [-162, -60], states: [city] }
-  - { id: south-wall-3, type: kit, piece: wall, offset: [-122, -60], states: [city] }
-  - { id: south-wall-4, type: kit, piece: wall, offset: [-82, -60], states: [city] }
-  - { id: south-wall-5, type: kit, piece: wall, offset: [-42, -60], states: [city] }
-  - { id: south-wall-6, type: kit, piece: wall, offset: [42, -60], states: [city] }
-  - { id: south-wall-7, type: kit, piece: wall, offset: [82, -60], states: [city] }
-  - { id: south-wall-8, type: kit, piece: wall, offset: [122, -60], states: [city] }
-  - { id: south-wall-9, type: kit, piece: wall, offset: [162, -60], states: [city] }
-  - { id: south-wall-10, type: kit, piece: wall, offset: [202, -60], states: [city] }
-  - { id: west-wall-1, type: kit, piece: wall, offset: [-222, -20], rotation: 90, states: [city] }
-  - { id: east-wall-1, type: kit, piece: wall, offset: [222, -20], rotation: 90, states: [city] }
-  - { id: west-wall-2, type: kit, piece: wall, offset: [-222, 20], rotation: 90, states: [city] }
-  - { id: east-wall-2, type: kit, piece: wall, offset: [222, 20], rotation: 90, states: [city] }
-  - { id: west-wall-3, type: kit, piece: wall, offset: [-222, 60], rotation: 90, states: [city] }
-  - { id: east-wall-3, type: kit, piece: wall, offset: [222, 60], rotation: 90, states: [city] }
-  - { id: west-wall-4, type: kit, piece: wall, offset: [-222, 100], rotation: 90, states: [city] }
-  - { id: east-wall-4, type: kit, piece: wall, offset: [222, 100], rotation: 90, states: [city] }
-  - { id: west-wall-5, type: kit, piece: wall, offset: [-222, 140], rotation: 90, states: [city] }
-  - { id: east-wall-5, type: kit, piece: wall, offset: [222, 140], rotation: 90, states: [city] }
-  - { id: west-wall-6, type: kit, piece: wall, offset: [-222, 180], rotation: 90, states: [city] }
-  - { id: east-wall-6, type: kit, piece: wall, offset: [222, 180], rotation: 90, states: [city] }
-  - { id: west-wall-7, type: kit, piece: wall, offset: [-222, 220], rotation: 90, states: [city] }
-  - { id: east-wall-7, type: kit, piece: wall, offset: [222, 220], rotation: 90, states: [city] }
-  - { id: west-wall-8, type: kit, piece: wall, offset: [-222, 260], rotation: 90, states: [city] }
-  - { id: east-wall-8, type: kit, piece: wall, offset: [222, 260], rotation: 90, states: [city] }
-  - { id: north-wall-1, type: kit, piece: wall, offset: [-202, 280], states: [city] }
-  - { id: north-wall-2, type: kit, piece: wall, offset: [-162, 280], states: [city] }
-  - { id: north-wall-3, type: kit, piece: wall, offset: [-122, 280], states: [city] }
-  - { id: north-wall-4, type: kit, piece: wall, offset: [-82, 280], states: [city] }
-  - { id: north-wall-5, type: kit, piece: wall, offset: [-42, 280], states: [city] }
-  - { id: north-wall-6, type: kit, piece: wall, offset: [-2, 280], states: [city] }
-  - { id: north-wall-7, type: kit, piece: wall, offset: [38, 280], states: [city] }
-  - { id: north-wall-8, type: kit, piece: wall, offset: [78, 280], states: [city] }
-  - { id: north-wall-9, type: kit, piece: wall, offset: [118, 280], states: [city] }
-  - { id: north-wall-10, type: kit, piece: wall, offset: [158, 280], states: [city] }
-  - { id: north-wall-11, type: kit, piece: wall, offset: [198, 280], states: [city] }
-  - { id: tower-sw, type: kit, piece: tower, offset: [-222, -60], states: [city] }
-  - { id: tower-se, type: kit, piece: tower, offset: [222, -60], states: [city] }
-  - { id: tower-nw, type: kit, piece: tower, offset: [-222, 280], states: [city] }
-  - { id: tower-ne, type: kit, piece: tower, offset: [222, 280], states: [city] }
-  - { id: temple, type: kit, piece: temple, offset: [-120, 200], states: [city] }
-  # Blocks of houses (each piece is a seeded cluster of 5-7 houses), and single houses by the gate.
-  - { id: houses-sw, type: kit, piece: houses, offset: [-165, 0], states: [city] }
-  - { id: houses-w, type: kit, piece: houses, offset: [-75, 80], rotation: 8, states: [city] }
-  - { id: houses-nw, type: kit, piece: houses, offset: [-170, 110], rotation: -6, states: [city] }
-  - { id: houses-mid, type: kit, piece: houses, offset: [-15, 150], rotation: 4, states: [city] }
-  - { id: houses-n, type: kit, piece: houses, offset: [50, 225], rotation: -4, states: [city] }
-  - { id: houses-ne, type: kit, piece: houses, offset: [165, 220], rotation: 10, states: [city] }
-  - { id: houses-e, type: kit, piece: houses, offset: [165, 125], rotation: -8, states: [city] }
-  - { id: houses-s, type: kit, piece: houses, offset: [-70, -5], rotation: 5, states: [city] }
-  - { id: house-gate-1, type: kit, piece: house, offset: [35, -25], rotation: 6, states: [city] }
-  - { id: house-gate-2, type: kit, piece: house, offset: [100, -28], rotation: -12, states: [city] }
-  - { id: house-gate-3, type: kit, piece: house, offset: [60, 30], rotation: 15, states: [city] }
-  - { id: house-gate-4, type: kit, piece: house, offset: [200, -22], rotation: 3, states: [city] }
-  - { id: rubble-1, type: kit, piece: rock, offset: [-160, 0], states: [ruins], scale: 1.6 }
-  - { id: rubble-2, type: kit, piece: rock, offset: [-40, 10], states: [ruins], scale: 1.6 }
-  - { id: rubble-3, type: kit, piece: rock, offset: [0, 120], states: [ruins], scale: 1.6 }
-  - { id: rubble-4, type: kit, piece: rock, offset: [150, 180], states: [ruins], scale: 1.6 }
-  - { id: olive-1, type: kit, piece: tree, offset: [-300, -150] }
-  - { id: olive-2, type: kit, piece: tree, offset: [-260, -260] }
-  - { id: olive-3, type: kit, piece: tree, offset: [260, -190] }
-  - { id: olive-4, type: kit, piece: tree, offset: [320, -80] }
-  - { id: olive-5, type: kit, piece: tree, offset: [-330, 40] }
-  - { id: olive-6, type: kit, piece: tree, offset: [300, 60] }
-  - { id: palm-1, type: kit, piece: palm, offset: [-200, -330] }
-  - { id: palm-2, type: kit, piece: palm, offset: [150, -300] }
+  # The walls: about 680 m east to west and 520 m north to south (1.5x the first build), centred on the stage.
+  - { id: south-gate, type: kit, piece: gate, offset: [0, -260], states: [city] }
+  - { id: south-wall-1, type: kit, piece: wall, offset: [-320, -260], states: [city] }
+  - { id: south-wall-2, type: kit, piece: wall, offset: [-280, -260], states: [city] }
+  - { id: south-wall-3, type: kit, piece: wall, offset: [-240, -260], states: [city] }
+  - { id: south-wall-4, type: kit, piece: wall, offset: [-200, -260], states: [city] }
+  - { id: south-wall-5, type: kit, piece: wall, offset: [-160, -260], states: [city] }
+  - { id: south-wall-6, type: kit, piece: wall, offset: [-120, -260], states: [city] }
+  - { id: south-wall-7, type: kit, piece: wall, offset: [-80, -260], states: [city] }
+  - { id: south-wall-8, type: kit, piece: wall, offset: [-40, -260], states: [city] }
+  - { id: south-wall-9, type: kit, piece: wall, offset: [40, -260], states: [city] }
+  - { id: south-wall-10, type: kit, piece: wall, offset: [80, -260], states: [city] }
+  - { id: south-wall-11, type: kit, piece: wall, offset: [120, -260], states: [city] }
+  - { id: south-wall-12, type: kit, piece: wall, offset: [160, -260], states: [city] }
+  - { id: south-wall-13, type: kit, piece: wall, offset: [200, -260], states: [city] }
+  - { id: south-wall-14, type: kit, piece: wall, offset: [240, -260], states: [city] }
+  - { id: south-wall-15, type: kit, piece: wall, offset: [280, -260], states: [city] }
+  - { id: south-wall-16, type: kit, piece: wall, offset: [320, -260], states: [city] }
+  - { id: north-wall-1, type: kit, piece: wall, offset: [-320, 260], states: [city] }
+  - { id: north-wall-2, type: kit, piece: wall, offset: [-280, 260], states: [city] }
+  - { id: north-wall-3, type: kit, piece: wall, offset: [-240, 260], states: [city] }
+  - { id: north-wall-4, type: kit, piece: wall, offset: [-200, 260], states: [city] }
+  - { id: north-wall-5, type: kit, piece: wall, offset: [-160, 260], states: [city] }
+  - { id: north-wall-6, type: kit, piece: wall, offset: [-120, 260], states: [city] }
+  - { id: north-wall-7, type: kit, piece: wall, offset: [-80, 260], states: [city] }
+  - { id: north-wall-8, type: kit, piece: wall, offset: [-40, 260], states: [city] }
+  - { id: north-wall-9, type: kit, piece: wall, offset: [0, 260], states: [city] }
+  - { id: north-wall-10, type: kit, piece: wall, offset: [40, 260], states: [city] }
+  - { id: north-wall-11, type: kit, piece: wall, offset: [80, 260], states: [city] }
+  - { id: north-wall-12, type: kit, piece: wall, offset: [120, 260], states: [city] }
+  - { id: north-wall-13, type: kit, piece: wall, offset: [160, 260], states: [city] }
+  - { id: north-wall-14, type: kit, piece: wall, offset: [200, 260], states: [city] }
+  - { id: north-wall-15, type: kit, piece: wall, offset: [240, 260], states: [city] }
+  - { id: north-wall-16, type: kit, piece: wall, offset: [280, 260], states: [city] }
+  - { id: north-wall-17, type: kit, piece: wall, offset: [320, 260], states: [city] }
+  - { id: west-wall-1, type: kit, piece: wall, offset: [-340, -240], rotation: 90, states: [city] }
+  - { id: east-wall-1, type: kit, piece: wall, offset: [340, -240], rotation: 90, states: [city] }
+  - { id: west-wall-2, type: kit, piece: wall, offset: [-340, -200], rotation: 90, states: [city] }
+  - { id: east-wall-2, type: kit, piece: wall, offset: [340, -200], rotation: 90, states: [city] }
+  - { id: west-wall-3, type: kit, piece: wall, offset: [-340, -160], rotation: 90, states: [city] }
+  - { id: east-wall-3, type: kit, piece: wall, offset: [340, -160], rotation: 90, states: [city] }
+  - { id: west-wall-4, type: kit, piece: wall, offset: [-340, -120], rotation: 90, states: [city] }
+  - { id: east-wall-4, type: kit, piece: wall, offset: [340, -120], rotation: 90, states: [city] }
+  - { id: west-wall-5, type: kit, piece: wall, offset: [-340, -80], rotation: 90, states: [city] }
+  - { id: east-wall-5, type: kit, piece: wall, offset: [340, -80], rotation: 90, states: [city] }
+  - { id: west-wall-6, type: kit, piece: wall, offset: [-340, -40], rotation: 90, states: [city] }
+  - { id: east-wall-6, type: kit, piece: wall, offset: [340, -40], rotation: 90, states: [city] }
+  - { id: west-wall-7, type: kit, piece: wall, offset: [-340, 0], rotation: 90, states: [city] }
+  - { id: east-wall-7, type: kit, piece: wall, offset: [340, 0], rotation: 90, states: [city] }
+  - { id: west-wall-8, type: kit, piece: wall, offset: [-340, 40], rotation: 90, states: [city] }
+  - { id: east-wall-8, type: kit, piece: wall, offset: [340, 40], rotation: 90, states: [city] }
+  - { id: west-wall-9, type: kit, piece: wall, offset: [-340, 80], rotation: 90, states: [city] }
+  - { id: east-wall-9, type: kit, piece: wall, offset: [340, 80], rotation: 90, states: [city] }
+  - { id: west-wall-10, type: kit, piece: wall, offset: [-340, 120], rotation: 90, states: [city] }
+  - { id: east-wall-10, type: kit, piece: wall, offset: [340, 120], rotation: 90, states: [city] }
+  - { id: west-wall-11, type: kit, piece: wall, offset: [-340, 160], rotation: 90, states: [city] }
+  - { id: east-wall-11, type: kit, piece: wall, offset: [340, 160], rotation: 90, states: [city] }
+  - { id: west-wall-12, type: kit, piece: wall, offset: [-340, 200], rotation: 90, states: [city] }
+  - { id: east-wall-12, type: kit, piece: wall, offset: [340, 200], rotation: 90, states: [city] }
+  - { id: west-wall-13, type: kit, piece: wall, offset: [-340, 240], rotation: 90, states: [city] }
+  - { id: east-wall-13, type: kit, piece: wall, offset: [340, 240], rotation: 90, states: [city] }
+  - { id: tower-sw, type: kit, piece: tower, offset: [-340, -260], states: [city] }
+  - { id: tower-se, type: kit, piece: tower, offset: [340, -260], states: [city] }
+  - { id: tower-nw, type: kit, piece: tower, offset: [-340, 260], states: [city] }
+  - { id: tower-ne, type: kit, piece: tower, offset: [340, 260], states: [city] }
+  - { id: tower-w, type: kit, piece: tower, offset: [-340, 0], states: [city] }
+  - { id: tower-e, type: kit, piece: tower, offset: [340, 0], states: [city] }
+  # The temple on the north side, and the streets: the main street from the south gate to the temple, a
+  # street east to Laban's gate, and the temple approach.
+  - { id: temple, type: kit, piece: temple, offset: [-170, 165], states: [city] }
+  - { id: street-1, type: kit, piece: road, offset: [0, -220], states: [city] }
+  - { id: street-2, type: kit, piece: road, offset: [0, -180], states: [city] }
+  - { id: street-3, type: kit, piece: road, offset: [0, -140], states: [city] }
+  - { id: street-4, type: kit, piece: road, offset: [0, -100], states: [city] }
+  - { id: street-5, type: kit, piece: road, offset: [0, -60], states: [city] }
+  - { id: street-6, type: kit, piece: road, offset: [0, -20], states: [city] }
+  - { id: street-7, type: kit, piece: road, offset: [0, 20], states: [city] }
+  - { id: street-8, type: kit, piece: road, offset: [0, 60], states: [city] }
+  - { id: street-9, type: kit, piece: road, offset: [0, 100], states: [city] }
+  - { id: street-10, type: kit, piece: road, offset: [40, -110], rotation: 90, states: [city] }
+  - { id: street-11, type: kit, piece: road, offset: [80, -110], rotation: 90, states: [city] }
+  - { id: street-12, type: kit, piece: road, offset: [120, -110], rotation: 90, states: [city] }
+  - { id: street-13, type: kit, piece: road, offset: [160, -110], rotation: 90, states: [city] }
+  - { id: street-14, type: kit, piece: road, offset: [190, -95], states: [city] }
+  - { id: street-15, type: kit, piece: road, offset: [-40, 130], rotation: 90, states: [city] }
+  - { id: street-16, type: kit, piece: road, offset: [-80, 130], rotation: 90, states: [city] }
+  # Laban's compound (1 Ne 3-4): a walled courtyard east of the main street. Laban's house and the treasury
+  # stand inside it and belong to N3 (they carry its hotspots); no tag names the compound.
+  - { id: laban-wall-s1, type: kit, piece: wall-low, offset: [110, -80], states: [city] }
+  - { id: laban-wall-s2, type: kit, piece: wall-low, offset: [150, -80], states: [city] }
+  - { id: laban-wall-s3, type: kit, piece: wall-low, offset: [230, -80], states: [city] }
+  - { id: laban-wall-n1, type: kit, piece: wall-low, offset: [110, 40], states: [city] }
+  - { id: laban-wall-n2, type: kit, piece: wall-low, offset: [150, 40], states: [city] }
+  - { id: laban-wall-n3, type: kit, piece: wall-low, offset: [190, 40], states: [city] }
+  - { id: laban-wall-n4, type: kit, piece: wall-low, offset: [230, 40], states: [city] }
+  - { id: laban-wall-w1, type: kit, piece: wall-low, offset: [90, -60], rotation: 90, states: [city] }
+  - { id: laban-wall-e1, type: kit, piece: wall-low, offset: [250, -60], rotation: 90, states: [city] }
+  - { id: laban-wall-w2, type: kit, piece: wall-low, offset: [90, -20], rotation: 90, states: [city] }
+  - { id: laban-wall-e2, type: kit, piece: wall-low, offset: [250, -20], rotation: 90, states: [city] }
+  - { id: laban-wall-w3, type: kit, piece: wall-low, offset: [90, 20], rotation: 90, states: [city] }
+  - { id: laban-wall-e3, type: kit, piece: wall-low, offset: [250, 20], rotation: 90, states: [city] }
+  # Houses: four blocks and four single houses, about half the first build's, with room to see the streets.
+  - { id: houses-sw, type: kit, piece: houses, offset: [-220, -160], rotation: 5, states: [city] }
+  - { id: houses-w, type: kit, piece: houses, offset: [-85, -80], rotation: -6, states: [city] }
+  - { id: houses-nw, type: kit, piece: houses, offset: [-250, 30], rotation: 8, states: [city] }
+  - { id: houses-ne, type: kit, piece: houses, offset: [80, 130], rotation: -4, states: [city] }
+  - { id: house-1, type: kit, piece: house, offset: [70, -215], rotation: 6, states: [city] }
+  - { id: house-2, type: kit, piece: house, offset: [-70, -220], rotation: -12, states: [city] }
+  - { id: house-3, type: kit, piece: house, offset: [285, -150], rotation: 15, states: [city] }
+  - { id: house-4, type: kit, piece: house, offset: [235, 135], rotation: 3, states: [city] }
+  - { id: well-square, type: kit, piece: well, offset: [35, -45], states: [city] }
+  - { id: olive-in-1, type: kit, piece: tree, offset: [-30, 45], states: [city] }
+  - { id: olive-in-2, type: kit, piece: tree, offset: [-150, -40], states: [city] }
+  - { id: olive-in-3, type: kit, piece: tree, offset: [300, 210], states: [city] }
+  # Ruins after 586 BC, and the hills outside the walls.
+  - { id: rubble-1, type: kit, piece: rock, offset: [-240, -170], states: [ruins], scale: 1.6 }
+  - { id: rubble-2, type: kit, piece: rock, offset: [-60, -155], states: [ruins], scale: 1.6 }
+  - { id: rubble-3, type: kit, piece: rock, offset: [0, -10], states: [ruins], scale: 1.6 }
+  - { id: rubble-4, type: kit, piece: rock, offset: [225, 100], states: [ruins], scale: 1.6 }
+  - { id: rubble-5, type: kit, piece: rock, offset: [-170, 170], states: [ruins], scale: 1.6 }
+  - { id: olive-1, type: kit, piece: tree, offset: [-420, -320] }
+  - { id: olive-2, type: kit, piece: tree, offset: [-390, -450] }
+  - { id: olive-3, type: kit, piece: tree, offset: [390, -370] }
+  - { id: olive-4, type: kit, piece: tree, offset: [440, -230] }
+  - { id: olive-5, type: kit, piece: tree, offset: [-450, -110] }
+  - { id: olive-6, type: kit, piece: tree, offset: [430, -70] }
+  - { id: olive-7, type: kit, piece: tree, offset: [-430, 200] }
+  - { id: olive-8, type: kit, piece: tree, offset: [420, 220] }
+  - { id: palm-1, type: kit, piece: palm, offset: [-250, -530] }
+  - { id: palm-2, type: kit, piece: palm, offset: [180, -510] }

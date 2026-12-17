@@ -42,7 +42,7 @@ test('zooming into Jerusalem loads N3, and clicking the house of Laban opens 1 N
   await page.mouse.move(640, 400);
   for (let i = 0; i < 40; i++) {
     const d = await page.evaluate(() => window.__app!.view().distanceKm);
-    if (d < 3) break; // the diorama camera distance (stages are drawn at STAGE_SCALE)
+    if (d < 5) break; // close enough to open the stage, with the whole city (and Laban's house, east of centre) on screen
     await page.mouse.wheel(0, -400);
     await page.waitForTimeout(60);
   }
