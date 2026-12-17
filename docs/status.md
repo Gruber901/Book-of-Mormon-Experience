@@ -41,6 +41,8 @@ Scaffold; scripture parsed from Gutenberg #17 (6,604 verses in 239 chapters); re
 - **The coda (X1–X3) is placeholder cards.** The morph works (`?morph=1`, or `M` in dev) but isn't driven by the coda's steps yet.
 
 ## Next: Phase 2, the 1 Nephi release (start when the user says go)
+The full session brief, with milestones, priorities and what to ask first, is [phase-2-session.md](phase-2-session.md). The list below is its summary.
+
 1. **N1–N11 as dioramas**, following N3's pattern (`docs/authoring.md`, "Upgrade a card to a diorama"). Stages: Jerusalem (Lehi's house for N1), the Valley of Lemuel, Shazer, the broken-bow camp, Nahom, Bountiful, the ship at sea, the land of first inheritance.
 2. **The Tree of Life vision portal**, the flagship: a portal mode that swaps the scene for the vision's own stage, with the symbols and their meanings from 1 Ne 8 and 11–15.
 3. **Lehi's household family tree** from `src/data/relations.ts` (ancestors above, descendants below; people alive in the scrubber year highlighted).
