@@ -8,11 +8,13 @@ stage: jerusalem
 journey: return-for-the-plates
 tier: diorama
 lighting: night
-cast: [ nephi, laman, lemuel, sam, laban, zoram, lehi, sariah ]
-props: [ plates-of-brass, sword-of-laban ]
+cast: [ nephi, laman, lemuel, sam, laban, zoram, lehi, sariah, angel-of-the-lord ]
+props: [ plates-of-brass, sword-of-laban, lehis-property ]
 summary: Nephi and his brothers return to Jerusalem for the plates of brass. After Laban refuses them and takes their property, Nephi goes alone by night, "not knowing beforehand the things which I should do," is led by the Spirit, obtains the plates, and brings Zoram back with him.
 refs: [ 1ne.3, 1ne.4, 1ne.5, 1ne.6 ]
-# The night Nephi returns alone (1 Ne 4:5-38). Laban's fall is not shown: violence is implied, not shown.
+# Five beats (Phase 2): the first ask, the treasure rejected and the angel, the night Nephi goes alone, the
+# treasury, and the return to the tents. Laban's death is never shown: violence is implied, not shown.
+# The houses and the cave stay for every beat at Jerusalem; the people move between beats.
 elements:
   - id: laban-house
     type: kit
@@ -33,48 +35,145 @@ elements:
       title: The treasury of Laban
       text: Nephi meets the servant who has the keys of the treasury and goes in with him for the engravings on the plates of brass.
       refs: [1ne.4.20-26]
-  - id: nephi
-    type: cutout
-    character: nephi
-    offset: [-5, 35]
-  - id: zoram
-    type: cutout
-    character: zoram
-    offset: [125, 30]
-    hotspot:
-      title: Zoram, the servant of Laban
-      text: Zoram takes courage at Nephi's words and makes an oath to tarry with them from that time forth.
-      refs: [1ne.4.20, 1ne.4.30-37]
-  - id: plates-of-brass
-    type: object
-    object: plates-of-brass
-    offset: [160, 12]
-    hotspot:
-      title: The plates of brass
-      text: The record of the Jews and a genealogy of Lehi's forefathers, engraven upon plates of brass.
-      refs: [1ne.3.3, 1ne.5.10-16]
   - id: cavity-of-a-rock
-    type: kit
-    piece: cave
-    offset: [-130, -150]
-    rotation: 20
+    type: scenery
+    art: cave
+    width: 18
+    offset: [-130, -165]
     hotspot:
       title: The cavity of a rock
       text: The brothers hide here after Laban's servants chase them. An angel of the Lord comes and tells them to go up to Jerusalem again.
       refs: [1ne.3.27-31]
-  - id: laman
-    type: cutout
-    character: laman
-    offset: [-90, -128]
-  - id: lemuel
-    type: cutout
-    character: lemuel
-    offset: [-55, -138]
-  - id: sam
-    type: cutout
-    character: sam
-    offset: [-112, -108]
-  - id: led-by-the-spirit
-    type: caption
-    text: "\"I was led by the Spirit, not knowing beforehand the things which I should do.\" (1 Ne 4:6)"
-    offset: [20, 150]
+beats:
+  - id: the-first-ask
+    title: Laman goes in to Laban
+    text: The brothers cast lots, and the lot falls on Laman. He asks Laban for the record as Laban sits in his house; Laban is angry and thrusts him out.
+    refs: [ 1ne.3.9-14 ]
+    caption: "\"And it came to pass that the lot fell upon Laman\" (1 Ne 3:11)"
+    lighting: day
+    camera: { at: [40, 50], distance: 320 }
+    elements:
+      - id: plates-of-brass
+        type: object
+        object: plates-of-brass
+        variant: plates-chest
+        offset: [160, 12]
+        hotspot:
+          title: The plates of brass
+          text: The record of the Jews and a genealogy of Lehi's forefathers, engraven upon plates of brass and kept in Laban's treasury.
+          refs: [1ne.3.3, 1ne.4.20, 1ne.5.10-16]
+      - { id: laban, type: cutout, character: laban, pose: angry, offset: [82, 78] }
+      - { id: laman, type: cutout, character: laman, pose: ask, offset: [58, 64] }
+      - { id: nephi, type: cutout, character: nephi, pose: stand, offset: [8, -30] }
+      - { id: sam, type: cutout, character: sam, pose: clasped, offset: [24, -36] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: hands-hips, offset: [-12, -34] }
+  - id: the-treasure-rejected
+    title: The treasure rejected, and the angel
+    text: The brothers bring their father's gold and silver. Laban lusts after it, thrusts them out and sends his servants to slay them. They flee and hide in the cavity of a rock, where an angel of the Lord stands before them.
+    refs: [ 1ne.3.22-31 ]
+    caption: "\"the Lord will deliver Laban into your hands\" (1 Ne 3:29)"
+    lighting: day
+    camera: { at: [-60, -70], distance: 420 }
+    elements:
+      - id: plates-of-brass
+        type: object
+        object: plates-of-brass
+        variant: plates-chest
+        offset: [160, 12]
+        hotspot:
+          title: The plates of brass
+          text: The record of the Jews and a genealogy of Lehi's forefathers, engraven upon plates of brass and kept in Laban's treasury.
+          refs: [1ne.3.3, 1ne.4.20, 1ne.5.10-16]
+      - { id: laban, type: cutout, character: laban, pose: greedy, offset: [82, 78] }
+      - id: lehis-property
+        type: object
+        object: lehis-property
+        variant: treasure
+        offset: [96, 66]
+        hotspot:
+          title: The gold and silver of Lehi
+          text: The brothers offer their father's gold, silver and precious things for the plates. Laban lusts after them and keeps them.
+          refs: [ 1ne.3.22-26 ]
+      - { id: laman, type: cutout, character: laman, pose: astonished, offset: [-96, -132] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: astonished, offset: [-70, -142] }
+      - { id: sam, type: cutout, character: sam, pose: kneel-wonder, offset: [-118, -112] }
+      - { id: nephi, type: cutout, character: nephi, pose: pray, offset: [-102, -104] }
+      - id: angel
+        type: cutout
+        character: angel-of-the-lord
+        pose: speak
+        offset: [-82, -106]
+        hotspot:
+          title: An angel of the Lord
+          text: The angel tells Laman and Lemuel that the Lord has chosen Nephi to be a ruler over them, and that they shall go up to Jerusalem again.
+          refs: [ 1ne.3.29-31 ]
+  - id: by-night
+    title: By night, led by the Spirit
+    text: Nephi creeps into the city alone, "not knowing beforehand the things which I should do." He finds Laban fallen to the earth, drunken with wine, and draws his sword; the Spirit constrains him, and Nephi shrinks from it, until he understands that his people need the law engraven on the plates.
+    refs: [ 1ne.4.5-18 ]
+    caption: "\"I shrunk and would that I might not slay him\" (1 Ne 4:10)"
+    lighting: night
+    camera: { at: [30, 55], distance: 260 }
+    elements:
+      - id: plates-of-brass
+        type: object
+        object: plates-of-brass
+        variant: plates-chest
+        offset: [160, 12]
+        hotspot:
+          title: The plates of brass
+          text: The record of the Jews and a genealogy of Lehi's forefathers, engraven upon plates of brass and kept in Laban's treasury.
+          refs: [1ne.3.3, 1ne.4.20, 1ne.5.10-16]
+      - { id: nephi, type: cutout, character: nephi, pose: bowed-sword, offset: [26, 62] }
+      - { id: laban, type: cutout, character: laban, pose: lying, offset: [44, 54] }
+      - { id: laman, type: cutout, character: laman, pose: hide, offset: [-96, -132] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: hide, offset: [-70, -142] }
+      - { id: sam, type: cutout, character: sam, pose: hide, offset: [-118, -112] }
+  - id: the-treasury
+    title: The treasury of Laban
+    text: In Laban's garments, Nephi meets Zoram, the servant who keeps the keys, and bids him come into the treasury. Nephi carries out the plates of brass, and Zoram follows him toward the brothers waiting without the walls.
+    refs: [ 1ne.4.19-27 ]
+    caption: "\"I should carry the engravings, which were upon the plates of brass, to my elder brethren\" (1 Ne 4:24)"
+    lighting: night
+    camera: { at: [120, 40], distance: 300 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: garments-carry-plates, offset: [132, 28] }
+      - id: zoram
+        type: cutout
+        character: zoram
+        pose: follow
+        offset: [150, 22]
+        hotspot:
+          title: Zoram, the servant of Laban
+          text: Zoram takes courage at Nephi's words and makes an oath to tarry with them from that time forth.
+          refs: [ 1ne.4.20, 1ne.4.30-37 ]
+      - { id: laman, type: cutout, character: laman, pose: hide, offset: [-96, -132] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: hide, offset: [-70, -142] }
+      - { id: sam, type: cutout, character: sam, pose: hide, offset: [-118, -112] }
+  - id: back-at-the-tents
+    title: Back at the tents
+    text: The sons come down to their father's tent with the plates and Zoram. Sariah, who had mourned them as lost, is comforted, and Lehi searches the plates of brass from the beginning.
+    refs: [ 1ne.5.1-10 ]
+    caption: "\"I also know of a surety that the Lord hath protected my sons\" (1 Ne 5:8)"
+    stage: valley-of-lemuel
+    lighting: day
+    camera: { at: [5, 10], distance: 240, tilt: 48 }
+    elements:
+      - { id: tent-of-lehi, type: kit, piece: tent, offset: [0, 30], rotation: 10 }
+      - { id: tent-2, type: kit, piece: tent, offset: [-55, 45], rotation: -15 }
+      - { id: tent-3, type: kit, piece: tent, offset: [50, 55], rotation: 25 }
+      - id: lehi
+        type: cutout
+        character: lehi
+        pose: read-plates
+        offset: [-8, 0]
+        hotspot:
+          title: Lehi searches the plates
+          text: Lehi finds in the plates of brass the five books of Moses, the record of the Jews, the prophecies of the holy prophets, and the genealogy of his fathers.
+          refs: [ 1ne.5.10-16 ]
+      - { id: sariah, type: cutout, character: sariah, pose: rejoice, offset: [14, 4] }
+      - { id: nephi, type: cutout, character: nephi, pose: stand, offset: [28, -14] }
+      - { id: sam, type: cutout, character: sam, pose: clasped, offset: [42, -8] }
+      - { id: zoram, type: cutout, character: zoram, pose: follow, offset: [56, -18] }
+      - { id: laman, type: cutout, character: laman, pose: arms-crossed, offset: [-34, -16] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: hands-hips, offset: [-50, -8] }

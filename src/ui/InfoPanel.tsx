@@ -5,6 +5,7 @@ import { loadIndex, type ContentIndex } from '../data/content';
 import type { TeachingT } from '../data/schema';
 import { formatYear } from '../data/time';
 import { useStore } from '../state/store';
+import { goToBeat } from '../state/actions';
 import { RefList, Verses } from './Verses';
 
 const OPENED_KEY = 'teachings-opened';
@@ -93,6 +94,7 @@ function Selection() {
 export function InfoPanel() {
   const index = use(loadIndex());
   const stepId = useStore((s) => s.stepId);
+  const beatNo = useStore((s) => s.beat);
   const [reading, setReading] = useState<string | null>(null);
   const step = stepId ? index.steps.find((s) => s.id === stepId) : undefined;
   const era = step && index.eras.find((e) => e.id === step.era);
@@ -122,6 +124,23 @@ export function InfoPanel() {
           <p className="meta">
             <RefList refs={step.refs} />
           </p>
+          {step.kind === 'moment' && step.beats.length > 1 && (
+            <div className="beat" data-testid="beat-card">
+              <div className="beats" role="group" aria-label="Scenes">
+                {step.beats.map((b, i) => (
+                  <button key={b.id} className={`dot${i === beatNo ? ' on' : ''}`} title={b.title} aria-label={`Scene ${i + 1}: ${b.title}`} aria-pressed={i === beatNo} onClick={() => goToBeat(index, i)} />
+                ))}
+                <span>
+                  Scene {beatNo + 1} of {step.beats.length}
+                </span>
+              </div>
+              <p className="beat-title">{step.beats[beatNo]?.title}</p>
+              {step.beats[beatNo]?.text && <p>{step.beats[beatNo].text}</p>}
+              <p className="meta">
+                <RefList refs={step.beats[beatNo]?.refs ?? []} />
+              </p>
+            </div>
+          )}
           <div className="levels">
             {reading !== step.id ? <button onClick={() => setReading(step.id)}>Read the chapters</button> : <button onClick={() => setReading(null)}>Hide the text</button>}
           </div>

@@ -1,0 +1,32 @@
+// Beats (Phase 2, milestone 1): N3 plays as five scenes. Next steps through them before the next step,
+// figures persist and move between beats, and the last beat flies to the tents in the Valley of Lemuel.
+import { expect, test } from '@playwright/test';
+
+test('N3 steps through its beats, the last one on another stage', async ({ page }) => {
+  await page.goto('/?step=n3-plates-of-brass');
+  await page.waitForFunction(() => window.__sceneReady === true && !!window.__app, null, { timeout: 90_000 });
+  await expect(page.getByTestId('beat-card')).toContainText('Scene 1 of 5');
+  await expect(page.getByTestId('beat-caption')).toContainText('the lot fell upon Laman');
+  await expect.poll(() => page.evaluate(() => window.__app!.state().openStage), { timeout: 30_000 }).toBe('jerusalem');
+  await expect.poll(() => page.evaluate(() => !!window.__app!.elementScreen('laman')), { timeout: 30_000 }).toBe(true);
+
+  // Next goes to the next beat of the same step, not the next step.
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByTestId('beat-card')).toContainText('Scene 2 of 5');
+  expect(await page.evaluate(() => window.__app!.state().stepId)).toBe('n3-plates-of-brass');
+  await expect.poll(() => page.evaluate(() => !!window.__app!.elementScreen('angel')), { timeout: 30_000 }).toBe(true);
+
+  // Night falls for the third beat.
+  await page.getByRole('button', { name: 'Next' }).click();
+  expect(await page.evaluate(() => window.__app!.state().lighting)).toBe('night');
+
+  // The fifth beat plays at the tents: the camera flies there and that stage opens.
+  await page.getByRole('button', { name: 'Scene 5: Back at the tents' }).click();
+  await expect(page.getByTestId('beat-caption')).toContainText('protected my sons');
+  await expect.poll(() => page.evaluate(() => window.__app!.state().openStage), { timeout: 60_000 }).toBe('valley-of-lemuel');
+  await expect.poll(() => page.evaluate(() => !!window.__app!.elementScreen('lehi')), { timeout: 30_000 }).toBe(true);
+
+  // Next after the last beat moves on to the next step.
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect.poll(() => page.evaluate(() => window.__app!.state().stepId)).not.toBe('n3-plates-of-brass');
+});

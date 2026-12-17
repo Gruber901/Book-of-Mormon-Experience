@@ -51,6 +51,18 @@ The plan was settled in an interview with the user on 2026-12-17. The full brief
 
 **Art:** the user generates the main cast and key objects with Nano Banana from prompt files (`docs/art/prompts-batch-<n>.md`; batch 1 is N3) and drops them in `art-src/incoming/`.
 
+### Progress
+- **Milestone 1 (engine) is done** (2026-12-17):
+  - The ground flicker is fixed, with a regression test.
+  - Stage memory is bounded.
+  - Beats work, including beats on another stage.
+  - Per-beat poses work.
+  - Painted pop-ups and the cutter (`tools/cut-art.ts`) are in.
+  - **Batch 1 art is cut and in the game.**
+  - N3 already plays as five beats on today's Jerusalem layout, with the painted cast, plates and cave.
+- **Still open from milestone 1:** stage tag declutter and the night sky are in milestone 7. N1 is still a card (milestone 3).
+- **Next: milestone 2.** Rebuild Jerusalem (1.5× wider, half the houses, Laban's compound) around N3's beats, then show the user screenshots and wait for approval.
+
 ## Backlog, by phase
 - **Phase 3, 2 Nephi – Omni**: the Nephi/Laman split and the city of Nephi with its temple; the people tints splitting at S2; the Mulekites and Zarahemla; Mosiah I's migration; Coriantumr found. Key verses for these teachings.
 - **Phase 4, Mosiah**: Zeniff and Noah, Abinadi, the waters of Mormon, Limhi's escape, Alma's people in Helam; King Benjamin's address with its full teaching card.

@@ -13,7 +13,7 @@ import { StageLoader } from './stage/StageLoader';
 import { PlacementPanel, PlacementPicker } from './dev/Placement';
 import { TestHooks } from './dev/TestHooks';
 import { InfoPanel } from './ui/InfoPanel';
-import { FlashbackBanner, Scrubber, TourControls, useTourKeys } from './ui/Timeline';
+import { BeatCaption, FlashbackBanner, Scrubber, TourControls, useTourKeys } from './ui/Timeline';
 import { loadIndex } from './data/content';
 import { goToStep } from './state/actions';
 
@@ -79,14 +79,15 @@ function Chrome() {
   useEffect(() => {
     if (!url.step) return;
     loadIndex().then((index) => {
-      goToStep(index, url.step!, { fly: false });
+      goToStep(index, url.step!, { fly: false, beat: url.beat });
       const s = index.steps.find((x) => x.id === url.step);
-      if (s && !url.view.focus) import('./state/actions').then(({ cameraFor }) => useStore.getState().flyTo({ ...cameraFor(index, s), instant: true }));
+      if (s && !url.view.focus) import('./state/actions').then(({ cameraFor }) => useStore.getState().flyTo({ ...cameraFor(index, s, useStore.getState().beat), instant: true }));
     });
   }, []);
   return (
     <>
       <InfoPanel />
+      <BeatCaption />
       <FlashbackBanner />
       <div className="timeline">
         <TourControls />

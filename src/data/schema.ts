@@ -199,7 +199,10 @@ const CutoutElement = z.strictObject({
   ...ElementBase,
   type: z.literal('cutout'),
   character: Id,
+  /** A pose from src/data/poses.ts: the painted art's pose if there is one, else the code standee's nearest. */
   pose: z.string().optional(),
+  /** Overrides what the code-painted standee holds (the painted art draws its own). */
+  holds: Look.shape.holds,
   /** Speaker banner shown above the figure (teachings attach automatically). */
   banner: z.string().optional(),
 });
@@ -213,14 +216,20 @@ const CrowdElement = z.strictObject({
   spread: z.number().positive().default(20),
   label: z.string().optional(),
 });
-/** An object standee, e.g. the plates of brass. */
-const ObjectElement = z.strictObject({ ...ElementBase, type: z.literal('object'), object: Id });
+/** An object standee, e.g. the plates of brass. `variant` picks a painting (e.g. "plates-chest"). */
+const ObjectElement = z.strictObject({ ...ElementBase, type: z.literal('object'), object: Id, variant: z.string().optional() });
+/**
+ * A painted set-piece standing in the diorama like a pop-up book page (e.g. the cave, 1 Ne 3:27): art from
+ * public/art/manifest.json "scenery", `width` metres wide before the piece scale, facing `rotation`.
+ * Until its painting exists, the kit piece of the same name stands in (if there is one).
+ */
+const SceneryElement = z.strictObject({ ...ElementBase, type: z.literal('scenery'), art: Id, width: z.number().positive().default(30) });
 /** A vision portal frame. */
 const PortalElement = z.strictObject({ ...ElementBase, type: z.literal('portal'), portal: Id });
 /** A floating caption. */
 const CaptionElement = z.strictObject({ ...ElementBase, type: z.literal('caption'), text: z.string() });
 
-export const Element = z.discriminatedUnion('type', [KitElement, CutoutElement, CrowdElement, ObjectElement, PortalElement, CaptionElement]);
+export const Element = z.discriminatedUnion('type', [KitElement, CutoutElement, CrowdElement, ObjectElement, PortalElement, CaptionElement, SceneryElement]);
 
 export const Stage = z.strictObject({
   id: Id,
@@ -283,6 +292,32 @@ const StepBase = {
   props: z.array(Id).default([]),
 };
 
+const Lighting = z.enum(['day', 'dusk', 'night', 'storm', 'darkness', 'glory', 'night-light']);
+
+/**
+ * One beat of a moment (Phase 2 decision): a small scene within the step. Next and Play step through the
+ * beats before the next step. Elements a beat lists sit on top of the moment's own; an element whose id
+ * appears in consecutive beats stays and moves to its new place instead of popping up again.
+ */
+export const Beat = z.strictObject({
+  id: Id,
+  title: z.string().min(1),
+  /** One or two sentences, reverent and true to the verses. */
+  text: z.string().default(''),
+  /** The verses this beat shows. */
+  refs: z.array(Ref).min(1),
+  /** The storybook caption over the scene: a quotation (checked word for word) and its reference, e.g. (1 Ne 3:7). */
+  caption: z.string().optional(),
+  /** Plays on another stage (the camera flies there); defaults to the moment's stage. */
+  stage: Id.optional(),
+  lighting: Lighting.optional(),
+  /** Overrides the stage camera: `at` is an offset in metres from the stage anchor. */
+  camera: z
+    .strictObject({ at: Offset.optional(), distance: z.number().positive().optional(), tilt: z.number().min(5).max(89).optional(), heading: z.number().optional() })
+    .optional(),
+  elements: z.array(Element).default([]),
+});
+
 export const Moment = z.strictObject({
   ...StepBase,
   kind: z.literal('moment').default('moment'),
@@ -295,8 +330,10 @@ export const Moment = z.strictObject({
   tier: z.enum(['diorama', 'card']).default('card'),
   /** Diorama elements for this beat, offsets from the stage anchor. */
   elements: z.array(Element).default([]),
-  /** Lighting cue for the world while this moment is current. */
-  lighting: z.enum(['day', 'dusk', 'night', 'storm', 'darkness', 'glory', 'night-light']).default('day'),
+  /** Lighting cue for the world while this moment is current (a beat may override it). */
+  lighting: Lighting.default('day'),
+  /** The moment's beats, in order. Without beats, a moment is one scene. */
+  beats: z.array(Beat).default([]),
 });
 
 export const ChronicleCard = z.strictObject({
@@ -374,6 +411,7 @@ export type ArtifactT = z.infer<typeof Artifact>;
 export type RecordT = z.infer<typeof Record>;
 export type AppearanceT = z.infer<typeof Appearance>;
 export type ElementT = z.infer<typeof Element>;
+export type BeatT = z.infer<typeof Beat>;
 export type StageT = z.infer<typeof Stage>;
 export type MomentT = z.infer<typeof Moment>;
 export type ChronicleCardT = z.infer<typeof ChronicleCard>;

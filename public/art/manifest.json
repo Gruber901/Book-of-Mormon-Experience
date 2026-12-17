@@ -1,0 +1,329 @@
+{
+  "figures": {
+    "nephi": {
+      "stand": {
+        "src": "figures/nephi-stand.webp",
+        "w": 202,
+        "h": 452
+      },
+      "speak": {
+        "src": "figures/nephi-speak.webp",
+        "w": 284,
+        "h": 449
+      },
+      "creep": {
+        "src": "figures/nephi-creep.webp",
+        "w": 326,
+        "h": 429
+      },
+      "bowed-sword": {
+        "src": "figures/nephi-bowed-sword.webp",
+        "w": 186,
+        "h": 462
+      },
+      "pray": {
+        "src": "figures/nephi-pray.webp",
+        "w": 257,
+        "h": 393
+      },
+      "carry-plates": {
+        "src": "figures/nephi-carry-plates.webp",
+        "w": 249,
+        "h": 466
+      },
+      "garments-command": {
+        "src": "figures/nephi-garments-command.webp",
+        "w": 385,
+        "h": 640
+      },
+      "garments-beckon": {
+        "src": "figures/nephi-garments-beckon.webp",
+        "w": 349,
+        "h": 640
+      },
+      "garments-carry-plates": {
+        "src": "figures/nephi-garments-carry-plates.webp",
+        "w": 369,
+        "h": 640
+      }
+    },
+    "laman": {
+      "arms-crossed": {
+        "src": "figures/laman-arms-crossed.webp",
+        "w": 210,
+        "h": 446
+      },
+      "ask": {
+        "src": "figures/laman-ask.webp",
+        "w": 325,
+        "h": 453
+      },
+      "flee": {
+        "src": "figures/laman-flee.webp",
+        "w": 342,
+        "h": 436
+      },
+      "hide": {
+        "src": "figures/laman-hide.webp",
+        "w": 298,
+        "h": 334
+      },
+      "astonished": {
+        "src": "figures/laman-astonished.webp",
+        "w": 282,
+        "h": 455
+      },
+      "complain": {
+        "src": "figures/laman-complain.webp",
+        "w": 399,
+        "h": 453
+      }
+    },
+    "lemuel": {
+      "hands-hips": {
+        "src": "figures/lemuel-hands-hips.webp",
+        "w": 247,
+        "h": 447
+      },
+      "walk": {
+        "src": "figures/lemuel-walk.webp",
+        "w": 287,
+        "h": 453
+      },
+      "flee": {
+        "src": "figures/lemuel-flee.webp",
+        "w": 351,
+        "h": 439
+      },
+      "hide": {
+        "src": "figures/lemuel-hide.webp",
+        "w": 293,
+        "h": 332
+      },
+      "astonished": {
+        "src": "figures/lemuel-astonished.webp",
+        "w": 268,
+        "h": 455
+      },
+      "murmur": {
+        "src": "figures/lemuel-murmur.webp",
+        "w": 217,
+        "h": 457
+      }
+    },
+    "sam": {
+      "clasped": {
+        "src": "figures/sam-clasped.webp",
+        "w": 175,
+        "h": 453
+      },
+      "walk": {
+        "src": "figures/sam-walk.webp",
+        "w": 286,
+        "h": 451
+      },
+      "flee": {
+        "src": "figures/sam-flee.webp",
+        "w": 353,
+        "h": 445
+      },
+      "hide": {
+        "src": "figures/sam-hide.webp",
+        "w": 293,
+        "h": 333
+      },
+      "kneel-wonder": {
+        "src": "figures/sam-kneel-wonder.webp",
+        "w": 296,
+        "h": 407
+      },
+      "listen": {
+        "src": "figures/sam-listen.webp",
+        "w": 175,
+        "h": 460
+      }
+    },
+    "laban": {
+      "seated": {
+        "src": "figures/laban-seated.webp",
+        "w": 410,
+        "h": 444
+      },
+      "angry": {
+        "src": "figures/laban-angry.webp",
+        "w": 404,
+        "h": 458
+      },
+      "greedy": {
+        "src": "figures/laban-greedy.webp",
+        "w": 270,
+        "h": 473
+      },
+      "lying": {
+        "src": "figures/laban-lying.webp",
+        "w": 640,
+        "h": 214
+      }
+    },
+    "zoram": {
+      "keys": {
+        "src": "figures/zoram-keys.webp",
+        "w": 261,
+        "h": 437
+      },
+      "follow": {
+        "src": "figures/zoram-follow.webp",
+        "w": 297,
+        "h": 423
+      },
+      "unlock": {
+        "src": "figures/zoram-unlock.webp",
+        "w": 414,
+        "h": 401
+      },
+      "tremble": {
+        "src": "figures/zoram-tremble.webp",
+        "w": 298,
+        "h": 455
+      },
+      "oath": {
+        "src": "figures/zoram-oath.webp",
+        "w": 224,
+        "h": 469
+      },
+      "carry": {
+        "src": "figures/zoram-carry.webp",
+        "w": 293,
+        "h": 472
+      }
+    },
+    "lehi": {
+      "stand": {
+        "src": "figures/lehi-stand.webp",
+        "w": 233,
+        "h": 439
+      },
+      "read-plates": {
+        "src": "figures/lehi-read-plates.webp",
+        "w": 317,
+        "h": 401
+      },
+      "rejoice": {
+        "src": "figures/lehi-rejoice.webp",
+        "w": 392,
+        "h": 433
+      },
+      "pray": {
+        "src": "figures/lehi-pray.webp",
+        "w": 324,
+        "h": 395
+      },
+      "speak": {
+        "src": "figures/lehi-speak.webp",
+        "w": 293,
+        "h": 468
+      },
+      "far-look": {
+        "src": "figures/lehi-far-look.webp",
+        "w": 249,
+        "h": 465
+      }
+    },
+    "sariah": {
+      "clasped": {
+        "src": "figures/sariah-clasped.webp",
+        "w": 190,
+        "h": 443
+      },
+      "mourn": {
+        "src": "figures/sariah-mourn.webp",
+        "w": 201,
+        "h": 432
+      },
+      "rejoice": {
+        "src": "figures/sariah-rejoice.webp",
+        "w": 395,
+        "h": 439
+      },
+      "speak": {
+        "src": "figures/sariah-speak.webp",
+        "w": 303,
+        "h": 467
+      },
+      "pray": {
+        "src": "figures/sariah-pray.webp",
+        "w": 291,
+        "h": 381
+      },
+      "carry-jar": {
+        "src": "figures/sariah-carry-jar.webp",
+        "w": 289,
+        "h": 466
+      }
+    },
+    "angel-of-the-lord": {
+      "speak": {
+        "src": "figures/angel-of-the-lord-speak.webp",
+        "w": 322,
+        "h": 640
+      },
+      "point": {
+        "src": "figures/angel-of-the-lord-point.webp",
+        "w": 438,
+        "h": 640
+      },
+      "stand": {
+        "src": "figures/angel-of-the-lord-stand.webp",
+        "w": 260,
+        "h": 640
+      }
+    }
+  },
+  "objects": {
+    "plates-of-brass": {
+      "default": {
+        "src": "objects/plates-of-brass-default.webp",
+        "w": 421,
+        "h": 365
+      },
+      "plates-open": {
+        "src": "objects/plates-of-brass-plates-open.webp",
+        "w": 512,
+        "h": 316
+      },
+      "plates-chest": {
+        "src": "objects/plates-of-brass-plates-chest.webp",
+        "w": 431,
+        "h": 444
+      }
+    },
+    "sword-of-laban": {
+      "default": {
+        "src": "objects/sword-of-laban-default.webp",
+        "w": 459,
+        "h": 454
+      }
+    },
+    "lehis-property": {
+      "treasure": {
+        "src": "objects/lehis-property-treasure.webp",
+        "w": 512,
+        "h": 353
+      }
+    },
+    "keys-of-the-treasury": {
+      "default": {
+        "src": "objects/keys-of-the-treasury-default.webp",
+        "w": 353,
+        "h": 441
+      }
+    }
+  },
+  "scenery": {
+    "cave": {
+      "src": "scenery/cave.webp",
+      "w": 1024,
+      "h": 570
+    }
+  }
+}

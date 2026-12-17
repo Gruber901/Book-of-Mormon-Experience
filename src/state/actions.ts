@@ -4,16 +4,33 @@ import type { ContentIndex, Step } from '../data/content';
 import type { LatLon } from '../globe/geo';
 import { distanceKm, STAGE_SCALE } from '../globe/geo';
 import { useStore, type CameraTarget } from './store';
-import { neighbour, orderedIds } from './timeline';
+import { orderedIds, tourNeighbour } from './timeline';
 
-/** Where the camera frames a step. */
-export function cameraFor(index: ContentIndex, step: Step): CameraTarget {
+/** A point `[east, north]` metres from an anchor, as the diorama draws it (STAGE_SCALE larger). */
+function offsetLatLon(at: LatLon, [e, n]: [number, number]): LatLon {
+  const m = STAGE_SCALE / 111_200;
+  return { lat: at.lat + n * m, lon: at.lon + (e * m) / Math.max(0.1, Math.cos((at.lat * Math.PI) / 180)) };
+}
+
+/** The stage a step's beat plays on. */
+export function beatStage(step: Step, beat: number): string | undefined {
+  if (step.kind !== 'moment') return undefined;
+  return step.beats[beat]?.stage ?? step.stage;
+}
+
+/** Where the camera frames a step (and, for a diorama with beats, one of its beats). */
+export function cameraFor(index: ContentIndex, step: Step, beat = 0): CameraTarget {
   const loc = (id?: string) => (id ? index.locations.find((l) => l.id === id)?.position : undefined);
   if (step.kind === 'moment') {
-    const stage = step.stage ? index.stages.find((s) => s.id === step.stage) : undefined;
+    const b = step.beats[beat];
+    const stageId = beatStage(step, beat);
+    const stage = stageId ? index.stages.find((s) => s.id === stageId) : undefined;
     if (stage && step.tier === 'diorama') {
-      // Dioramas open at the stage's own camera (content metres, drawn STAGE_SCALE larger → km).
-      return { at: stage.anchor, distanceKm: (stage.camera.distance * STAGE_SCALE) / 1000, tilt: stage.camera.tilt, heading: stage.camera.heading };
+      // Dioramas open at the stage's own camera (content metres, drawn STAGE_SCALE larger → km); a beat may
+      // move it.
+      const c = { ...stage.camera, ...b?.camera };
+      const at = b?.camera?.at ? offsetLatLon(stage.anchor, b.camera.at) : stage.anchor;
+      return { at, distanceKm: (c.distance * STAGE_SCALE) / 1000, tilt: c.tilt, heading: c.heading };
     }
     const journey = step.journey ? index.journeys.find((j) => j.id === step.journey) : undefined;
     if (journey && !stage) return frame(journey.waypoints.map((w) => (typeof w.at === 'string' ? loc(w.at) : w.at)).filter((p): p is LatLon => !!p));
@@ -38,19 +55,36 @@ export function frame(points: LatLon[]): CameraTarget {
   return { at, distanceKm: Math.min(16000, Math.max(300, span * 2.6)), tilt: 15, heading: 0 };
 }
 
-export function goToStep(index: ContentIndex, id: string, opts: { fly?: boolean } = {}) {
+const lightingOf = (step: Step, beat: number) => (step.kind === 'moment' ? (step.beats[beat]?.lighting ?? step.lighting) : undefined);
+
+export function goToStep(index: ContentIndex, id: string, opts: { fly?: boolean; beat?: number } = {}) {
   const step = index.steps.find((s) => s.id === id);
   if (!step) return;
+  const beat = step.kind === 'moment' ? Math.max(0, Math.min(opts.beat ?? 0, step.beats.length - 1)) : 0;
   const s = useStore.getState();
-  s.setStep(step.id, step.year, step.kind === 'moment' ? step.lighting : undefined);
+  s.setStep(step.id, step.year, lightingOf(step, beat), beat);
   s.select(null);
-  if (opts.fly !== false) s.flyTo(cameraFor(index, step));
+  if (opts.fly !== false) s.flyTo(cameraFor(index, step, beat));
+}
+
+/** Moves to another beat of the current step. The camera moves only if the beat asks for it or changes stage. */
+export function goToBeat(index: ContentIndex, beat: number) {
+  const { stepId, beat: from } = useStore.getState();
+  const step = index.steps.find((s) => s.id === stepId);
+  if (!step || step.kind !== 'moment' || beat < 0 || beat >= step.beats.length) return;
+  const s = useStore.getState();
+  s.setBeat(beat, lightingOf(step, beat));
+  s.select(null);
+  const b = step.beats[beat];
+  if (b.camera || beatStage(step, beat) !== beatStage(step, from) || step.beats[from]?.camera) s.flyTo(cameraFor(index, step, beat));
 }
 
 export function tourStep(index: ContentIndex, dir: 1 | -1) {
-  const { order, stepId } = useStore.getState();
+  const { order, stepId, beat } = useStore.getState();
   const ids = orderedIds(order, index.steps, index.readingOrder);
-  const next = neighbour(ids, stepId, dir);
-  if (next) goToStep(index, next);
-  else if (dir === 1) useStore.getState().setPlaying(false);
+  const next = tourNeighbour(ids, index.steps, stepId, beat, dir);
+  if (!next) {
+    if (dir === 1) useStore.getState().setPlaying(false);
+  } else if (next.id === stepId) goToBeat(index, next.beat);
+  else goToStep(index, next.id, { beat: next.beat });
 }

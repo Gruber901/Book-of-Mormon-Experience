@@ -5,7 +5,7 @@ import { loadIndex } from '../data/content';
 import { formatYear } from '../data/time';
 import { useStore } from '../state/store';
 import { goToStep, tourStep } from '../state/actions';
-import { playDwell, scrubberLayout } from '../state/timeline';
+import { beatDwell, scrubberLayout } from '../state/timeline';
 import { ScrollIcon } from './InfoPanel';
 
 function Star() {
@@ -116,16 +116,16 @@ export function Scrubber() {
 
 export function TourControls() {
   const index = use(loadIndex());
-  const { playing, order, mode, stepId } = useStore();
+  const { playing, order, mode, stepId, beat } = useStore();
   const { setPlaying, setOrder, setMode } = useStore.getState();
 
-  // Play: advance after the step's dwell time.
+  // Play: advance after the beat's (or the step's) dwell time.
   useEffect(() => {
     if (!playing) return;
     const step = stepId ? index.steps.find((s) => s.id === stepId) : undefined;
-    const t = setTimeout(() => tourStep(index, 1), (step ? playDwell(step) : 0.5) * 1000);
+    const t = setTimeout(() => tourStep(index, 1), (step ? beatDwell(step, beat) : 0.5) * 1000);
     return () => clearTimeout(t);
-  }, [playing, stepId, index]);
+  }, [playing, stepId, beat, index]);
 
   return (
     <div className="tour">
@@ -155,6 +155,21 @@ export function TourControls() {
 }
 
 /** Names a jump in time when the tour (in reading order) moves back or far forward. */
+/** The current beat's verse, as a storybook caption strip over the scene. */
+export function BeatCaption() {
+  const index = use(loadIndex());
+  const stepId = useStore((s) => s.stepId);
+  const beat = useStore((s) => s.beat);
+  const step = stepId ? index.steps.find((s) => s.id === stepId) : undefined;
+  const caption = step?.kind === 'moment' ? step.beats[beat]?.caption : undefined;
+  if (!caption) return null;
+  return (
+    <div className="beat-caption" role="status" data-testid="beat-caption" key={`${stepId}:${beat}`}>
+      {caption}
+    </div>
+  );
+}
+
 export function FlashbackBanner() {
   const index = use(loadIndex());
   const stepId = useStore((s) => s.stepId);

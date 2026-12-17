@@ -6,6 +6,7 @@
 import { CanvasTexture, SRGBColorSpace } from 'three';
 import type { CharacterT, LookT } from '../data/schema';
 import { PALETTE, PEOPLE_COLORS } from '../style/palette';
+import { Lru } from '../util/lru';
 
 export const FIG_W = 256;
 export const FIG_H = 512;
@@ -53,11 +54,13 @@ export function fullLook(c: Pick<CharacterT, 'id' | 'group' | 'roles'> & { look?
   };
 }
 
-const cache = new Map<string, CanvasTexture>();
+/** Painted standees by character and look (a beat's pose changes the look); old ones are disposed. */
+const cache = new Lru<string, CanvasTexture>(64, (t) => t.dispose());
 
-/** The standee texture for a character (cached by id). */
+/** The standee texture for a character in a look (cached). */
 export function figureTexture(c: Pick<CharacterT, 'id' | 'group' | 'roles'> & { look?: LookT }): CanvasTexture {
-  let t = cache.get(c.id);
+  const key = `${c.id}|${JSON.stringify(c.look ?? null)}`;
+  let t = cache.get(key);
   if (t) return t;
   const divine = c.group === 'divine';
   const fig = document.createElement('canvas');
@@ -69,7 +72,7 @@ export function figureTexture(c: Pick<CharacterT, 'id' | 'group' | 'roles'> & { 
   t = new CanvasTexture(sticker(fig, divine));
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 4;
-  cache.set(c.id, t);
+  cache.set(key, t);
   return t;
 }
 

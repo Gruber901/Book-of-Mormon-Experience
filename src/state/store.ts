@@ -19,6 +19,8 @@ export type PlacementHit = { lat: number; lon: number; stage?: string; offset?: 
 type State = {
   /** The current step id (moment or card). */
   stepId: string | null;
+  /** The current beat of the step (0 when it has none). */
+  beat: number;
   /** The year shown when no step pins it (scrubbing between steps). */
   year: number;
   mode: Mode;
@@ -36,7 +38,8 @@ type State = {
   /** The stage currently open as a diorama. */
   openStage: string | null;
 
-  setStep(id: string | null, year?: number, lighting?: MomentLighting): void;
+  setStep(id: string | null, year?: number, lighting?: MomentLighting, beat?: number): void;
+  setBeat(beat: number, lighting?: MomentLighting): void;
   setYear(year: number): void;
   setMode(mode: Mode): void;
   setOrder(order: Order): void;
@@ -54,6 +57,7 @@ const savedQuality = (typeof localStorage !== 'undefined' && (localStorage.getIt
 
 export const useStore = create<State>((set) => ({
   stepId: null,
+  beat: 0,
   year: -600,
   mode: 'tour',
   order: 'reading',
@@ -67,7 +71,8 @@ export const useStore = create<State>((set) => ({
   placementHit: null,
   openStage: null,
 
-  setStep: (stepId, year, lighting) => set((s) => ({ stepId, year: year ?? s.year, lighting })),
+  setStep: (stepId, year, lighting, beat = 0) => set((s) => ({ stepId, year: year ?? s.year, lighting, beat })),
+  setBeat: (beat, lighting) => set({ beat, lighting }),
   setYear: (year) => set({ year }),
   setMode: (mode) => set({ mode }),
   setOrder: (order) => set({ order }),

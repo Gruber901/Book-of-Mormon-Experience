@@ -1,6 +1,6 @@
 // Optional URL parameters, for screenshots, tests and sharing a view:
 //   ?lat=31.78&lon=35.22&d=900&tilt=50&heading=0   camera view (d = distance in km)
-//   &year=-590  &step=n3-plates-of-brass  &morph=1  &quality=low  &light=darkness  &perf
+//   &year=-590  &step=n3-plates-of-brass  &beat=2 (1-based)  &morph=1  &quality=low  &light=darkness  &perf
 import type { View } from './camera/view';
 import { useStore, type Quality } from './state/store';
 import type { MomentLighting } from './state/look';
@@ -20,5 +20,5 @@ export function readUrlState() {
   if (num('morph') !== undefined) s.setMorph(num('morph')!);
   if (q.get('quality') === 'low' || q.get('quality') === 'high') s.setQuality(q.get('quality') as Quality);
   if (q.has('light')) s.setStep(null, undefined, q.get('light') as MomentLighting);
-  return { view, step: q.get('step') ?? undefined, perf: q.has('perf') };
+  return { view, step: q.get('step') ?? undefined, beat: num('beat') !== undefined ? Math.max(0, num('beat')! - 1) : undefined, perf: q.has('perf') };
 }

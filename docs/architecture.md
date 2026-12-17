@@ -32,12 +32,15 @@ content/world/*  ────► tools/build-world-map.ts ──► public/world
 | `src/globe/` | Coordinates and stage frames (`geo.ts`), loading and sampling the data maps (`worldData.ts`), the height and biome field with noise and stage pads (`surface.ts`, `noise.ts`), the New World enlargement applied by both builds (`enlarge.ts`), the terrain quadtree (`tiles.ts` bakes a tile, `tileWorker.ts` bakes them off the main thread, `TerrainTiles.tsx` chooses, streams and draws them), the globe shaders (`materials.ts`: land, sea and coast in one), and the `Globe`, `Coastlines` (rivers) and `Labels` components. Labels and stage tags are canvas-drawn sprites in the browser's serif font: no font file is shipped (a user decision, see decisions.md). |
 | `src/camera/` | The view model and flights (`view.ts`, tested) and the input rig (`CameraRig.tsx`), which exports `liveView`. |
 | `src/world/` | Things on the globe that change with time: stage markers and journeys. |
-| `src/stage/` | Dioramas: the loader, the tile and elements (`Diorama.tsx`), kit pieces (`builder.ts` makes painted geometry, `pieces.ts` builds each piece, `kitMaterial.ts` paints them, `kit.tsx` merges a stage's pieces into one mesh), standees and tags (`Cutout.tsx`, painted by `figures.ts` from a character's `look`). |
+| `src/stage/` | Dioramas: the loader, the tile and elements (`Diorama.tsx`, which also picks the moment and beat a stage shows), kit pieces (`builder.ts` makes painted geometry, `pieces.ts` builds each piece, `kitMaterial.ts` paints them, `kit.tsx` merges a stage's pieces into one mesh), standees and tags (`Cutout.tsx`), painted pop-up art (`art.ts`: the manifest and an LRU of textures) and the code-painted fallback standees (`figures.ts`, from a character's `look`). |
+| `src/util/` | Small shared helpers (`lru.ts`). |
 | `src/render/` | Post-processing (`StorybookEffect.ts`: ink edges, era grade, grain, darkness) and the look controller (`PostFX.tsx`). |
 | `src/ui/` | The DOM interface: info panel, verses, scrubber, tour controls, flashback banner. |
 | `src/dev/` | Placement mode and the test hooks (`window.__app`). |
 | `src/style/palette.ts` | Every color, from [style-bible.md](style-bible.md). |
-| `tools/` | The content and world builds, the quote checker, the scripture parser and the screenshot tool. |
+| `tools/` | The content and world builds, the quote checker, the scripture parser, the screenshot tool and the art cutter (`cut-art.ts`). |
+| `art-src/` | The user's generated art: `incoming/` (drop new images here), `originals/` (kept after cutting), and `sheets.yaml` (what each image holds). |
+| `public/art/` | The cut painted pop-ups (WebP) and `manifest.json`, committed. |
 | `tests/` | Playwright smoke tests (installed Chrome; never `playwright install`). |
 
 ## Coordinates
@@ -48,8 +51,9 @@ content/world/*  ────► tools/build-world-map.ts ──► public/world
 ## Data flow at runtime
 1. `App` loads `index.json` and the world maps through `use()` (Suspense).
 2. **The store holds what the user chose**: the step, the year, the order, the mode, the selection, the camera target, the morph and the quality. Derived values (era, look, visible journeys, stage appearance) are computed from these, never stored twice.
-3. **`goToStep(index, id)`** sets the step, the year and the moment's lighting, and asks the camera for `cameraFor(step)`. The scrubber, the tour, the markers and the URL all go through it.
+3. **`goToStep(index, id, { beat })`** sets the step, the beat, the year and the lighting, and asks the camera for `cameraFor(step, beat)`. The scrubber, the tour, the markers and the URL all go through it. **`goToBeat(index, beat)`** changes beats within a step; the camera moves only when the beat sets a camera or plays on another stage.
 4. **Per-frame state stays out of React**: `liveView` (the camera), `openTile` (the open stage), `currentLook` (the eased era grade) and `WORLD_UNIFORMS` (shader uniforms) are plain objects read in `useFrame`.
+5. **Beats.** A moment's `beats` are small scenes. The index carries their summaries (title, text, refs, caption, stage, lighting, camera); their elements live in the stage bundles. A stage bundle lists every diorama moment that plays there, even for one beat: `{ elements, beats: (Element[] | null)[] }`, where null means that beat plays on another stage. `activeScene` in `Diorama.tsx` picks what a stage shows: the current step and beat if they play here, else the most recent moment that played here at its last beat here. The tour (`tourNeighbour` in `timeline.ts`) steps through beats before steps, and going back lands on the previous step's last beat. Elements are keyed by id, so a figure in consecutive beats stays and walks to its new place; the stage's and moment's kit is one merged mesh, and a beat's own kit a second small one, so changing beats never rebuilds the city.
 
 ## Level of detail and loading (plan §5)
 | Tier | Camera distance | What draws |
@@ -61,7 +65,8 @@ content/world/*  ────► tools/build-world-map.ts ──► public/world
 - **Terrain is a quadtree of tiles** on the six cube faces (64 × 64 cells each, levels 0–13). Every frame `TerrainTiles` walks the tree, culls by horizon and frustum, and splits a tile when its cells would be larger than `TARGET_PX` on screen. Missing tiles are baked by 1–3 workers, nearest first; until all four children are ready the parent draws. Tiles are cached (LRU of 500). Each vertex carries the imagined and the real positions and colors; the coda's morph is one uniform (`uMorph`).
 - **Detail is limited to the story lands**: outside the Old World story box, the New World detail box and 250 km around stages, tiles stop at level 5 (`storyMaxLevel` in `TerrainTiles.tsx`).
 - **Heights** come from `Surface.height` (`surface.ts`): the data maps' relief, plus fBm noise from 40 km down to the tile's cell size, plus coastal wiggle; stage pads are flattened. Everything that sits on the ground (markers, labels, journeys, the stage camera) asks `surface.groundKm`.
-- **One stage is open at a time.** Bundles are cached by `loadStage`; there is no unloading yet (add an LRU when there are many dioramas).
+- **One stage is open at a time.** Bundles are cached by `loadStage` in an LRU of 8. A diorama frees its merged geometry, tag textures and hotspot pieces when it closes or rebuilds. Painted art textures (`art.ts`) and code-painted standees (`figures.ts`) are LRUs of 64 that dispose what they drop; three uploads a dropped texture again if something still draws it.
+- **Terrain tiles under drawn tiles are never evicted**, and culling refreshes the camera matrix first; otherwise the ground flickered as a stage loaded (`tests/terrain.spec.ts`).
 - **Budgets**: under 150 draw calls and 500k triangles. At region zoom the terrain is about 80–110 tiles. A diorama's kit is one draw call plus one per hotspot piece and per standee. Check with `?perf` (r3f-perf, dev builds only) or `window.__renderer.info` in dev.
 
 ## The look
@@ -78,6 +83,9 @@ content/world/*  ────► tools/build-world-map.ts ──► public/world
 1. Add it to the `Element` union in `src/data/schema.ts` (with `...ElementBase`).
 2. Add any checks to `tools/build-content.ts` (see how `kit` pieces are checked).
 3. Render it in `ElementView` in `src/stage/Diorama.tsx`. It gets range, appearance filtering, hotspots, pop-up and placement for free.
+
+### Painted art
+Pose names live in `src/data/poses.ts`, each with the nearest code-painted stance for characters without a painting. To add art: write a prompt batch (`docs/art/prompts-batch-<n>.md`), list each image's cells in `art-src/sheets.yaml`, and when the images arrive run `npx tsx tools/cut-art.ts` (it reads `art-src/incoming/`). `Cutout` draws a character's painting for the beat's pose, then their standing painting, then the code-painted standee. Objects take `variant` paintings; `scenery` elements are painted set-pieces (the cave) that fall back to the kit piece of the same name.
 
 ### A new kit piece
 Add the name to `KIT_PIECES` (`src/data/kit-pieces.ts`); TypeScript then requires a builder in `PIECE_BUILDERS` (`src/stage/pieces.ts`). A builder draws in metres before the 4× piece scale, with `b.box`, `b.cylinder`, `b.blob` and `b.poly`, giving each part a palette color and a pattern (`PAT.stone`, `PAT.plaster`, `PAT.wood`, `PAT.window`...). Use `opts.seed` for variations, so each element looks the same on every visit.

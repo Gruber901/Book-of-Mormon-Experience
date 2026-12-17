@@ -59,6 +59,30 @@ export function neighbour(ids: readonly string[], current: string | null, dir: 1
 /** Seconds Play waits on a step: longer with a teaching (storyboard §4: about 3 s more). */
 export const playDwell = (s: Step) => 6 + (s.teachings.length ? 3 : 0);
 
+/** How many beats a step has (a step without beats is one scene: 1). */
+export const beatCount = (s: Step | undefined) => Math.max(1, s && s.kind === 'moment' ? s.beats.length : 0);
+
+/** Play's dwell on one beat: shorter than a whole step, and the step's teachings add time to its last beat. */
+export const beatDwell = (s: Step, beat: number) => (beatCount(s) === 1 ? playDwell(s) : 5 + (beat === beatCount(s) - 1 && s.teachings.length ? 3 : 0));
+
+export type TourPos = { id: string; beat: number };
+
+/**
+ * The tour's next (+1) or previous (-1) position: through the current step's beats first, then on to the
+ * neighbouring step (going back lands on its last beat). Null at either end.
+ */
+export function tourNeighbour(ids: readonly string[], steps: readonly Step[], current: string | null, beat: number, dir: 1 | -1): TourPos | null {
+  const byId = (id: string | null) => (id ? steps.find((s) => s.id === id) : undefined);
+  const n = beatCount(byId(current));
+  if (current !== null && ids.includes(current)) {
+    if (dir === 1 && beat < n - 1) return { id: current, beat: beat + 1 };
+    if (dir === -1 && beat > 0) return { id: current, beat: Math.min(beat, n) - 1 };
+  }
+  const next = neighbour(ids, current, dir);
+  if (!next) return null;
+  return { id: next, beat: dir === 1 ? 0 : beatCount(byId(next)) - 1 };
+}
+
 // ---------------------------------------------------------------- world state at a time
 
 /** The stage's appearance state active in a year, if any. */

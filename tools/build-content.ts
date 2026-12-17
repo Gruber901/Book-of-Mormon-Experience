@@ -10,6 +10,7 @@ import { parse as parseYaml } from 'yaml';
 import type { z } from 'zod';
 import { isKitPiece } from '../src/data/kit-pieces';
 import { expandRef, type ChapterVerseCounts } from '../src/data/refs';
+import { isPose } from '../src/data/poses';
 import { familyProblems } from '../src/data/relations';
 import * as S from '../src/data/schema';
 import { enlargeAll } from '../src/globe/enlarge';
@@ -21,6 +22,9 @@ const OUT = join(ROOT, 'public', 'data');
 const COUNTS_FILE = join(CONTENT, 'scripture', 'chapters.json');
 
 const errors: string[] = [];
+// Painted art (tools/cut-art.ts), to warn when a beat asks for a pose a painted character lacks.
+const ART_MANIFEST = join(ROOT, 'public', 'art', 'manifest.json');
+const paintedPoses: Record<string, Record<string, unknown>> = existsSync(ART_MANIFEST) ? JSON.parse(readFileSync(ART_MANIFEST, 'utf8')).figures ?? {} : {};
 const warnings: string[] = [];
 const rel = (p: string) => relative(ROOT, p).replaceAll('\\', '/');
 
@@ -154,7 +158,12 @@ function checkElements(elements: S.ElementT[], file: string, field: string, take
     if (taken.has(el.id)) errors.push(`${rel(file)}: ${f}: duplicate element id "${el.id}"`);
     taken.add(el.id);
     if (el.type === 'kit' && !isKitPiece(el.piece)) errors.push(`${rel(file)}: ${f}.piece: no kit piece "${el.piece}" (see src/data/kit-pieces.ts)`);
-    if (el.type === 'cutout') need('character', el.character, file, `${f}.character`);
+    if (el.type === 'cutout') {
+      need('character', el.character, file, `${f}.character`);
+      if (el.pose && !isPose(el.pose)) errors.push(`${rel(file)}: ${f}.pose: no pose "${el.pose}" (see src/data/poses.ts)`);
+      else if (el.pose && paintedPoses[el.character] && !paintedPoses[el.character][el.pose])
+        warnings.push(`${rel(file)}: ${f}: ${el.character} has no painting for pose "${el.pose}" (it shows their standing pose)`);
+    }
     if (el.type === 'object') need('object', el.object, file, `${f}.object`);
     if (el.type === 'portal') need('portal', el.portal, file, `${f}.portal`);
   });
@@ -178,7 +187,20 @@ for (const { item, file } of moments) {
   if (item.tier === 'card' && item.elements.length) warnings.push(`${rel(file)}: has elements but is tier "card", so they are not shown`);
   // Element ids share a namespace with the stage's own elements.
   const stage = stages.find((s) => s.item.id === item.stage)?.item;
-  checkElements(item.elements, file, 'elements', new Set(stage?.elements.map((e) => e.id)));
+  const taken = checkElements(item.elements, file, 'elements', new Set(stage?.elements.map((e) => e.id)));
+  // Beats: ids unique within the moment; each beat's elements unique among themselves and apart from the
+  // stage's and the moment's (the same id in two beats is the same figure moving).
+  const beatIds = new Set<string>();
+  item.beats.forEach((b, i) => {
+    if (beatIds.has(b.id)) errors.push(`${rel(file)}: beats.${i}: duplicate beat id "${b.id}"`);
+    beatIds.add(b.id);
+    need('stage', b.stage, file, `beats.${i}.stage`);
+    if (b.stage && b.stage !== item.stage && item.tier !== 'diorama') errors.push(`${rel(file)}: beats.${i}: only diorama moments can play beats on another stage`);
+    const beatStage = b.stage && b.stage !== item.stage ? stages.find((s) => s.item.id === b.stage)?.item : undefined;
+    const base = beatStage ? new Set(beatStage.elements.map((e) => e.id)) : new Set(taken);
+    checkElements(b.elements, file, `beats.${i}.elements`, base);
+  });
+  if (item.beats.length && item.tier !== 'diorama') warnings.push(`${rel(file)}: has beats but is tier "card", so their scenes are not shown`);
 }
 
 for (const { item, file } of cards) {
@@ -276,9 +298,11 @@ const index = {
   })),
   // Steps in chronological (scrubber) order. Moment elements live in the stage bundles.
   steps: chrono.map((s) => {
-    const { elements, ...rest } = s as S.MomentT;
+    const { elements, beats, ...rest } = s as S.MomentT;
     return {
       ...rest,
+      // Beat summaries for the tour and the card; their elements live in the stage bundles.
+      ...(beats ? { beats: beats.map(({ elements: _e, ...b }) => b) } : {}),
       elementCount: elements?.length ?? 0,
       teachings: teachingsByMoment.get(s.id) ?? [],
       banner: banners.get(s.id),
@@ -292,10 +316,21 @@ const displayed = <T,>(v: T): T => enlargeAll(JSON.parse(JSON.stringify(v)) as T
 writeFileSync(join(OUT, 'index.json'), JSON.stringify(displayed(index)));
 
 for (const { item } of stages) {
+  // Each diorama moment that plays here, even for one beat: its own elements (on its own stage only) and,
+  // per beat, the beat's elements, or null when that beat plays on another stage.
+  const here = moments
+    .map((m) => m.item)
+    .filter((m) => m.tier === 'diorama' && (m.stage === item.id || m.beats.some((b) => b.stage === item.id)));
   const bundle = {
     stage: { ...item, anchor: item.anchor ?? locationPos.get(item.location)! },
     moments: Object.fromEntries(
-      moments.filter((m) => m.item.stage === item.id && m.item.tier === 'diorama').map((m) => [m.item.id, m.item.elements]),
+      here.map((m) => [
+        m.id,
+        {
+          elements: m.stage === item.id ? m.elements : [],
+          beats: m.beats.map((b) => ((b.stage ?? m.stage) === item.id ? b.elements : null)),
+        },
+      ]),
     ),
   };
   writeFileSync(join(OUT, 'stages', `${item.id}.json`), JSON.stringify(displayed(bundle)));

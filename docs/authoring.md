@@ -73,9 +73,40 @@ elements:
     offset: [20, 150]
 ```
 
-Other element types: `crowd` (`people`, `count`, `spread`, `label`) for armies and multitudes, and `portal` (`portal: <id>`) for a vision frame. Any element can take `range: { from, to }` (only shown in those years), `states: [...]` (only in those stage appearances) and `scale`.
+Other element types: `crowd` (`people`, `count`, `spread`, `label`) for armies and multitudes, `portal` (`portal: <id>`) for a vision frame, and `scenery` (`art: cave`, `width` in metres) for a painted set-piece that faces its `rotation`. Any element can take `range: { from, to }` (only shown in those years), `states: [...]` (only in those stage appearances) and `scale`.
 
-**Depiction rules** (style bible): Christ is a clearly human figure in white with no facial detail, radiating light; angels likewise, with no wings. **Violence is implied, not shown**: banners, armies facing each other, smoke, ruins and aftermath; never blood, wounds or killing blows.
+**Depiction rules** (style bible): Christ is a clearly human figure in white with no facial detail, radiating light. Angels are figures in white with a simple, kind face, a soft glow and no wings. **Violence is implied, not shown**: banners, armies facing each other, smoke, ruins and aftermath; never blood, wounds or killing blows.
+
+## Tell a moment in beats
+Most dioramas play as 2–4 **beats**: small scenes that Next and Play step through before the next step. N3 is the example (five beats, the last at the tents in the Valley of Lemuel).
+
+- The moment's own `elements` stay for every beat on its stage: the buildings and places that matter (Laban's house, the treasury, the cave).
+- Each beat lists its people and props. **Use the same element id in consecutive beats for the same figure**: it stays and walks to its new `offset`, with a new `pose`. A figure missing from a beat leaves.
+- Give each beat a short `title`, one or two sentences of `text`, its `refs`, and a `caption`: a quotation (checked word for word) with its reference. The caption shows as a storybook strip over the scene.
+- Optional per beat: `lighting` (night falls in N3's third beat), `camera` (`at` is an `[east, north]` offset; `distance`, `tilt`, `heading`), and `stage` to play on another stage: the camera flies there and the step doesn't change.
+- A teaching's banner shows over its speaker in the first beat only.
+
+```yaml
+beats:
+  - id: by-night
+    title: By night, led by the Spirit
+    text: Nephi creeps into the city alone ...
+    refs: [ 1ne.4.5-18 ]
+    caption: "\"I shrunk and would that I might not slay him\" (1 Ne 4:10)"
+    lighting: night
+    camera: { at: [30, 55], distance: 260 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: bowed-sword, offset: [26, 62] }
+      - { id: laban, type: cutout, character: laban, pose: lying, offset: [44, 54] }
+```
+
+**Poses** come from `src/data/poses.ts` and match the painted pose sheets (`art-src/sheets.yaml` lists each character's). The content build warns when a character has paintings but not the pose you asked for. Open a beat directly with `/?step=<moment-id>&beat=<n>` (1-based).
+
+## Ask for painted art
+People, key objects and set-pieces are painted by the user (Nano Banana) from prompt files Claude writes:
+1. Write `docs/art/prompts-batch-<n>.md` for the next scenes only, following batch 1: the shared style block (flat #00FF00 background, white sticker border, no base, no text), one pose sheet per character, the poses in a fixed order.
+2. Add each image to `art-src/sheets.yaml` with its cells in that order.
+3. When the images are in `art-src/incoming/`, look at every one before using it, rename them to the sheet names, and run `npx tsx tools/cut-art.ts`. It writes `public/art/` and the manifest, and moves the originals to `art-src/originals/`.
 
 ## Give a character a standee look
 Standees are painted from an optional `look` on the character (`src/stage/figures.ts`). Read the verses for anything the text says (Zoram has the keys of the treasury, 1 Ne 4:20); the rest follows the style board's character sheet. Anything left out is filled in from the character's group and roles.
@@ -84,7 +115,7 @@ Standees are painted from an optional `look` on the character (`src/stage/figure
 look: { build: man, robe: "#e4d3b0", tunic: "#6e5240", sash: "#4a3628", hair: "#3a2618", beard: short, pose: arms-crossed, mood: sullen }
 ```
 
-`build`: man, woman, youth, child, elder. `head`: bare, scarf, band, turban, helmet, crown. `pose`: stand, arms-crossed, hands-hips, open-arms, clasped, raised. `holds`: none, staff, plates, jar, sword, spear-shield, scroll, keys, bow, satchel. `mood`: gentle, neutral, stern, sullen, joyful. Colors are `#rrggbb`; take them from `src/style/palette.ts` or the style board. Divine beings ignore `look`: they are always white, with no facial detail, radiating light.
+`build`: man, woman, youth, child, elder. `head`: bare, scarf, band, turban, helmet, crown. `pose`: stand, arms-crossed, hands-hips, open-arms, clasped, raised. `holds`: none, staff, plates, jar, sword, spear-shield, scroll, keys, bow, satchel. `mood`: gentle, neutral, stern, sullen, joyful. Colors are `#rrggbb`; take them from `src/style/palette.ts` or the style board. Divine beings ignore `look`: they are painted white with a glow. The code-painted standee is the fallback for characters without painted art.
 
 ## Add a teaching
 

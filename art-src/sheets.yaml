@@ -1,0 +1,26 @@
+# What each generated image holds, for tools/cut-art.ts. The key is the file name without its extension
+# (docs/art/prompts-batch-<n>.md names them). Cells are read left to right, top row first, in the order the
+# prompt asks for. Figures: `character` and one pose per cell (src/data/poses.ts). Objects: `object` and
+# `variant` per cell. Scenery: one `scenery` name.
+
+# Batch 1: N3, the plates of brass.
+nephi: { kind: figure, character: nephi, cells: [stand, speak, creep, bowed-sword, pray, carry-plates] }
+nephi-garments: { kind: figure, character: nephi, cells: [garments-command, garments-beckon, garments-carry-plates] }
+laman: { kind: figure, character: laman, cells: [arms-crossed, ask, flee, hide, astonished, complain] }
+lemuel: { kind: figure, character: lemuel, cells: [hands-hips, walk, flee, hide, astonished, murmur] }
+sam: { kind: figure, character: sam, cells: [clasped, walk, flee, hide, kneel-wonder, listen] }
+laban: { kind: figure, character: laban, cells: [seated, angry, greedy, lying] }
+zoram: { kind: figure, character: zoram, cells: [keys, follow, unlock, tremble, oath, carry] }
+lehi: { kind: figure, character: lehi, cells: [stand, read-plates, rejoice, pray, speak, far-look] }
+sariah: { kind: figure, character: sariah, cells: [clasped, mourn, rejoice, speak, pray, carry-jar] }
+angel: { kind: figure, character: angel-of-the-lord, cells: [speak, point, stand] }
+objects-plates:
+  kind: object
+  cells:
+    - { object: plates-of-brass, variant: default }
+    - { object: plates-of-brass, variant: plates-open }
+    - { object: plates-of-brass, variant: plates-chest }
+    - { object: sword-of-laban, variant: default }
+    - { object: lehis-property, variant: treasure }
+    - { object: keys-of-the-treasury, variant: default }
+cave: { kind: scenery, scenery: cave }

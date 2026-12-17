@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { journeyAt, neighbour, orderedIds, playDwell, scrubberLayout, stageStateAt, stepTime } from './timeline';
+import { beatCount, beatDwell, journeyAt, neighbour, orderedIds, playDwell, scrubberLayout, stageStateAt, stepTime, tourNeighbour } from './timeline';
 import type { ContentIndex } from '../data/content';
 
 // Uses the built index, like the app does (run `npm run build:content` first; `npm test` assumes it).
@@ -54,5 +54,30 @@ describe('timeline', () => {
     expect(stageStateAt(jerusalem, -599)?.appearance).toBe('city');
     expect(stageStateAt(jerusalem, -560)?.appearance).toBe('ruins');
     expect(stageStateAt(jerusalem, 34)).toBeUndefined();
+  });
+});
+
+describe('beats in the tour', () => {
+  const mk = (id: string, beats: number) => ({ id, kind: 'moment', beats: Array.from({ length: beats }, (_, i) => ({ id: `b${i}` })), teachings: [] }) as never;
+  const steps = [mk('a', 0), mk('b', 3), mk('c', 0)];
+  const ids = ['a', 'b', 'c'];
+
+  it('steps through a moment\'s beats before the next step', () => {
+    expect(tourNeighbour(ids, steps, 'a', 0, 1)).toEqual({ id: 'b', beat: 0 });
+    expect(tourNeighbour(ids, steps, 'b', 0, 1)).toEqual({ id: 'b', beat: 1 });
+    expect(tourNeighbour(ids, steps, 'b', 2, 1)).toEqual({ id: 'c', beat: 0 });
+  });
+
+  it('going back lands on the previous step\'s last beat', () => {
+    expect(tourNeighbour(ids, steps, 'c', 0, -1)).toEqual({ id: 'b', beat: 2 });
+    expect(tourNeighbour(ids, steps, 'b', 1, -1)).toEqual({ id: 'b', beat: 0 });
+    expect(tourNeighbour(ids, steps, 'b', 0, -1)).toEqual({ id: 'a', beat: 0 });
+    expect(tourNeighbour(ids, steps, 'a', 0, -1)).toBeNull();
+  });
+
+  it('counts a step without beats as one scene, and dwells less on each beat', () => {
+    expect(beatCount(steps[0])).toBe(1);
+    expect(beatCount(steps[1])).toBe(3);
+    expect(beatDwell(steps[1], 0)).toBeLessThan(playDwell(steps[1]));
   });
 });

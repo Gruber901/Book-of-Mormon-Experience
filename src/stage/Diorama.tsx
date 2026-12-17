@@ -4,9 +4,11 @@
 // (x east, y up, z south, metres; src/globe/geo.ts stageMatrix), so elements need no globe math.
 import { use, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { DirectionalLight, Group, HemisphereLight, Matrix4, Object3D } from 'three';
+import { DirectionalLight, Group, HemisphereLight, Matrix4, Object3D, Vector3 } from 'three';
 import { loadIndex, type ContentIndex, type StageBundle } from '../data/content';
-import type { ElementT } from '../data/schema';
+import type { ElementT, LookT } from '../data/schema';
+import { poseDef, type PoseDef } from '../data/poses';
+import { figureArt, objectArt, useArtManifest } from './art';
 import { isKitPiece } from '../data/kit-pieces';
 import { STAGE_SCALE, stageMatrix } from '../globe/geo';
 import { openTile } from './openTile';
@@ -17,7 +19,7 @@ import { buildKit, KIT_MATERIAL, toon, PIECE_SCALE } from './kit';
 import { KIT_UNIFORMS } from './kitMaterial';
 import { Builder, PAT } from './builder';
 import { noise3 } from '../globe/noise';
-import { Cutout, Tag, tagSprite, FIGURE_M } from './Cutout';
+import { Cutout, PaintedFlat, Tag, tagSprite, FIGURE_M } from './Cutout';
 import { PALETTE, PEOPLE_COLORS } from '../style/palette';
 import { formatRef } from '../data/refs';
 
@@ -37,11 +39,29 @@ const GROUND_COLOR: Record<string, string> = {
   burned: '#8f7f6a',
 };
 
-/** Which moment's elements the stage shows: the current step if it plays here, else the most recent one. */
-export function activeMoment(index: ContentIndex, bundle: StageBundle, stepId: string | null, year: number): string | undefined {
-  if (stepId && bundle.moments[stepId]) return stepId;
-  const here = index.steps.filter((s) => s.kind === 'moment' && bundle.moments[s.id] && s.year <= year);
-  return here[here.length - 1]?.id;
+/** What a stage shows: a moment's elements and, if it has beats, one beat's (null: none of its beats). */
+export type ActiveScene = { momentId?: string; beat: number | null };
+
+/**
+ * Which moment and beat the stage shows: the current step and beat if they play here; otherwise the most
+ * recent moment that played here, at its last beat on this stage (the tents still hold the plates after
+ * N3 moves on).
+ */
+export function activeScene(index: ContentIndex, bundle: StageBundle, stepId: string | null, beat: number, year: number): ActiveScene {
+  const lastHere = (beats: (unknown[] | null)[]) => {
+    for (let i = beats.length - 1; i >= 0; i--) if (beats[i]) return i;
+    return null;
+  };
+  const cur = stepId ? bundle.moments[stepId] : undefined;
+  if (cur) {
+    if (!cur.beats.length) return { momentId: stepId!, beat: null };
+    if (cur.beats[beat]) return { momentId: stepId!, beat };
+    // The current beat plays on another stage: before it reaches here, show the moment's own scene.
+    if (cur.elements.length) return { momentId: stepId!, beat: null };
+  }
+  const here = index.steps.filter((s) => s.kind === 'moment' && s.id !== stepId && bundle.moments[s.id] && s.year <= year);
+  const last = here[here.length - 1]?.id;
+  return last ? { momentId: last, beat: lastHere(bundle.moments[last].beats) } : { beat: null };
 }
 
 function visible(el: ElementT, year: number, appearance: string | undefined) {
@@ -72,6 +92,24 @@ function PopUp({ delay, children }: { delay: number; children: ReactNode }) {
 
 function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
   const select = useStore((s) => s.select);
+  const art = useArtManifest();
+  // Between beats a figure walks to its new place instead of jumping.
+  const g = useRef<Group>(null);
+  const target = useRef(new Vector3());
+  target.current.set(el.offset[0], 0, -el.offset[1]);
+  const placed = useRef(false);
+  useFrame((_, dt) => {
+    if (!g.current) return;
+    const rot = (-el.rotation * Math.PI) / 180;
+    if (!placed.current) {
+      g.current.position.copy(target.current);
+      g.current.rotation.y = rot;
+      placed.current = true;
+      return;
+    }
+    g.current.position.lerp(target.current, Math.min(1, dt * 2.5));
+    g.current.rotation.y += (rot - g.current.rotation.y) * Math.min(1, dt * 4);
+  });
   const onHotspot = el.hotspot
     ? (e: { stopPropagation(): void; delta: number }) => {
         if (e.delta > 4) return;
@@ -88,11 +126,18 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
       break;
     case 'cutout': {
       const c = index.characters.find((x) => x.id === el.character);
-      const teaching = index.teachings.find((t) => t.speakers.includes(el.character) && t.moment === useStore.getState().stepId);
+      // A teaching's banner shows over its speaker in the moment's first beat only, so it doesn't follow the
+      // speaker through every scene.
+      const { stepId, beat } = useStore.getState();
+      const teaching = beat === 0 ? index.teachings.find((t) => t.speakers.includes(el.character) && t.moment === stepId) : undefined;
       const banner = el.banner ?? (teaching ? `${teaching.title} · ${formatRef(teaching.refs[0])}` : undefined);
+      const pose = poseDef(el.pose);
       body = (
         <Cutout
           character={c ?? { id: el.character, name: el.character, group: 'other', roles: [] }}
+          look={poseLook(index, c?.look, pose, el.holds)}
+          art={figureArt(art, el.character, el.pose)}
+          lying={pose?.lying}
           banner={banner}
           onBannerClick={teaching ? () => select({ kind: 'teaching', id: teaching.id, title: teaching.title, text: teaching.summary, refs: teaching.keyVerses.length ? teaching.keyVerses : teaching.refs }) : undefined}
         />
@@ -101,7 +146,17 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
     }
     case 'object': {
       const o = index.objects.find((x) => x.id === el.object);
-      body = <ObjectStandee name={o?.name ?? el.object} kind={o?.kind ?? 'artifact'} />;
+      const img = objectArt(art, el.object, el.variant);
+      body = img ? <PaintedFlat art={img} width={OBJECT_M} billboard base /> : <ObjectStandee name={o?.name ?? el.object} kind={o?.kind ?? 'artifact'} />;
+      break;
+    }
+    case 'scenery': {
+      const img = art.scenery[el.art];
+      body = img ? (
+        <PaintedFlat art={img} width={el.width} billboard={false} base={false} />
+      ) : isKitPiece(el.art) ? (
+        <KitPiece el={{ ...el, type: 'kit', piece: el.art }} />
+      ) : null;
       break;
     }
     case 'crowd':
@@ -119,11 +174,10 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
   return (
     <group
       name={`element-${el.id}`}
-      position={[el.offset[0], 0, -el.offset[1]]}
-      rotation={[0, (-el.rotation * Math.PI) / 180, 0]}
       scale={el.scale}
-      ref={(g) => {
-        if (g) elementObjects.set(el.id, g);
+      ref={(x) => {
+        g.current = x;
+        if (x) elementObjects.set(el.id, x);
         else elementObjects.delete(el.id);
       }}
       onClick={onHotspot}
@@ -201,9 +255,36 @@ function PortalFrame({ title }: { title: string }) {
   );
 }
 
+/** Object paintings stand this wide (metres, before the piece scale): big enough to read (Phase 2 decision). */
+const OBJECT_M = 3.2;
+
+/**
+ * The look the code-painted standee uses for a pose: the character's own look with the pose's arms and held
+ * item, the element's `holds` over that, and another character's clothes for a borrowed dress.
+ */
+function poseLook(index: ContentIndex, look: LookT | undefined, pose: PoseDef | undefined, holds: LookT['holds']): LookT | undefined {
+  if (!pose && !holds) return look;
+  const dress = pose?.dress ? index.characters.find((c) => c.id === pose.dress)?.look : undefined;
+  return {
+    ...look,
+    ...(dress ? { robe: dress.robe, tunic: dress.tunic, mantle: dress.mantle, sash: dress.sash } : {}),
+    pose: pose?.code ?? look?.pose,
+    holds: holds ?? pose?.holds ?? look?.holds,
+  };
+}
+
 function KitPiece({ el }: { el: Extract<ElementT, { type: 'kit' }> }) {
   const geometry = useMemo(() => buildKit([{ el, delay: 0 }], true), [el]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
   return <mesh geometry={geometry} material={KIT_MATERIAL} name="kit-piece" />;
+}
+
+/** The kit elements to merge (those without hotspots), with pop-up delays from `start` seconds. */
+function kitOf(elements: ElementT[], start: number) {
+  return elements
+    .map((el, i) => ({ el, i }))
+    .filter((x): x is { el: Extract<ElementT, { type: 'kit' }>; i: number } => x.el.type === 'kit' && !x.el.hotspot)
+    .map(({ el, i }) => ({ el, delay: start + 0.025 * i }));
 }
 
 /** Kit pieces that never sit on the settled ground. */
@@ -240,26 +321,36 @@ export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; ancho
   const index = use(loadIndex());
   const year = useStore((s) => s.year);
   const stepId = useStore((s) => s.stepId);
+  const beatNo = useStore((s) => s.beat);
   const { stage } = bundle;
   const appearance = stageStateAt(stage, year)?.appearance;
-  const momentId = activeMoment(index, bundle, stepId, year);
-  const elements = [...stage.elements, ...(momentId ? bundle.moments[momentId] : [])].filter((el) => visible(el, year, appearance));
+  const { momentId, beat } = activeScene(index, bundle, stepId, beatNo, year);
+  const scene = momentId ? bundle.moments[momentId] : undefined;
+  // The stage's and the moment's elements stay for the whole moment; a beat's sit on top and change.
+  const settled = [...stage.elements, ...(scene?.elements ?? [])].filter((el) => visible(el, year, appearance));
+  const beatEls = (beat !== null && scene?.beats[beat]) || [];
+  const elements = [...settled, ...beatEls.filter((el) => visible(el, year, appearance))];
 
   const matrix = useMemo(() => stageMatrix(stage.anchor, anchorHeightKm, new Matrix4(), STAGE_SCALE), [stage, anchorHeightKm]);
   const groundColor = appearance ? GROUND_COLOR[appearance] : undefined;
-  // Every kit piece without a hotspot, and the settled ground, in one mesh.
+  // Every kit piece of the stage and the moment without a hotspot, and the settled ground, in one mesh.
   const merged = useMemo(() => {
     const b = new Builder();
     // The ground is there from the start (no pop-up), so the land never shows through it.
     b.delay = -100;
-    if (groundColor) addGround(b, elements, groundColor, stage.id.length);
+    if (groundColor) addGround(b, settled, groundColor, stage.id.length);
     const ground = b.geometry();
-    const kit = elements
-      .map((el, i) => ({ el, i }))
-      .filter((x): x is { el: Extract<ElementT, { type: 'kit' }>; i: number } => x.el.type === 'kit' && !x.el.hotspot)
-      .map(({ el, i }) => ({ el, delay: 0.025 * i }));
-    return { ground, kit: buildKit(kit) };
-  }, [elements.map((e) => e.id).join(','), groundColor]); // eslint-disable-line react-hooks/exhaustive-deps
+    return { ground, kit: buildKit(kitOf(settled, 0)) };
+  }, [settled.map((e) => e.id).join(','), groundColor]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A beat's own kit pieces in a second, small mesh, so changing beats never rebuilds the city. They pop up
+  // from now on the shared clock.
+  const beatKit = useMemo(
+    () => buildKit(kitOf(beatEls, KIT_UNIFORMS.uPop.value > 0 ? KIT_UNIFORMS.uPop.value : 0)),
+    [beatEls.map((e) => e.id).join(',')], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  // Free the GPU copies when the stage closes or the meshes are rebuilt.
+  useEffect(() => () => (merged.ground.dispose(), merged.kit.dispose()), [merged]);
+  useEffect(() => () => beatKit.dispose(), [beatKit]);
   // The pop-up clock: starts once the camera has come close enough to see the stage.
   useEffect(() => {
     KIT_UNIFORMS.uPop.value = 0;
@@ -290,11 +381,13 @@ export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; ancho
       </mesh>
       <mesh geometry={merged.ground} material={KIT_MATERIAL} name="stage-ground-patch" />
       <mesh geometry={merged.kit} material={KIT_MATERIAL} name="stage-kit" />
+      <mesh geometry={beatKit} material={KIT_MATERIAL} name="beat-kit" />
+      {/* Keyed by element id: a figure in consecutive beats stays and moves; new ones pop up. */}
       {elements.map((el, i) =>
         el.type === 'kit' ? (
-          el.hotspot ? <ElementView key={`${momentId}:${el.id}`} el={el} index={index} /> : null
+          el.hotspot ? <ElementView key={el.id} el={el} index={index} /> : null
         ) : (
-          <PopUp key={`${momentId}:${el.id}`} delay={0.025 * i}>
+          <PopUp key={el.id} delay={0.025 * Math.min(i, 40)}>
             <ElementView el={el} index={index} />
           </PopUp>
         ),

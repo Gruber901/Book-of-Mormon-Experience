@@ -97,7 +97,8 @@ If time runs short, Nephi's vision moves to Phase 3 rather than being rushed. Un
 2. **Never author from memory: read the verses** (`public/data/scripture/1ne.json`). Quotations must match word for word; the content build checks them.
 3. **The storyboard wins**; "decided" items are final. The stories are data: per-moment facts (beats, poses, held items) go in `content/`, never in `src/`.
 4. **Depiction:**
-   - Christ and heavenly beings are clearly human figures in white with no facial detail, radiating light. This includes the angel at the cave (1 Ne 3:29–31), the man in white in 1 Ne 8:5, and the Lord in Nephi's vision.
+   - Christ is a clearly human figure in white with no facial detail, radiating light. This includes the Lord in Nephi's vision, and the man in white in 1 Ne 8:5 (the text doesn't say who he is).
+   - Angels, such as the angel at the cave (1 Ne 3:29–31), are human figures in white with a simple, kind face, a soft glow and no wings (user decision, 2026-12-17).
    - Violence is implied, not shown: Laban, Nephi bound, the brothers' anger, the cross.
 5. **Look like the boards.** Check every scene against `docs/art/` in a screenshot before moving on:
    - `npm run screenshots`, or one ad-hoc shot with `SHOT_DIR=<dir> SHOT_QUERY='step=n5-tree-of-life' npx tsx tools/screenshots.ts http://localhost:5173 n5`.
