@@ -40,15 +40,16 @@ Scaffold; scripture parsed from Gutenberg #17 (6,604 verses in 239 chapters); re
 - **No stage unloading** (an LRU) yet; it matters once there are many dioramas.
 - **The coda (X1–X3) is placeholder cards.** The morph works (`?morph=1`, or `M` in dev) but isn't driven by the coda's steps yet.
 
-## Next: Phase 2, the 1 Nephi release (start when the user says go)
-The full session brief, with milestones, priorities and what to ask first, is [phase-2-session.md](phase-2-session.md). The list below is its summary.
+## Next: Phase 2, the 1 Nephi release (started 2026-12-17)
+The plan was settled in an interview with the user on 2026-12-17. The full brief is [phase-2-session.md](phase-2-session.md), and the decisions are in [decisions.md](decisions.md) under "Phase 2 planning". In short:
 
-1. **N1–N11 as dioramas**, following N3's pattern (`docs/authoring.md`, "Upgrade a card to a diorama"). Stages: Jerusalem (Lehi's house for N1), the Valley of Lemuel, Shazer, the broken-bow camp, Nahom, Bountiful, the ship at sea, the land of first inheritance.
-2. **The Tree of Life vision portal**, the flagship: a portal mode that swaps the scene for the vision's own stage, with the symbols and their meanings from 1 Ne 8 and 11–15.
-3. **Lehi's household family tree** from `src/data/relations.ts` (ancestors above, descendants below; people alive in the scrubber year highlighted).
-4. **"Follow the Plates", first stretch**: the gold thread from Laban to Nephi and Nephi's own plates at the landing, from `content/records/`.
-5. **Art**: the remaining kit pieces for 1 Nephi (tents and camp, the ship, wilderness rocks and the cave) in `src/stage/pieces.ts`, and `look`s for the rest of Lehi's and Ishmael's households.
-6. **A night sky for dioramas** (N3, N10) and the Liahona's "night-light".
+1. **Engine:** fix the ground flicker near Jerusalem, stage unloading, several moments per stage, **beats** (including beats on another stage), per-beat poses, and **painted pop-up art** from `public/art/`.
+2. **N3 rebuilt** (a 1.5× wider, less crowded Jerusalem, Laban's compound and treasury, the plates of brass as a real object, bigger figures in action poses, a new cave), then **stop for the user's approval**.
+3. **N1, N2, N5, N9, N11** as dioramas with beats.
+4. **The Tree of Life portal.**
+5. After those, if time allows: N4, N6, N7, N8, N10; Nephi's vision; night sky and animation; the family tree and Follow the Plates.
+
+**Art:** the user generates the main cast and key objects with Nano Banana from prompt files (`docs/art/prompts-batch-<n>.md`; batch 1 is N3) and drops them in `art-src/incoming/`.
 
 ## Backlog, by phase
 - **Phase 3, 2 Nephi – Omni**: the Nephi/Laman split and the city of Nephi with its temple; the people tints splitting at S2; the Mulekites and Zarahemla; Mosiah I's migration; Coriantumr found. Key verses for these teachings.
