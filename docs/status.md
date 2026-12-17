@@ -32,7 +32,6 @@ Scaffold; scripture parsed from Gutenberg #17 (6,604 verses in 239 chapters); re
 ### Known gaps and rough edges
 - **Night and other moment lighting** only tint the grade; dioramas don't yet get night lights, lamps or a darker sky.
 - **Key verses** exist for 16 of the 49 teachings (mostly 1 Nephi and 3 Nephi); the rest have summaries but empty `keyVerses`, so their cards skip level 2.
-- **Labels and stage tags are canvas sprites** in the browser's serif font rather than troika text, so no font file is shipped (see decisions). Swap in troika if an OFL font is approved.
 - **Kit pieces are primitives** and standees are silhouettes. They follow the style bible's proportions and colors, so the art can replace them piece by piece.
 - **Terrain**: the New World silhouette is still a little "two-blob"; the east-jungle edge is nearly straight; the Nephi highlands read dark.
 - **Performance** was measured only in the desktop preview pane (capped at 30 fps, about 28 draw calls and 445k triangles at region zoom). Check on a mid-range laptop.

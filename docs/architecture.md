@@ -29,7 +29,7 @@ content/world/*  ────► tools/build-world-map.ts ──► public/world
 |---|---|
 | `src/data/` | Schemas, refs, years, books, step ordering (`steps.ts`), family relations, the kit piece list, loaders for the built bundles (`content.ts`). Pure functions with Vitest tests. |
 | `src/state/` | The store (`store.ts`), pure timeline logic (`timeline.ts`: scrubber layout, tour neighbours, journeys at a time, stage appearance by year), the era look (`look.ts`) and user actions (`actions.ts`: `goToStep`, `tourStep`, `cameraFor`). |
-| `src/globe/` | Coordinates and stage frames (`geo.ts`), loading and sampling the data maps (`worldData.ts`), baking terrain (`terrain.ts`), the globe shaders (`materials.ts`), and the `Globe`, `Coastlines` and `Labels` components. |
+| `src/globe/` | Coordinates and stage frames (`geo.ts`), loading and sampling the data maps (`worldData.ts`), baking terrain (`terrain.ts`), the globe shaders (`materials.ts`), and the `Globe`, `Coastlines` and `Labels` components. Labels and stage tags are canvas-drawn sprites in the browser's serif font: no font file is shipped (a user decision, see decisions.md). |
 | `src/camera/` | The view model and flights (`view.ts`, tested) and the input rig (`CameraRig.tsx`), which exports `liveView`. |
 | `src/world/` | Things on the globe that change with time: stage markers and journeys. |
 | `src/stage/` | Dioramas: the loader, the tile and elements (`Diorama.tsx`), kit pieces (`kit.tsx`), standees and tags (`Cutout.tsx`). |
