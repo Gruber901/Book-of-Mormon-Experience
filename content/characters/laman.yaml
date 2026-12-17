@@ -4,3 +4,4 @@ group: israelite
 parents: [ lehi, sariah ]
 summary: Lehi's eldest son, who murmurs against his father and Nephi; his descendants become the Lamanites.
 refs: [ 1ne.2.5, 1ne.2.11-12, 2ne.5.1-3 ]
+look: { build: man, robe: "#e4d3b0", tunic: "#6e5240", sash: "#4a3628", hair: "#3a2618", beard: short, pose: arms-crossed, mood: sullen }

@@ -29,10 +29,10 @@ content/world/*  ────► tools/build-world-map.ts ──► public/world
 |---|---|
 | `src/data/` | Schemas, refs, years, books, step ordering (`steps.ts`), family relations, the kit piece list, loaders for the built bundles (`content.ts`). Pure functions with Vitest tests. |
 | `src/state/` | The store (`store.ts`), pure timeline logic (`timeline.ts`: scrubber layout, tour neighbours, journeys at a time, stage appearance by year), the era look (`look.ts`) and user actions (`actions.ts`: `goToStep`, `tourStep`, `cameraFor`). |
-| `src/globe/` | Coordinates and stage frames (`geo.ts`), loading and sampling the data maps (`worldData.ts`), baking terrain (`terrain.ts`), the globe shaders (`materials.ts`), and the `Globe`, `Coastlines` and `Labels` components. Labels and stage tags are canvas-drawn sprites in the browser's serif font: no font file is shipped (a user decision, see decisions.md). |
+| `src/globe/` | Coordinates and stage frames (`geo.ts`), loading and sampling the data maps (`worldData.ts`), the height and biome field with noise and stage pads (`surface.ts`, `noise.ts`), the New World enlargement applied by both builds (`enlarge.ts`), the terrain quadtree (`tiles.ts` bakes a tile, `tileWorker.ts` bakes them off the main thread, `TerrainTiles.tsx` chooses, streams and draws them), the globe shaders (`materials.ts`: land, sea and coast in one), and the `Globe`, `Coastlines` (rivers) and `Labels` components. Labels and stage tags are canvas-drawn sprites in the browser's serif font: no font file is shipped (a user decision, see decisions.md). |
 | `src/camera/` | The view model and flights (`view.ts`, tested) and the input rig (`CameraRig.tsx`), which exports `liveView`. |
 | `src/world/` | Things on the globe that change with time: stage markers and journeys. |
-| `src/stage/` | Dioramas: the loader, the tile and elements (`Diorama.tsx`), kit pieces (`kit.tsx`), standees and tags (`Cutout.tsx`). |
+| `src/stage/` | Dioramas: the loader, the tile and elements (`Diorama.tsx`), kit pieces (`builder.ts` makes painted geometry, `pieces.ts` builds each piece, `kitMaterial.ts` paints them, `kit.tsx` merges a stage's pieces into one mesh), standees and tags (`Cutout.tsx`, painted by `figures.ts` from a character's `look`). |
 | `src/render/` | Post-processing (`StorybookEffect.ts`: ink edges, era grade, grain, darkness) and the look controller (`PostFX.tsx`). |
 | `src/ui/` | The DOM interface: info panel, verses, scrubber, tour controls, flashback banner. |
 | `src/dev/` | Placement mode and the test hooks (`window.__app`). |
@@ -54,18 +54,21 @@ content/world/*  ────► tools/build-world-map.ts ──► public/world
 ## Level of detail and loading (plan §5)
 | Tier | Camera distance | What draws |
 |---|---|---|
-| Globe | > 3000 km | Cube-sphere terrain (128 × 128 cells per face), ocean, coastlines, region labels, markers, journeys |
-| Region | 3000 – 150 km | The same, plus place labels by rank; the New World uses its detail patch (about 9 km cells) |
-| Stage | < 150 km | The nearest active stage within 25 km of the focus loads its bundle (`StageLoader`); its pieces pop up when the camera is within 12 km |
+| Globe | > 3000 km | Coarse terrain tiles (levels 0–3), region labels, markers, journeys |
+| Region | 3000 – 150 km | Finer tiles, place labels by rank; the New World uses its detail patch (about 9 km cells) for biomes and relief |
+| Stage | < 150 km | The nearest active stage within 30 km of the focus loads its bundle (`StageLoader`); its pieces pop up when the camera is within 4 stage radii |
 
-- **Terrain is baked once per quality level** on the CPU from the data PNGs. Each vertex carries the imagined and the real positions and colors; the coda's morph is one uniform (`uMorph`).
+- **Terrain is a quadtree of tiles** on the six cube faces (64 × 64 cells each, levels 0–13). Every frame `TerrainTiles` walks the tree, culls by horizon and frustum, and splits a tile when its cells would be larger than `TARGET_PX` on screen. Missing tiles are baked by 1–3 workers, nearest first; until all four children are ready the parent draws. Tiles are cached (LRU of 500). Each vertex carries the imagined and the real positions and colors; the coda's morph is one uniform (`uMorph`).
+- **Detail is limited to the story lands**: outside the Old World story box, the New World detail box and 250 km around stages, tiles stop at level 5 (`storyMaxLevel` in `TerrainTiles.tsx`).
+- **Heights** come from `Surface.height` (`surface.ts`): the data maps' relief, plus fBm noise from 40 km down to the tile's cell size, plus coastal wiggle; stage pads are flattened. Everything that sits on the ground (markers, labels, journeys, the stage camera) asks `surface.groundKm`.
 - **One stage is open at a time.** Bundles are cached by `loadStage`; there is no unloading yet (add an LRU when there are many dioramas).
-- **Budgets**: under 150 draw calls and 500k triangles. At region zoom the globe uses about 28 calls and 445k triangles. Check with `?perf` (r3f-perf, dev builds only) or `window.__renderer.info` in dev.
+- **Budgets**: under 150 draw calls and 500k triangles. At region zoom the terrain is about 80–110 tiles. A diorama's kit is one draw call plus one per hotspot piece and per standee. Check with `?perf` (r3f-perf, dev builds only) or `window.__renderer.info` in dev.
 
 ## The look
 - `src/style/palette.ts` is the only source of colors; the shaders read it.
 - **Terrain**: flat biome color per facet, a three-step toon ramp on each facet's tilt relative to flat ground, a gentle sphere term and a slight lift with height (`materials.ts`).
-- **Ocean**: hard bands by distance from the shore (the G channel of the data maps), wobbled by noise, with drifting foam rings.
+- **Ocean**: drawn by the terrain shader where the ground is below sea level: hard bands by distance from the shore (the G channel of the data maps), wobbled by noise, drifting foam rings, and an ink coastline from the height's screen derivative.
+- **Kit pieces**: one shader (`kitMaterial.ts`) with a warm/cool toon ramp, procedural patterns per face, ink on face edges, contact shadow, lamplit windows at night (`uNight`) and the pop-up (`uPop`).
 - **Post-processing** (high quality): one pass for ink edges from depth, the era grade, the darkness, paper grain and a vignette. Low quality skips it and shows the grade as DOM overlays.
 - **Era look**: `lookFor(year, eraMood, lighting)` in `src/state/look.ts`. Golden for the visit of Christ and the Era of Peace (with a gold atmosphere rim), cool from AD 201, darkness for a moment lit `darkness`.
 
@@ -77,7 +80,7 @@ content/world/*  ────► tools/build-world-map.ts ──► public/world
 3. Render it in `ElementView` in `src/stage/Diorama.tsx`. It gets range, appearance filtering, hotspots, pop-up and placement for free.
 
 ### A new kit piece
-Add the name to `KIT_PIECES` (`src/data/kit-pieces.ts`); TypeScript then requires an entry in `PIECES` (`src/stage/kit.tsx`). To use a model instead of primitives, load a CC0 or home-made glTF in that entry and recolor it with `toon(color)`.
+Add the name to `KIT_PIECES` (`src/data/kit-pieces.ts`); TypeScript then requires a builder in `PIECE_BUILDERS` (`src/stage/pieces.ts`). A builder draws in metres before the 4× piece scale, with `b.box`, `b.cylinder`, `b.blob` and `b.poly`, giving each part a palette color and a pattern (`PAT.stone`, `PAT.plaster`, `PAT.wood`, `PAT.window`...). Use `opts.seed` for variations, so each element looks the same on every visit.
 
 ### A new appearance state
 Add it to `Appearance` in the schema, give it an icon in `src/world/icons.ts`, and use it in stage `states` and element `states` filters.

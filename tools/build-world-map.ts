@@ -4,7 +4,7 @@
 //   content/world/old-world-relief.json  hand-made relief and biome masks for the real world
 // and writes, to public/world/:
 //   globe.png / globe-real.png     2048×1024 equirectangular data maps (imagined New World / real Americas)
-//   detail.png                     1024×1536 New World detail patch (see DETAIL in meta.json)
+//   detail.png                     1536×2304 New World detail patch (see DETAIL in meta.json)
 //   lines.json                     coastlines and rivers as [lon, lat] polylines
 //   meta.json                      bounds and channel encoding
 // and docs/geography-map.svg, the labelled map that docs/geography.md shows.
@@ -17,6 +17,7 @@ import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { parse as parseYaml } from 'yaml';
 import { BIOME } from '../src/globe/biomes';
+import { enlargeNewWorld, NW_CENTER, NW_SCALE } from '../src/globe/enlarge';
 
 const ROOT = process.cwd();
 const SRC = join(ROOT, 'content', 'world');
@@ -28,12 +29,26 @@ type LL = [number, number]; // [lat, lon]
 type Ring = [number, number][]; // [lon, lat] (GeoJSON order)
 interface Bounds { lat0: number; lat1: number; lon0: number; lon1: number }
 const GLOBE: Bounds = { lat0: -90, lat1: 90, lon0: -180, lon1: 180 };
-const DETAIL: Bounds = { lat0: -1, lat1: 23, lon0: -97, lon1: -81 };
+// The New World detail patch covers the enlarged land (src/globe/enlarge.ts) with an ocean margin.
+const DETAIL: Bounds = { lat0: -8, lat1: 30, lon0: -103, lon1: -77 };
 
 // ---------------------------------------------------------------- sources
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const ne = (name: string) => readJson(join(SRC, 'source', `${name}.geojson`));
-const nw = readJson(join(SRC, 'newworld.geojson'));
+// The New World is authored at true size and drawn enlarged (src/globe/enlarge.ts).
+const nw = enlargeGeo(readJson(join(SRC, 'newworld.geojson')));
+function enlargeGeo<T>(g: T): T {
+  const walk = (a: unknown): void => {
+    if (!Array.isArray(a)) return;
+    if (typeof a[0] === 'number' && typeof a[1] === 'number') {
+      const [lat, lon] = enlargeNewWorld(a[1], a[0]);
+      a[0] = lon;
+      a[1] = lat;
+    } else a.forEach(walk);
+  };
+  for (const f of (g as { features: { geometry: { coordinates: unknown } }[] }).features) walk(f.geometry.coordinates);
+  return g;
+}
 const relief = readJson(join(SRC, 'old-world-relief.json'));
 
 function polygonsOf(geom: { type: string; coordinates: unknown }): Ring[][] {
@@ -239,7 +254,7 @@ const shapes: Shape[] = [
       f.geometry.type === 'Point' ? [[(coords as number[])[1], (coords as number[])[0]]]
       : f.geometry.type === 'LineString' ? (coords as Ring).map(([lo, la]) => [la, lo] as LL)
       : (coords as Ring[])[0].map(([lo, la]) => [la, lo] as LL);
-    return { kind: s, height: f.properties.height, widthKm: f.properties.widthKm ?? 90, path, ring: f.geometry.type === 'Polygon' ? (coords as Ring[])[0] : undefined, nw: true };
+    return { kind: s, height: f.properties.height, widthKm: (f.properties.widthKm ?? 90) * NW_SCALE, path, ring: f.geometry.type === 'Polygon' ? (coords as Ring[])[0] : undefined, nw: true };
   }),
 ];
 const masks = (list: { polygon: LL[]; americas?: boolean; name: string }[]) => list.map((m) => ({ ...m, ring: toRing(m.polygon) }));
@@ -368,24 +383,28 @@ function buildMap(g: Grid, opts: { real: boolean }): MapOut {
   }
 }
 
+const EAST_JUNGLE_LON = NW_CENTER.lon + (-88.4 - NW_CENTER.lon) * NW_SCALE;
+const NORTH_STEPPE_LAT = NW_CENTER.lat + (18.5 - NW_CENTER.lat) * NW_SCALE;
 /** Biomes of the imagined New World, by its regions (docs/geography.md). */
 function newWorldBiome(lat: number, lon: number, e: number, inlandKm: number, sidon: LL[]): number {
-  const n = fbm(lat, lon, 35, 4);
+  // Sizes and lines here are authored at true size and scaled with the land (src/globe/enlarge.ts).
+  const n = fbm(lat, lon, 35 * NW_SCALE, 4);
   // Jitter the region test so borders between biomes wander instead of following straight lines.
-  const jl = lat + (fbm(lat, lon, 60, 4) - 0.5) * 1.4, jo = lon + (fbm(lat + 9, lon, 60, 4) - 0.5) * 1.4;
+  const jit = 1.4 * NW_SCALE, js = 60 * NW_SCALE;
+  const jl = lat + (fbm(lat, lon, js, 4) - 0.5) * jit, jo = lon + (fbm(lat + 9, lon, js, 4) - 0.5) * jit;
   if (e > 0.64) return BIOME.mountain;
   if (inlandKm < 7 && e < 0.16) return BIOME.sand;
   const inRegion = (id: string) => { const r = nwRegions.get(id); return r ? pointInRing(jl, jo, r) : false; };
   if (inRegion('narrow-strip-of-wilderness')) return e > 0.45 ? BIOME.jungleHighland : BIOME.jungle;
   if (inRegion('land-of-nephi')) return e > 0.5 ? BIOME.jungleHighland : e > 0.3 ? (n > 0.55 ? BIOME.fields : BIOME.hills) : BIOME.jungle;
   if (inRegion('land-of-zarahemla')) {
-    if (sidon.length && distToPath(lat, lon, sidon) < 28) return BIOME.valley;
-    if (jo > -88.4) return BIOME.jungle;
+    if (sidon.length && distToPath(lat, lon, sidon) < 28 * NW_SCALE) return BIOME.valley;
+    if (jo > EAST_JUNGLE_LON) return BIOME.jungle;
     return n > 0.5 ? BIOME.fields : BIOME.hills;
   }
   if (inRegion('land-bountiful')) return BIOME.jungle;
   if (inRegion('land-of-desolation')) return n > 0.45 ? BIOME.steppe : BIOME.hills;
-  if (jl > 18.5) return n > 0.4 ? BIOME.steppe : BIOME.hills;
+  if (jl > NORTH_STEPPE_LAT) return n > 0.4 ? BIOME.steppe : BIOME.hills;
   return n > 0.62 ? BIOME.fields : BIOME.hills;
 }
 
@@ -470,7 +489,7 @@ const t0 = Date.now();
 const log: string[] = [];
 log.push(writePng(join(OUT, 'globe.png'), buildMap(new Grid(2048, 1024, GLOBE), { real: false })));
 log.push(writePng(join(OUT, 'globe-real.png'), buildMap(new Grid(2048, 1024, GLOBE), { real: true })));
-log.push(writePng(join(OUT, 'detail.png'), buildMap(new Grid(1024, 1536, DETAIL), { real: false })));
+log.push(writePng(join(OUT, 'detail.png'), buildMap(new Grid(1536, 2304, DETAIL), { real: false })));
 
 const lines = {
   coast: [...coastRings(oldWorldLand, 0.06, 0.6), ...coastRings(oldWorldLakes, 0.06, 1.5), ...coastRings(nwLand, 0.01, 0), ...coastRings(nwLakes, 0.01, 0)],
@@ -500,7 +519,8 @@ function geographySvg(): string {
   const path = (r: Ring, close = true) => r.map(([lo, la], i) => `${i ? 'L' : 'M'}${px(lo)},${py(la)}`).join('') + (close ? 'Z' : '');
   const locs: { id: string; name: string; position: { lat: number; lon: number }; labelRank: number; interpreted?: boolean; kind: string }[] = readdirSync(join(ROOT, 'content', 'locations'))
     .map((f) => parseYaml(readFileSync(join(ROOT, 'content', 'locations', f), 'utf8')))
-    .filter((l) => l.interpreted && l.position.lon < -80);
+    .filter((l) => l.interpreted && l.position.lon < -80)
+    .map((l) => { const [lat, lon] = enlargeNewWorld(l.position.lat, l.position.lon); return { ...l, position: { lat, lon } }; });
   const regionFill: Record<string, string> = {
     'land-of-nephi': '#c9b27c', 'narrow-strip-of-wilderness': '#7f9a5a', 'land-of-zarahemla': '#d8c48e', 'land-bountiful': '#a7bd76', 'land-of-desolation': '#d9c9a0', 'land-northward': '#cdbd8f',
   };

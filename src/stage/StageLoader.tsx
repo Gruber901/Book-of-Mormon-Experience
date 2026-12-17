@@ -1,11 +1,10 @@
 // Opens the diorama of the stage the camera has come down to (plan §5: the stage tier, < ~150 km and
 // inside the stage's time range), loads its bundle and fades it in. One stage is open at a time.
-import { Suspense, use, useEffect, useMemo, useRef } from 'react';
+import { Suspense, use, useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { loadIndex, loadStage } from '../data/content';
-import { distanceKm } from '../globe/geo';
-import { terrainHeightKm } from '../globe/terrain';
-import { loadWorld } from '../globe/worldData';
+import { distanceKm, STAGE_SCALE } from '../globe/geo';
+import { loadSurface } from '../globe/surface';
 import { liveView } from '../camera/CameraRig';
 import { TIER_KM } from '../camera/view';
 import { stageStateAt } from '../state/timeline';
@@ -14,22 +13,16 @@ import { Diorama } from './Diorama';
 import { openTile } from './openTile';
 
 /** How far (km) from a stage the camera's focus may be for it to open, and to stay open. */
-const OPEN_KM = 25;
-const CLOSE_KM = 40;
+const OPEN_KM = 30;
+const CLOSE_KM = 50;
 
 function OpenStage({ id }: { id: string }) {
   const bundle = use(loadStage(id));
-  const world = use(loadWorld());
-  // The tile's top sits a little above the highest terrain sample over its footprint.
-  const h = useMemo(() => {
-    const a = bundle.stage.anchor;
-    const r = bundle.stage.radius / 1000 / 111.2;
-    let max = -Infinity;
-    for (const [dy, dx] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) max = Math.max(max, terrainHeightKm({ lat: a.lat + dy, lon: a.lon + dx }, world.globe, world.detail));
-    return Math.max(0, max) + 0.04;
-  }, [bundle, world]);
+  const surface = use(loadSurface());
+  // The diorama stands on its stage's level pad, which the terrain blends into the land around it.
+  const h = surface.padHeightKm(id);
   useEffect(() => {
-    Object.assign(openTile, { id, anchor: bundle.stage.anchor, heightKm: h, radiusKm: bundle.stage.radius / 1000 });
+    Object.assign(openTile, { id, anchor: bundle.stage.anchor, heightKm: h, radiusKm: (bundle.stage.radius * STAGE_SCALE) / 1000, radiusM: bundle.stage.radius });
     return () => {
       openTile.id = null;
     };

@@ -103,6 +103,26 @@ export const Group = z.enum([
 ]);
 
 /**
+ * How a character's standee is painted (src/stage/figures.ts), after the style board's character sheet.
+ * Everything is optional; missing parts are chosen from the character's group and roles.
+ */
+export const Look = z.strictObject({
+  build: z.enum(['man', 'woman', 'youth', 'child', 'elder']).optional(),
+  skin: HexColor.optional(),
+  robe: HexColor.optional(),
+  tunic: HexColor.optional(),
+  mantle: HexColor.optional(),
+  sash: HexColor.optional(),
+  hair: HexColor.optional(),
+  beard: z.enum(['none', 'short', 'full', 'long']).optional(),
+  head: z.enum(['bare', 'scarf', 'band', 'turban', 'helmet', 'crown']).optional(),
+  headColor: HexColor.optional(),
+  pose: z.enum(['stand', 'arms-crossed', 'hands-hips', 'open-arms', 'clasped', 'raised']).optional(),
+  holds: z.enum(['none', 'staff', 'plates', 'jar', 'sword', 'spear-shield', 'scroll', 'keys', 'bow', 'satchel']).optional(),
+  mood: z.enum(['gentle', 'neutral', 'stern', 'sullen', 'joyful']).optional(),
+});
+
+/**
  * Family relations are stored one way: parents and spouses. Children and siblings are derived
  * (src/data/relations.ts), so a family tree can never contradict itself.
  */
@@ -120,6 +140,7 @@ export const Character = z.strictObject({
   /** Unnamed relatives the text mentions (e.g. Ishmael's daughters), for the tree panel. */
   unnamedChildren: z.string().optional(),
   roles: z.array(z.enum(['prophet', 'king', 'chief-judge', 'record-keeper', 'captain', 'disciple', 'missionary', 'apostate', 'angel'])).default([]),
+  look: Look.optional(),
 });
 
 export const ObjectKind = z.enum(['plates', 'sword', 'liahona', 'ship', 'barge', 'stones', 'interpreters', 'banner', 'weapon', 'artifact']);
@@ -348,6 +369,7 @@ export type EraT = z.infer<typeof Era>;
 export type RegionT = z.infer<typeof Region>;
 export type LocationT = z.infer<typeof Location>;
 export type CharacterT = z.infer<typeof Character>;
+export type LookT = z.infer<typeof Look>;
 export type ArtifactT = z.infer<typeof Artifact>;
 export type RecordT = z.infer<typeof Record>;
 export type AppearanceT = z.infer<typeof Appearance>;

@@ -3,6 +3,7 @@
 export const KIT_PIECES = [
   'house', // mud-brick house, flat roof
   'house-large', // two-storey house with courtyard wall
+  'houses', // a block of 5–7 houses with alleys, about 26 × 24 m
   'wall', // stone city wall segment, 40 m
   'gate', // city gate with arch
   'tower', // stone watchtower

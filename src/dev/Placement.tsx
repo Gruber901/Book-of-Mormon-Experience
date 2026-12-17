@@ -3,11 +3,11 @@
 import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import { Raycaster, Vector2, type Object3D } from 'three';
-import { vec3ToLatLon, worldToOffset } from '../globe/geo';
+import { STAGE_SCALE, vec3ToLatLon, worldToOffset } from '../globe/geo';
 import { useStore } from '../state/store';
 import { openTile } from '../stage/openTile';
 
-const PICKABLE = new Set(['terrain', 'terrain-detail', 'ocean', 'stage-ground']);
+const PICKABLE = new Set(['terrain', 'stage-ground']);
 
 /** Inside the canvas: listens for clicks while placement mode is on. */
 export function PlacementPicker() {
@@ -33,8 +33,8 @@ export function PlacementPicker() {
       const ll = vec3ToLatLon(hit.point);
       const out: Parameters<ReturnType<typeof useStore.getState>['setPlacementHit']>[0] = { lat: +ll.lat.toFixed(4), lon: +ll.lon.toFixed(4) };
       if (openTile.id) {
-        const [x, y] = worldToOffset(openTile.anchor, hit.point, openTile.heightKm);
-        if (Math.hypot(x, y) < openTile.radiusKm * 1000 * 1.2) Object.assign(out, { stage: openTile.id, offset: [Math.round(x), Math.round(y)] });
+        const [x, y] = worldToOffset(openTile.anchor, hit.point, openTile.heightKm, STAGE_SCALE);
+        if (Math.hypot(x, y) < openTile.radiusM * 1.2) Object.assign(out, { stage: openTile.id, offset: [Math.round(x), Math.round(y)] });
       }
       useStore.getState().setPlacementHit(out);
     };

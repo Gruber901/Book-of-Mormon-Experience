@@ -1,71 +1,19 @@
-// Paper-cutout standees (style bible: Cutouts). Until the painted art exists, each figure is a
-// placeholder: a silhouette in its people's tint with a white paper border, on a round wooden base,
-// with a name label. Christ and heavenly beings follow the depiction rule: white, no face, radiating light.
+// Paper-cutout standees (style bible: Cutouts): a painted figure (src/stage/figures.ts) with a white paper
+// border, on a round wooden base, with a name label. Christ and heavenly beings follow the depiction rule:
+// white, no facial detail, radiating light.
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { CanvasTexture, DoubleSide, Group, Sprite, SRGBColorSpace, Vector3 } from 'three';
-import { PALETTE, PEOPLE_COLORS } from '../style/palette';
+import { figureTexture } from './figures';
+import type { CharacterT } from '../data/schema';
+import { PALETTE } from '../style/palette';
 import { PIECE_SCALE, toon } from './kit';
 
 /**
  * Figure height in metres before PIECE_SCALE. Standees are drawn about twice as large as the buildings
  * would make them, like pieces on a game board, so people stay readable from the stage camera.
  */
-export const FIGURE_M = 4;
-
-const textures = new Map<string, CanvasTexture>();
-
-function silhouette(color: string, divine: boolean): CanvasTexture {
-  const key = `${color}:${divine}`;
-  let t = textures.get(key);
-  if (t) return t;
-  const W = 128, H = 256;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const g = c.getContext('2d')!;
-  const shape = () => {
-    g.beginPath();
-    g.arc(W / 2, 46, 24, 0, Math.PI * 2); // head
-    g.moveTo(W / 2 - 22, 78);
-    g.quadraticCurveTo(W / 2, 66, W / 2 + 22, 78); // shoulders
-    g.lineTo(W / 2 + 38, H - 14); // robe
-    g.lineTo(W / 2 - 38, H - 14);
-    g.closePath();
-  };
-  if (divine) {
-    const glow = g.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, W * 0.9);
-    glow.addColorStop(0, 'rgba(255, 246, 220, 0.95)');
-    glow.addColorStop(1, 'rgba(255, 246, 220, 0)');
-    g.fillStyle = glow;
-    g.fillRect(0, 0, W, H);
-  }
-  // White paper border, then the figure.
-  shape();
-  g.lineJoin = 'round';
-  g.lineWidth = 12;
-  g.strokeStyle = PALETTE.softWhite;
-  g.stroke();
-  g.fillStyle = divine ? '#ffffff' : color;
-  g.fill();
-  if (!divine) {
-    // A soft lighter face disc and robe fold, so the placeholder reads as a person. No features.
-    g.fillStyle = 'rgba(255, 240, 220, 0.55)';
-    g.beginPath();
-    g.arc(W / 2, 48, 15, 0, Math.PI * 2);
-    g.fill();
-    g.strokeStyle = 'rgba(59, 42, 30, 0.35)';
-    g.lineWidth = 3;
-    g.beginPath();
-    g.moveTo(W / 2, 90);
-    g.lineTo(W / 2, H - 20);
-    g.stroke();
-  }
-  t = new CanvasTexture(c);
-  t.colorSpace = SRGBColorSpace;
-  textures.set(key, t);
-  return t;
-}
+export const FIGURE_M = 7;
 
 /** A parchment tag with text (names, banners, captions), as a constant-pixel-size sprite. */
 export function tagSprite(text: string, opts: { px?: number; bold?: boolean; banner?: boolean; maxWidth?: number } = {}): Sprite {
@@ -141,9 +89,10 @@ export function Tag({ sprite, position, onClick }: { sprite: Sprite; position: [
   );
 }
 
-export function Cutout({ name, group, banner, onBannerClick }: { name: string; group: string; banner?: string; onBannerClick?: () => void }) {
+export function Cutout({ character, banner, onBannerClick }: { character: Pick<CharacterT, 'id' | 'name' | 'group' | 'roles' | 'look'>; banner?: string; onBannerClick?: () => void }) {
+  const { name, group } = character;
   const divine = group === 'divine';
-  const tex = useMemo(() => silhouette(PEOPLE_COLORS[group] ?? PEOPLE_COLORS.other, divine), [group, divine]);
+  const tex = useMemo(() => figureTexture(character), [character]);
   const label = useMemo(() => {
     const t = tagSprite(name, { px: 12 });
     t.center.set(0.5, 1); // hangs below the base

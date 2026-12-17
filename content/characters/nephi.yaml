@@ -6,3 +6,4 @@ roles: [ prophet, record-keeper, king ]
 parents: [ lehi, sariah ]
 summary: Lehi's son, who obtains the plates of brass, sees the Lamb of God in vision, builds the ship, and keeps the record. "I glory in my Jesus, for he hath redeemed my soul from hell."
 refs: [ 1ne.1.1-3, 1ne.3.7, 2ne.5.18-19, 2ne.33.6 ]
+look: { build: youth, robe: "#efe6d0", tunic: "#b0533a", sash: "#7a4a2a", hair: "#3a2618", beard: none, holds: satchel, pose: open-arms, mood: gentle }

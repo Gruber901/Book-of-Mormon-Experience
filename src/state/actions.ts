@@ -2,7 +2,7 @@
 // the camera in one move, storyboard §3), the tour, and opening a teaching.
 import type { ContentIndex, Step } from '../data/content';
 import type { LatLon } from '../globe/geo';
-import { distanceKm } from '../globe/geo';
+import { distanceKm, STAGE_SCALE } from '../globe/geo';
 import { useStore, type CameraTarget } from './store';
 import { neighbour, orderedIds } from './timeline';
 
@@ -12,8 +12,8 @@ export function cameraFor(index: ContentIndex, step: Step): CameraTarget {
   if (step.kind === 'moment') {
     const stage = step.stage ? index.stages.find((s) => s.id === step.stage) : undefined;
     if (stage && step.tier === 'diorama') {
-      // Dioramas open at the stage's own camera (metres → km).
-      return { at: stage.anchor, distanceKm: stage.camera.distance / 1000, tilt: stage.camera.tilt, heading: stage.camera.heading };
+      // Dioramas open at the stage's own camera (content metres, drawn STAGE_SCALE larger → km).
+      return { at: stage.anchor, distanceKm: (stage.camera.distance * STAGE_SCALE) / 1000, tilt: stage.camera.tilt, heading: stage.camera.heading };
     }
     const journey = step.journey ? index.journeys.find((j) => j.id === step.journey) : undefined;
     if (journey && !stage) return frame(journey.waypoints.map((w) => (typeof w.at === 'string' ? loc(w.at) : w.at)).filter((p): p is LatLon => !!p));

@@ -14,7 +14,7 @@ states:
     appearance: ruins
     note: Destroyed by Babylon
     refs: [ 2ne.6.8 ]
-camera: { distance: 640, tilt: 50, heading: 0 }
+camera: { distance: 560, tilt: 50, heading: 0 }
 # The city: walls, gate, towers, houses and the temple, standing while Jerusalem stands. Kit pieces are
 # drawn at 4x life size (src/stage/kit.tsx PIECE_SCALE); offsets are metres east and north of the anchor.
 elements:
@@ -61,16 +61,19 @@ elements:
   - { id: tower-nw, type: kit, piece: tower, offset: [-222, 280], states: [city] }
   - { id: tower-ne, type: kit, piece: tower, offset: [222, 280], states: [city] }
   - { id: temple, type: kit, piece: temple, offset: [-120, 200], states: [city] }
-  - { id: house-1, type: kit, piece: house, offset: [-160, 0], rotation: 10, states: [city] }
-  - { id: house-2, type: kit, piece: house, offset: [-100, 40], rotation: -15, states: [city] }
-  - { id: house-3, type: kit, piece: house, offset: [-170, 90], rotation: 5, states: [city] }
-  - { id: house-4, type: kit, piece: house, offset: [-40, 10], rotation: 20, states: [city] }
-  - { id: house-5, type: kit, piece: house, offset: [0, 120], rotation: -10, states: [city] }
-  - { id: house-6, type: kit, piece: house, offset: [-60, 120], states: [city] }
-  - { id: house-7, type: kit, piece: house, offset: [150, 180], rotation: 15, states: [city] }
-  - { id: house-8, type: kit, piece: house, offset: [40, 220], rotation: -5, states: [city] }
-  - { id: house-9, type: kit, piece: house, offset: [180, 120], states: [city] }
-  - { id: house-10, type: kit, piece: house, offset: [-10, 60], rotation: 12, states: [city] }
+  # Blocks of houses (each piece is a seeded cluster of 5-7 houses), and single houses by the gate.
+  - { id: houses-sw, type: kit, piece: houses, offset: [-165, 0], states: [city] }
+  - { id: houses-w, type: kit, piece: houses, offset: [-75, 80], rotation: 8, states: [city] }
+  - { id: houses-nw, type: kit, piece: houses, offset: [-170, 110], rotation: -6, states: [city] }
+  - { id: houses-mid, type: kit, piece: houses, offset: [-15, 150], rotation: 4, states: [city] }
+  - { id: houses-n, type: kit, piece: houses, offset: [50, 225], rotation: -4, states: [city] }
+  - { id: houses-ne, type: kit, piece: houses, offset: [165, 220], rotation: 10, states: [city] }
+  - { id: houses-e, type: kit, piece: houses, offset: [165, 125], rotation: -8, states: [city] }
+  - { id: houses-s, type: kit, piece: houses, offset: [-70, -5], rotation: 5, states: [city] }
+  - { id: house-gate-1, type: kit, piece: house, offset: [35, -25], rotation: 6, states: [city] }
+  - { id: house-gate-2, type: kit, piece: house, offset: [100, -28], rotation: -12, states: [city] }
+  - { id: house-gate-3, type: kit, piece: house, offset: [60, 30], rotation: 15, states: [city] }
+  - { id: house-gate-4, type: kit, piece: house, offset: [200, -22], rotation: 3, states: [city] }
   - { id: rubble-1, type: kit, piece: rock, offset: [-160, 0], states: [ruins], scale: 1.6 }
   - { id: rubble-2, type: kit, piece: rock, offset: [-40, 10], states: [ruins], scale: 1.6 }
   - { id: rubble-3, type: kit, piece: rock, offset: [0, 120], states: [ruins], scale: 1.6 }

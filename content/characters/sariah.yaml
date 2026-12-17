@@ -3,3 +3,4 @@ name: Sariah
 group: israelite
 summary: "Lehi's wife, who mourns her sons while they are in Jerusalem and rejoices at their return: \"now I know of a surety that the Lord hath commanded my husband.\""
 refs: [ 1ne.2.5, 1ne.5.1-8 ]
+look: { build: woman, robe: "#e9dcbc", head: scarf, headColor: "#4f78a8", sash: "#4f78a8", pose: clasped, mood: gentle }

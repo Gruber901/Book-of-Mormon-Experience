@@ -5,9 +5,8 @@ import { use, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Sprite, SpriteMaterial, Vector3 } from 'three';
 import { loadIndex, type ContentIndex, type StageSummary } from '../data/content';
-import { loadWorld } from '../globe/worldData';
 import { EARTH_RADIUS, latLonToVec3 } from '../globe/geo';
-import { terrainHeightKm } from '../globe/terrain';
+import { loadSurface } from '../globe/surface';
 import { stageStateAt } from '../state/timeline';
 import { useStore } from '../state/store';
 import { goToStep } from '../state/actions';
@@ -24,18 +23,18 @@ export function momentForStage(index: ContentIndex, stageId: string, year: numbe
 
 function MarkerSprite({ stage, current }: { stage: StageSummary; current: boolean }) {
   const index = use(loadIndex());
-  const world = use(loadWorld());
+  const surface = use(loadSurface());
   const year = useStore((s) => s.year);
   const appearance = stageStateAt(stage, year)?.appearance ?? 'wild';
   const sprite = useMemo(() => {
     const s = new Sprite(new SpriteMaterial({ depthTest: false, depthWrite: false, sizeAttenuation: false, transparent: true }));
-    const h = Math.max(0, terrainHeightKm(stage.anchor, world.globe, world.detail));
+    const h = surface.groundKm(stage.anchor);
     s.position.copy(latLonToVec3(stage.anchor, EARTH_RADIUS + h + 0.3));
     s.center.set(0.5, 0.5);
     s.renderOrder = 9;
     s.name = `marker-${stage.id}`;
     return s;
-  }, [stage, world]);
+  }, [stage, surface]);
   (sprite.material as SpriteMaterial).map = stageIcon(appearance, current);
   (sprite.material as SpriteMaterial).needsUpdate = true;
 

@@ -11,6 +11,12 @@ export const RELIEF_KM = 34;
 export const LAND_BASE_KM = 0.5;
 /** The sea floor under the toon ocean. */
 export const SEABED_KM = -3;
+/**
+ * How much larger than life a stage is drawn on the globe. A diorama's content is authored in true metres,
+ * but the world draws it ten times larger, so a city reads as a place on the map rather than a speck
+ * (docs/decisions.md: "Cities are drawn ten times larger than life").
+ */
+export const STAGE_SCALE = 10;
 
 export type LatLon = { lat: number; lon: number };
 const D = Math.PI / 180;
@@ -38,24 +44,25 @@ export function tangentFrame({ lat, lon }: LatLon) {
 /**
  * The local frame of a stage: a matrix whose x axis points east, y axis up and z axis south, in metres,
  * with its origin on the sphere at `anchor` raised by `heightKm`. Three.js objects placed inside it use
- * ordinary y-up coordinates, so kit pieces and cutouts need no globe math.
+ * ordinary y-up coordinates, so kit pieces and cutouts need no globe math. `scale` enlarges the frame
+ * (the app passes STAGE_SCALE); offsets stay in the content's metres.
  */
-export function stageMatrix(anchor: LatLon, heightKm = 0, out = new Matrix4()): Matrix4 {
+export function stageMatrix(anchor: LatLon, heightKm = 0, out = new Matrix4(), scale = 1): Matrix4 {
   const { east, north, up } = tangentFrame(anchor);
   const origin = latLonToVec3(anchor, EARTH_RADIUS + heightKm);
-  const s = 1 / 1000; // metres → km
+  const s = scale / 1000; // metres → km
   const south = north.clone().negate();
   return out.makeBasis(east.multiplyScalar(s), up.multiplyScalar(s), south.multiplyScalar(s)).setPosition(origin);
 }
 
 /** World position of an element offset [east, north] in metres from a stage anchor, at a height in metres. */
-export function offsetToWorld(anchor: LatLon, [e, n]: [number, number], heightM = 0, anchorHeightKm = 0): Vector3 {
-  return new Vector3(e, heightM, -n).applyMatrix4(stageMatrix(anchor, anchorHeightKm));
+export function offsetToWorld(anchor: LatLon, [e, n]: [number, number], heightM = 0, anchorHeightKm = 0, scale = 1): Vector3 {
+  return new Vector3(e, heightM, -n).applyMatrix4(stageMatrix(anchor, anchorHeightKm, undefined, scale));
 }
 
 /** The [east, north] offset in metres of a world point from a stage anchor (inverse of offsetToWorld, ignoring height). */
-export function worldToOffset(anchor: LatLon, p: Vector3, anchorHeightKm = 0): [number, number] {
-  const local = p.clone().applyMatrix4(stageMatrix(anchor, anchorHeightKm).invert());
+export function worldToOffset(anchor: LatLon, p: Vector3, anchorHeightKm = 0, scale = 1): [number, number] {
+  const local = p.clone().applyMatrix4(stageMatrix(anchor, anchorHeightKm, undefined, scale).invert());
   return [local.x, -local.z];
 }
 

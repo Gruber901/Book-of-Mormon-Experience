@@ -8,22 +8,29 @@ export type WorldMeta = { globe: Box; detail: Box; oceanKm: number };
 export type Lines = { coast: [number, number][][]; coastReal: [number, number][][]; americas: [number, number][][]; rivers: [number, number][][]; newWorldRivers: [number, number][][] };
 
 export class DataMap {
-  readonly texture: Texture;
+  private tex: Texture | null = null;
   constructor(
     readonly box: Box,
     readonly w: number,
     readonly h: number,
     readonly data: Uint8ClampedArray,
-    image: ImageBitmap | HTMLImageElement,
-  ) {
-    this.texture = new Texture(image);
-    this.texture.colorSpace = NoColorSpace;
-    this.texture.minFilter = LinearFilter; // no mipmaps: biome and distance values must not blur together
-    this.texture.magFilter = LinearFilter;
-    this.texture.generateMipmaps = false;
-    // ImageBitmaps ignore flipY, so textures keep image order: shaders sample v = (lat1 - lat) / (lat1 - lat0).
-    this.texture.flipY = false;
-    this.texture.needsUpdate = true;
+    private readonly image: ImageBitmap | HTMLImageElement | null = null,
+  ) {}
+
+  /** The map as a GPU texture (main thread only; tile workers only sample the data). */
+  get texture(): Texture {
+    if (!this.tex) {
+      const t = new Texture(this.image!);
+      t.colorSpace = NoColorSpace;
+      t.minFilter = LinearFilter; // no mipmaps: biome and distance values must not blur together
+      t.magFilter = LinearFilter;
+      t.generateMipmaps = false;
+      // ImageBitmaps ignore flipY, so textures keep image order: shaders sample v = (lat1 - lat) / (lat1 - lat0).
+      t.flipY = false;
+      t.needsUpdate = true;
+      this.tex = t;
+    }
+    return this.tex;
   }
 
   contains({ lat, lon }: LatLon) {

@@ -4,9 +4,10 @@
 import { use, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { CanvasTexture, LinearFilter, SRGBColorSpace, Sprite, SpriteMaterial, Vector3 } from 'three';
-import { EARTH_RADIUS, latLonToVec3, type LatLon } from './geo';
-import { terrainHeightKm } from './terrain';
-import { loadWorld } from './worldData';
+import { distanceKm, EARTH_RADIUS, latLonToVec3, type LatLon } from './geo';
+import { loadSurface } from './surface';
+import { openTile } from '../stage/openTile';
+import { liveView } from '../camera/CameraRig';
 import { WORLD_UNIFORMS } from './materials';
 import { loadIndex } from '../data/content';
 import { PALETTE } from '../style/palette';
@@ -50,7 +51,7 @@ function labelSprite(text: string, rank: number): Sprite {
 }
 
 export function Labels() {
-  const world = use(loadWorld());
+  const surface = use(loadSurface());
   const index = use(loadIndex());
   const { size } = useThree();
   const labels = useMemo<Label[]>(
@@ -64,13 +65,13 @@ export function Labels() {
     () =>
       labels.map((l) => {
         const s = labelSprite(l.text, l.rank);
-        const h = Math.max(0, terrainHeightKm(l.at, world.globe, world.detail));
+        const h = surface.groundKm(l.at);
         s.position.copy(latLonToVec3(l.at, EARTH_RADIUS + h + 0.2));
         s.center.set(0.5, l.rank === 0 ? 0.5 : -0.15); // places sit just above their point
         s.userData.label = l;
         return s;
       }),
-    [labels, world],
+    [labels, surface],
   );
   const toCam = useMemo(() => new Vector3(), []);
   const normal = useMemo(() => new Vector3(), []);
@@ -92,6 +93,7 @@ export function Labels() {
       if (l.interpreted) a *= 1 - morph;
       // Inside a diorama the stage's own tags take over.
       a *= Math.min(1, Math.max(0, (camDist - 2) / 3));
+      if (openTile.id && liveView.distanceKm < openTile.radiusKm * 8 && distanceKm(l.at, openTile.anchor) < openTile.radiusKm * 2.5) a = 0;
       // Hide past the horizon.
       normal.copy(s.position).normalize();
       toCam.copy(camera.position).sub(s.position).normalize();

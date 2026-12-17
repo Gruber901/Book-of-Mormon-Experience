@@ -4,3 +4,4 @@ group: israelite
 parents: [ lehi, sariah ]
 summary: Lehi's third son, who believes Nephi's words and is blessed with his seed numbered with Nephi's.
 refs: [ 1ne.2.5, 1ne.2.17, 2ne.4.11 ]
+look: { build: youth, robe: "#e9dcbc", tunic: "#5f7f9a", sash: "#7a5b45", hair: "#4a2f1c", beard: none, pose: clasped, mood: gentle }

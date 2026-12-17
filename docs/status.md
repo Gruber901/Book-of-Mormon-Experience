@@ -27,12 +27,14 @@ Scaffold; scripture parsed from Gutenberg #17 (6,604 verses in 239 chapters); re
 - **The style bible and the storybook globe**: low-poly toon terrain, the banded toon ocean, ink coastlines, an atmosphere rim, one post-process pass (edges, grade, grain), canvas labels that fade by rank, era lighting (golden, cool from AD 201, the darkness at AD 34), the X1 morph to the real Americas, and a quality toggle.
 - **The engine skeleton**: the store, a camera rig with fly-to and zoom tiers, tested tangent-frame math, the step-based scrubber (era bands, scroll ticks, the AD 34 star, the year label, keyboard), the tour (Previous, Play, Next; reading or chronological order; flashback banners), the info panel (moment card, verses from the per-book files, teaching cards with three levels), stage markers by appearance, journeys drawn up to the current time, and stage loading.
 - **One reference diorama, N3 at Jerusalem**: the walled city from primitive kit pieces, placeholder standees, hotspots, the teaching banner and the pop-up fade-in.
+- **First feedback round**: cities drawn 10× larger, dioramas set on level pads in the land (no tile), a quadtree terrain that gains detail as you zoom (workers, ocean in the shader), painted kit pieces in one merged mesh per stage, a denser Jerusalem (`houses` blocks), lamplit windows at night, and painted standees from character `look`s (the N3 cast has authored looks). Then: the New World land drawn 1.6× larger (authored at true size), and full terrain detail only in the story lands.
 - **Dev tools**: placement mode (`P`), URL views, `npm run screenshots`, r3f-perf (`?perf`), and the Playwright smoke test (the app loads; 590 BC shows Lehi's trail; zooming into Jerusalem loads N3; clicking the house of Laban opens 1 Ne 3–4).
 
 ### Known gaps and rough edges
-- **Night and other moment lighting** only tint the grade; dioramas don't yet get night lights, lamps or a darker sky.
+- **Night and other moment lighting** tint the grade; at night dioramas light their windows, but there is no darker sky or moonlight yet.
+- **Only the N3 cast has authored looks**; everyone else gets a look filled in from group and roles. Author looks as each diorama is built.
+- **Natural pieces** (the cave, rocks) are still plain blobs, and objects (the plates, the Liahona) are still primitives.
 - **Key verses** exist for 16 of the 49 teachings (mostly 1 Nephi and 3 Nephi); the rest have summaries but empty `keyVerses`, so their cards skip level 2.
-- **Kit pieces are primitives** and standees are silhouettes. They follow the style bible's proportions and colors, so the art can replace them piece by piece.
 - **Terrain**: the New World silhouette is still a little "two-blob"; the east-jungle edge is nearly straight; the Nephi highlands read dark.
 - **Performance** was measured only in the desktop preview pane (capped at 30 fps, about 28 draw calls and 445k triangles at region zoom). Check on a mid-range laptop.
 - **No stage unloading** (an LRU) yet; it matters once there are many dioramas.
@@ -43,8 +45,8 @@ Scaffold; scripture parsed from Gutenberg #17 (6,604 verses in 239 chapters); re
 2. **The Tree of Life vision portal**, the flagship: a portal mode that swaps the scene for the vision's own stage, with the symbols and their meanings from 1 Ne 8 and 11–15.
 3. **Lehi's household family tree** from `src/data/relations.ts` (ancestors above, descendants below; people alive in the scrubber year highlighted).
 4. **"Follow the Plates", first stretch**: the gold thread from Laban to Nephi and Nephi's own plates at the landing, from `content/records/`.
-5. **Art**: the starter kit as CC0 or home-made models recolored to the palette, and about 15 painted cutouts (Lehi's family, Laban, Zoram, Ishmael's household). Replace entries in `src/stage/kit.tsx` and `silhouette()` in `src/stage/Cutout.tsx`.
-6. **Night lighting for dioramas** (N3, N10) and the Liahona's "night-light".
+5. **Art**: the remaining kit pieces for 1 Nephi (tents and camp, the ship, wilderness rocks and the cave) in `src/stage/pieces.ts`, and `look`s for the rest of Lehi's and Ishmael's households.
+6. **A night sky for dioramas** (N3, N10) and the Liahona's "night-light".
 
 ## Backlog, by phase
 - **Phase 3, 2 Nephi – Omni**: the Nephi/Laman split and the city of Nephi with its temple; the people tints splitting at S2; the Mulekites and Zarahemla; Mosiah I's migration; Coriantumr found. Key verses for these teachings.

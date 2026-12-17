@@ -8,3 +8,5 @@ lineageNote: A descendant of Joseph who was sold into Egypt (1 Ne 5:14), through
 unnamedChildren: daughters (2 Ne 5:6)
 summary: A prophet in Jerusalem who sees God on His throne, testifies of the coming Messiah, and leads his family into the wilderness to a promised land.
 refs: [ 1ne.1.4-20, 1ne.2.1-4, 2ne.4.12 ]
+# Standee (src/stage/figures.ts), after the style board's father.
+look: { build: elder, robe: "#ece0c4", mantle: "#8a6448", sash: "#7a5b45", hair: "#ece8e0", beard: long, holds: staff, mood: gentle }

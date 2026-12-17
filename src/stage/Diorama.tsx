@@ -1,17 +1,22 @@
-// A stage's diorama: a board-game tile set into the terrain, with the stage's base elements and the
-// current (or most recent) moment's elements on it. Everything inside uses the stage's local frame
+// A stage's diorama, standing on its level pad in the terrain (src/globe/surface.ts), with the stage's base
+// elements and the current (or most recent) moment's elements on it. It is drawn STAGE_SCALE times larger
+// than life so a city reads as a place on the map. Everything inside uses the stage's local frame
 // (x east, y up, z south, metres; src/globe/geo.ts stageMatrix), so elements need no globe math.
-import { use, useMemo, useRef, type ReactNode } from 'react';
+import { use, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { DirectionalLight, Group, HemisphereLight, Matrix4, Object3D } from 'three';
 import { loadIndex, type ContentIndex, type StageBundle } from '../data/content';
 import type { ElementT } from '../data/schema';
 import { isKitPiece } from '../data/kit-pieces';
-import { stageMatrix } from '../globe/geo';
+import { STAGE_SCALE, stageMatrix } from '../globe/geo';
+import { openTile } from './openTile';
 import { stageStateAt } from '../state/timeline';
 import { useStore } from '../state/store';
 import { liveView } from '../camera/CameraRig';
-import { Kit, toon, PIECE_SCALE } from './kit';
+import { buildKit, KIT_MATERIAL, toon, PIECE_SCALE } from './kit';
+import { KIT_UNIFORMS } from './kitMaterial';
+import { Builder, PAT } from './builder';
+import { noise3 } from '../globe/noise';
 import { Cutout, Tag, tagSprite, FIGURE_M } from './Cutout';
 import { PALETTE, PEOPLE_COLORS } from '../style/palette';
 import { formatRef } from '../data/refs';
@@ -19,15 +24,17 @@ import { formatRef } from '../data/refs';
 /** Scene objects by element id, for placement mode and tests (window.__app.elementScreen). */
 export const elementObjects = new Map<string, Object3D>();
 
-const TERRAIN_COLOR: Record<string, string> = {
-  desert: '#e3c27e',
-  hills: '#b7b56e',
-  jungle: '#5d9150',
-  mountain: '#a9a99a',
-  valley: '#94b864',
-  coast: '#dfcb98',
-  fields: '#d6bd6c',
-  forest: '#6f9a55',
+/** Packed earth inside a settlement, by its appearance. */
+const GROUND_COLOR: Record<string, string> = {
+  city: '#dcc796',
+  fortified: '#d6c08c',
+  temple: '#dcc796',
+  village: '#d8c48e',
+  rebuilt: '#dcc796',
+  camp: '#d9c995',
+  tents: '#d9c995',
+  ruins: '#b9aa86',
+  burned: '#8f7f6a',
 };
 
 /** Which moment's elements the stage shows: the current step if it plays here, else the most recent one. */
@@ -50,7 +57,7 @@ function PopUp({ delay, children }: { delay: number; children: ReactNode }) {
   useFrame((_, dt) => {
     if (!g.current) return;
     // Wait until the camera is close enough to see it.
-    if (liveView.distanceKm > 12 && t.current <= -delay) return;
+    if (liveView.distanceKm > Math.max(12, openTile.radiusKm * 4) && t.current <= -delay) return;
     t.current = Math.min(1, t.current + dt * 2.2);
     const x = Math.max(0, t.current);
     const back = 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); // ease-out-back
@@ -76,7 +83,8 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
   let body: ReactNode = null;
   switch (el.type) {
     case 'kit':
-      body = isKitPiece(el.piece) ? <Kit piece={el.piece} color={el.color} /> : null;
+      // Only kit pieces with hotspots come here; the rest are merged into the stage's one kit mesh.
+      body = isKitPiece(el.piece) ? <KitPiece el={el} /> : null;
       break;
     case 'cutout': {
       const c = index.characters.find((x) => x.id === el.character);
@@ -84,8 +92,7 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
       const banner = el.banner ?? (teaching ? `${teaching.title} · ${formatRef(teaching.refs[0])}` : undefined);
       body = (
         <Cutout
-          name={c?.name ?? el.character}
-          group={c?.group ?? 'other'}
+          character={c ?? { id: el.character, name: el.character, group: 'other', roles: [] }}
           banner={banner}
           onBannerClick={teaching ? () => select({ kind: 'teaching', id: teaching.id, title: teaching.title, text: teaching.summary, refs: teaching.keyVerses.length ? teaching.keyVerses : teaching.refs }) : undefined}
         />
@@ -194,6 +201,41 @@ function PortalFrame({ title }: { title: string }) {
   );
 }
 
+function KitPiece({ el }: { el: Extract<ElementT, { type: 'kit' }> }) {
+  const geometry = useMemo(() => buildKit([{ el, delay: 0 }], true), [el]);
+  return <mesh geometry={geometry} material={KIT_MATERIAL} name="kit-piece" />;
+}
+
+/** Kit pieces that never sit on the settled ground. */
+const WILD = new Set(['tree', 'palm', 'rock', 'cave', 'earthwork', 'ship', 'barge', 'pillar-of-fire']);
+
+/**
+ * The settled ground: a hand-cut patch of packed earth around the stage's buildings, with a ragged edge,
+ * painted with the kit's earth pattern so it reads as part of the board.
+ */
+function addGround(b: Builder, elements: ElementT[], color: string, seed: number) {
+  const pts = elements.filter((e) => e.type === 'kit' && !WILD.has(e.piece)).map((e) => e.offset);
+  if (!pts.length) return;
+  const pad = 40;
+  const x0 = Math.min(...pts.map((p) => p[0])) - pad, x1 = Math.max(...pts.map((p) => p[0])) + pad;
+  const n0 = Math.min(...pts.map((p) => p[1])) - pad, n1 = Math.max(...pts.map((p) => p[1])) + pad;
+  const cx = (x0 + x1) / 2, cn = (n0 + n1) / 2, rx = (x1 - x0) / 2, rn = (n1 - n0) / 2;
+  // A rounded rectangle (superellipse) with a wobbled edge.
+  const N = 96;
+  const rim: [number, number, number][] = [];
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2;
+    const c = Math.cos(a), sn = Math.sin(a);
+    const k = 1 + 0.07 * noise3(c * 2.5 + seed, sn * 2.5, seed * 0.31);
+    rim.push([cx + Math.sign(c) * Math.pow(Math.abs(c), 0.45) * rx * k, 0.35, -(cn + Math.sign(sn) * Math.pow(Math.abs(sn), 0.45) * rn * k)]);
+  }
+  const center: [number, number, number] = [cx, 0.35, -cn];
+  for (let i = 0; i < N; i++) {
+    const p = [center, rim[(i + 1) % N], rim[i]];
+    b.poly(p, color, PAT.earth, p.map((q) => [q[0] * 0.25, q[2] * 0.25] as [number, number]));
+  }
+}
+
 export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; anchorHeightKm: number }) {
   const index = use(loadIndex());
   const year = useStore((s) => s.year);
@@ -203,7 +245,30 @@ export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; ancho
   const momentId = activeMoment(index, bundle, stepId, year);
   const elements = [...stage.elements, ...(momentId ? bundle.moments[momentId] : [])].filter((el) => visible(el, year, appearance));
 
-  const matrix = useMemo(() => stageMatrix(stage.anchor, anchorHeightKm, new Matrix4()), [stage, anchorHeightKm]);
+  const matrix = useMemo(() => stageMatrix(stage.anchor, anchorHeightKm, new Matrix4(), STAGE_SCALE), [stage, anchorHeightKm]);
+  const groundColor = appearance ? GROUND_COLOR[appearance] : undefined;
+  // Every kit piece without a hotspot, and the settled ground, in one mesh.
+  const merged = useMemo(() => {
+    const b = new Builder();
+    if (groundColor) addGround(b, elements, groundColor, stage.id.length);
+    const ground = b.geometry();
+    const kit = elements
+      .map((el, i) => ({ el, i }))
+      .filter((x): x is { el: Extract<ElementT, { type: 'kit' }>; i: number } => x.el.type === 'kit' && !x.el.hotspot)
+      .map(({ el, i }) => ({ el, delay: 0.025 * i }));
+    return { ground, kit: buildKit(kit) };
+  }, [elements.map((e) => e.id).join(','), groundColor]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The pop-up clock: starts once the camera has come close enough to see the stage.
+  useEffect(() => {
+    KIT_UNIFORMS.uPop.value = 0;
+  }, [stage.id]);
+  useFrame((_, dt) => {
+    // Lamplit windows at night (1 Ne 4:5: "it was by night").
+    const l = useStore.getState().lighting;
+    const night = l === 'night' || l === 'night-light' ? 1 : 0;
+    KIT_UNIFORMS.uNight.value += (night - KIT_UNIFORMS.uNight.value) * Math.min(1, dt * 2);
+    if (KIT_UNIFORMS.uPop.value > 0 || liveView.distanceKm < Math.max(12, openTile.radiusKm * 4)) KIT_UNIFORMS.uPop.value += dt;
+  });
   const light = useMemo(() => {
     const l = new DirectionalLight('#fff1d6', 2.4);
     l.position.set(-300, 600, 250);
@@ -217,18 +282,21 @@ export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; ancho
       <primitive object={light} />
       <primitive object={light.target} />
       <primitive object={sky} />
-      {/* The tile: a thick beveled disc whose top is the stage's ground (y = 0). */}
-      <mesh position={[0, -62, 0]} material={toon('#8c6f4e')}>
-        <cylinderGeometry args={[r * 1.02, r * 1.06, 120, 48]} />
+      {/* Invisible, for placement clicks across the whole stage. */}
+      <mesh name="stage-ground" rotation={[-Math.PI / 2, 0, 0]} visible={false}>
+        <circleGeometry args={[r, 32]} />
       </mesh>
-      <mesh position={[0, -1, 0]} material={toon(TERRAIN_COLOR[stage.terrain] ?? PALETTE.olive)} name="stage-ground">
-        <cylinderGeometry args={[r, r * 1.02, 2, 48]} />
-      </mesh>
-      {elements.map((el, i) => (
-        <PopUp key={`${momentId}:${el.id}`} delay={0.04 * i}>
-          <ElementView el={el} index={index} />
-        </PopUp>
-      ))}
+      <mesh geometry={merged.ground} material={KIT_MATERIAL} name="stage-ground-patch" />
+      <mesh geometry={merged.kit} material={KIT_MATERIAL} name="stage-kit" />
+      {elements.map((el, i) =>
+        el.type === 'kit' ? (
+          el.hotspot ? <ElementView key={`${momentId}:${el.id}`} el={el} index={index} /> : null
+        ) : (
+          <PopUp key={`${momentId}:${el.id}`} delay={0.025 * i}>
+            <ElementView el={el} index={index} />
+          </PopUp>
+        ),
+      )}
     </group>
   );
 }

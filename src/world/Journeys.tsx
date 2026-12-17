@@ -3,12 +3,13 @@
 import { use, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Line } from '@react-three/drei';
-import { Sprite, Vector3 } from 'three';
+import { Group, Sprite, Vector3 } from 'three';
 import { dotIcon } from './icons';
 import { loadIndex } from '../data/content';
-import { loadWorld } from '../globe/worldData';
 import { EARTH_RADIUS, latLonToVec3, slerpLatLon, distanceKm, type LatLon } from '../globe/geo';
-import { terrainHeightKm } from '../globe/terrain';
+import { loadSurface } from '../globe/surface';
+import { useLift } from '../globe/Coastlines';
+import { liveView } from '../camera/CameraRig';
 import { journeyAt, stepTime, type JourneyAt } from '../state/timeline';
 import { useStore } from '../state/store';
 import { PALETTE } from '../style/palette';
@@ -48,11 +49,17 @@ function routePoints(points: LatLon[], height: (p: LatLon) => number): Vector3[]
 }
 
 export function Journeys() {
-  const world = use(loadWorld());
+  const surface = use(loadSurface());
   const visible = useVisibleJourneys();
-  const height = (p: LatLon) => Math.max(0, terrainHeightKm(p, world.globe, world.detail)) + 1.2;
+  const height = (p: LatLon) => surface.groundKm(p) + 0.2;
+  const group = useRef<Group>(null);
+  useLift(group);
+  // Down among a diorama's pieces the trail gives way to the standees.
+  useFrame(() => {
+    if (group.current) group.current.visible = liveView.distanceKm > 30;
+  });
   return (
-    <group name="journeys">
+    <group name="journeys" ref={group}>
       {visible.map(({ journey, drawn, opacity, done }) => {
         if (drawn.length < 2) return null;
         const pts = routePoints(drawn, height);

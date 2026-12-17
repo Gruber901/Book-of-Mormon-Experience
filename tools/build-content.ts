@@ -12,6 +12,7 @@ import { isKitPiece } from '../src/data/kit-pieces';
 import { expandRef, type ChapterVerseCounts } from '../src/data/refs';
 import { familyProblems } from '../src/data/relations';
 import * as S from '../src/data/schema';
+import { enlargeAll } from '../src/globe/enlarge';
 import { chapterLabel, chronologicalOrder, flashbackBanners, readingOrder, uncoveredChapters } from '../src/data/steps';
 
 const ROOT = process.cwd();
@@ -286,7 +287,9 @@ const index = {
   readingOrder: reading.map((s) => s.id),
   uncoveredChapters: uncovered,
 };
-writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
+// The app sees the New World enlarged (src/globe/enlarge.ts). Copies first: objects are shared above.
+const displayed = <T,>(v: T): T => enlargeAll(JSON.parse(JSON.stringify(v)) as T);
+writeFileSync(join(OUT, 'index.json'), JSON.stringify(displayed(index)));
 
 for (const { item } of stages) {
   const bundle = {
@@ -295,7 +298,7 @@ for (const { item } of stages) {
       moments.filter((m) => m.item.stage === item.id && m.item.tier === 'diorama').map((m) => [m.item.id, m.item.elements]),
     ),
   };
-  writeFileSync(join(OUT, 'stages', `${item.id}.json`), JSON.stringify(bundle));
+  writeFileSync(join(OUT, 'stages', `${item.id}.json`), JSON.stringify(displayed(bundle)));
 }
 
 // Scripture: one file per book so the info panel loads only what it needs.

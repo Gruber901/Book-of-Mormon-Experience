@@ -18,6 +18,8 @@ This is the reference every later session follows when it places anything. Chang
 
 **Scale.** The New World sits in the Americas' longitude band, from about 0.6°N to 21°N and 93.5°W to 86°W: about 2,300 km from south to north and 700 km across, the size of Central America. One degree is about 111 km.
 
+**Drawn 1.6× larger.** Everything here is authored at true size, and the travel-time checks use true distances. The app draws the New World 1.6 times larger (`src/globe/enlarge.ts`, applied by the world and content builds), so the land reads bigger on the globe. Author coordinates as written in this file; never pre-scale them. `docs/geography-map.svg` shows the land as drawn.
+
 **Coastline detail.** The GeoJSON coast is a simple polygon you can edit by hand. The build roughens it with deterministic midpoint displacement (`roughen` in the GeoJSON), so the same file always gives the same coast and the authored vertices never move.
 
 ## The constraints

@@ -32,8 +32,8 @@ export function lookFor(year: number, eraMood: Mood | undefined, lighting?: Mome
     case 'night':
     case 'night-light':
       look.tint = '#8fa3c8';
-      look.tintStrength = 0.35;
-      look.desat = 0.25;
+      look.tintStrength = 0.22;
+      look.desat = 0.12;
       break;
     case 'dusk':
       look.tint = '#f0b27a';

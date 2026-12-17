@@ -42,7 +42,7 @@ Follow N3 (`content/moments/lehi-nephi/n3-plates-of-brass.yaml` and `content/sta
 
 1. **Make sure the stage exists** (`content/stages/<id>.yaml`) with `states` for the years it appears and a `camera`. Put persistent things (walls, houses, temple) in the **stage's** `elements`, with `states: [city]` so they vanish when the city is ruins.
 2. **Set `tier: diorama`** on the moment and add the beat's own `elements`: people, objects and the buildings that matter to this beat.
-3. **Place things** with placement mode (below), or by hand: offsets are `[east, north]` metres from the stage anchor, and the tile's radius is the stage `radius` (default 600 m). Kit pieces draw at 4× life size and standees bigger still, so leave 40–60 m between houses.
+3. **Place things** with placement mode (below), or by hand: offsets are `[east, north]` metres from the stage anchor, and the tile's radius is the stage `radius` (default 600 m). Kit pieces draw at 4× life size and standees bigger still, so leave 40–60 m between houses; use a `houses` piece for a whole block (about 26 × 24 m before scaling, so about 100 m across). The whole stage is then drawn 10× larger on the globe (`STAGE_SCALE`); you never need to account for that.
 4. **Make the story clickable**: give the key places and objects a `hotspot` with a title, a sentence and refs.
 5. Run `npm run dev`, open `/?step=<moment-id>`, and look. Add a screenshot to `tools/screenshots.ts` if it is a reference scene.
 
@@ -76,6 +76,15 @@ elements:
 Other element types: `crowd` (`people`, `count`, `spread`, `label`) for armies and multitudes, and `portal` (`portal: <id>`) for a vision frame. Any element can take `range: { from, to }` (only shown in those years), `states: [...]` (only in those stage appearances) and `scale`.
 
 **Depiction rules** (style bible): Christ is a clearly human figure in white with no facial detail, radiating light; angels likewise, with no wings. **Violence is implied, not shown**: banners, armies facing each other, smoke, ruins and aftermath; never blood, wounds or killing blows.
+
+## Give a character a standee look
+Standees are painted from an optional `look` on the character (`src/stage/figures.ts`). Read the verses for anything the text says (Zoram has the keys of the treasury, 1 Ne 4:20); the rest follows the style board's character sheet. Anything left out is filled in from the character's group and roles.
+
+```yaml
+look: { build: man, robe: "#e4d3b0", tunic: "#6e5240", sash: "#4a3628", hair: "#3a2618", beard: short, pose: arms-crossed, mood: sullen }
+```
+
+`build`: man, woman, youth, child, elder. `head`: bare, scarf, band, turban, helmet, crown. `pose`: stand, arms-crossed, hands-hips, open-arms, clasped, raised. `holds`: none, staff, plates, jar, sword, spear-shield, scroll, keys, bow, satchel. `mood`: gentle, neutral, stern, sullen, joyful. Colors are `#rrggbb`; take them from `src/style/palette.ts` or the style board. Divine beings ignore `look`: they are always white, with no facial detail, radiating light.
 
 ## Add a teaching
 

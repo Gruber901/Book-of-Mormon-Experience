@@ -18,7 +18,7 @@ export type Tier = 'globe' | 'region' | 'stage';
 export const TIER_KM = { region: 3000, stage: 150 } as const;
 export const tierOf = (distance: number): Tier => (distance > TIER_KM.region ? 'globe' : distance > TIER_KM.stage ? 'region' : 'stage');
 
-export const MIN_DISTANCE_KM = 0.15;
+export const MIN_DISTANCE_KM = 0.5;
 export const MAX_DISTANCE_KM = 32000;
 
 /** Tilt actually used: far out the globe is seen straight on; tilt grows as the camera comes down. */

@@ -4,3 +4,4 @@ group: israelite
 lifespan: { from: -650, to: -599, approx: true }
 summary: A powerful man in Jerusalem who keeps the plates of brass and seeks the lives of Lehi's sons.
 refs: [ 1ne.3.3, 1ne.4.5-18 ]
+look: { build: man, robe: "#e0cfa8", tunic: "#7a3a4a", mantle: "#5a2a3a", sash: "#d8b04a", hair: "#2e1e14", beard: full, mood: stern }

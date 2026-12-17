@@ -3,3 +3,5 @@ name: Zoram
 group: israelite
 summary: Laban's servant, who swears an oath to go with Nephi into the wilderness and becomes a true friend to the family.
 refs: [ 1ne.4.20-37, 2ne.1.30-32 ]
+# Laban's servant, with the keys of the treasury (1 Ne 4:20).
+look: { build: man, skin: "#a86a44", robe: "#e6dcc4", sash: "#8a6448", hair: "#2e1e14", beard: short, head: band, headColor: "#c9a46a", holds: keys, mood: neutral }

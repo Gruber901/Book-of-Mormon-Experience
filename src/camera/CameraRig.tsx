@@ -6,8 +6,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import type { PerspectiveCamera } from 'three';
 import { cameraPose, clipPlanes, flight, MAX_DISTANCE_KM, MIN_DISTANCE_KM, tierOf, type View } from './view';
 import { useStore } from '../state/store';
-import { loadWorld } from '../globe/worldData';
-import { terrainHeightKm } from '../globe/terrain';
+import { loadSurface } from '../globe/surface';
 import { distanceKm } from '../globe/geo';
 import { openTile } from '../stage/openTile';
 
@@ -24,7 +23,7 @@ export const liveView: View & { groundKm: number; tier: ReturnType<typeof tierOf
 const KM_PER_DEG = 111.2;
 
 export function CameraRig({ initial }: { initial?: Partial<View> }) {
-  const world = use(loadWorld());
+  const surface = use(loadSurface());
   const { camera, gl } = useThree();
   const view = useRef<View>({ ...liveView, ...initial });
   const fly = useRef<{ f: ReturnType<typeof flight>; t: number } | null>(null);
@@ -130,9 +129,8 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
     }
     const v = view.current;
     // Follow the terrain under the focus, smoothed so hills don't jolt the camera.
-    // On an open stage, rest on its tile; elsewhere on the terrain.
-    const onTile = openTile.id && distanceKm(v.focus, openTile.anchor) < openTile.radiusKm * 3;
-    const g = onTile ? openTile.heightKm : Math.max(0, terrainHeightKm(v.focus, world.globe, world.detail));
+    // Stage pads are part of the surface, so on a diorama the camera rests on its level ground.
+    const g = surface.groundKm(v.focus);
     ground.current = ground.current === null ? g : ground.current + (g - ground.current) * Math.min(1, dt * 4);
     const pose = cameraPose(v, ground.current);
     camera.position.copy(pose.position);

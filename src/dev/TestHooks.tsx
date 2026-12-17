@@ -7,6 +7,7 @@ import { useStore } from '../state/store';
 import { useVisibleJourneys } from '../world/Journeys';
 import { elementObjects } from '../stage/Diorama';
 import { liveView } from '../camera/CameraRig';
+import { terrainStats } from '../globe/TerrainTiles';
 
 type AppHooks = {
   state: () => ReturnType<typeof useStore.getState>;
@@ -14,6 +15,8 @@ type AppHooks = {
   /** Screen position (CSS px) of a diorama element, or null if it isn't in the scene. */
   elementScreen: (id: string) => { x: number; y: number } | null;
   view: () => typeof liveView;
+  /** Terrain tiles drawn, baked so far, wanted and in flight. */
+  terrain: () => typeof terrainStats;
 };
 
 declare global {
@@ -32,6 +35,7 @@ export function TestHooks() {
     window.__app = {
       state: () => useStore.getState(),
       visibleJourneys: () => journeys,
+      terrain: () => ({ ...terrainStats }),
       elementScreen: (id) => {
         const o = elementObjects.get(id);
         if (!o) return null;
