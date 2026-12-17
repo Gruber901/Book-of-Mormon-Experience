@@ -1,0 +1,8 @@
+id: lehi
+name: Lehi
+group: israelite
+lifespan: { from: -650, to: -570, approx: true }
+summary: A prophet in Jerusalem who leads his family into the wilderness.
+refs: [1ne.1.4-20, 1ne.2.1-4]
+relations:
+  - { type: son, id: nephi }

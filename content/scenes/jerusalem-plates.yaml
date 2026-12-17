@@ -1,0 +1,12 @@
+# Diorama example: offsets are meters east, north of the anchor.
+id: jerusalem-plates
+title: Jerusalem — the plates of brass
+anchor: { lat: 31.778, lon: 35.235 }
+radiusKm: 2
+range: { from: -600, to: -599 }
+camera: { distance: 900, tilt: 50, heading: 20 }
+elements:
+  - { id: city, target: { type: location, id: jerusalem }, offset: [0, 0] }
+  - { id: labans-house, target: { type: prop, id: kit/house-large }, offset: [120, -40], rotation: 15 }
+  - { id: nephi, target: { type: character, id: nephi }, offset: [140, -60], pose: cloaked }
+  - { id: plates, target: { type: object, id: plates-of-brass }, offset: [128, -45] }

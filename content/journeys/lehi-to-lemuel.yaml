@@ -1,0 +1,7 @@
+id: lehi-to-lemuel
+name: Lehi's family leaves Jerusalem
+travelers: [lehi, nephi]
+waypoints:
+  - { at: jerusalem, year: -600, ref: 1ne.2.2-4 }
+  - { at: valley-of-lemuel, year: -600, ref: 1ne.2.5-6 }
+refs: [1ne.2.2-6]
