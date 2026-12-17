@@ -12,7 +12,8 @@
     "extract:pdf": "tsx tools/extract-pdf.ts",
     "parse:scripture": "tsx tools/parse-scripture.ts",
     "build:world": "tsx tools/build-world-map.ts",
-    "build:content": "tsx tools/build-content.ts && tsx tools/check-quotes.ts"
+    "build:content": "tsx tools/build-content.ts && tsx tools/check-quotes.ts",
+    "screenshots": "tsx tools/screenshots.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

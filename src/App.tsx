@@ -1,17 +1,112 @@
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Color } from 'three';
+import { Globe } from './globe/Globe';
+import { Labels } from './globe/Labels';
+import { CameraRig } from './camera/CameraRig';
+import { LookController, PostFX, currentLook } from './render/PostFX';
+import { useStore } from './state/store';
+import { readUrlState } from './urlState';
 
-// Phase 0 placeholder: proves the R3F pipeline renders. The real globe arrives in Phase 1.
-export function App() {
+
+// r3f-perf is a dev tool: in production builds this is null and the import is dropped.
+const Perf = import.meta.env.DEV ? lazy(() => import('r3f-perf').then((m) => ({ default: m.Perf }))) : null;
+
+const url = readUrlState();
+
+/** Low quality has no post-processing, so the era grade and the darkness are a DOM overlay. */
+function LookOverlay() {
+  const tint = useRef<HTMLDivElement>(null);
+  const dark = useRef<HTMLDivElement>(null);
+  const quality = useStore((s) => s.quality);
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      if (tint.current) {
+        tint.current.style.background = `#${currentLook.tint.getHexString()}`;
+        tint.current.style.opacity = quality === 'low' ? String(currentLook.tintStrength) : '0';
+      }
+      if (dark.current) dark.current.style.opacity = quality === 'low' ? String(currentLook.dark * 0.97) : '0';
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [quality]);
   return (
-    <Canvas camera={{ position: [0, 0, 3] }}>
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[5, 3, 5]} intensity={1.2} />
-      <mesh>
-        <icosahedronGeometry args={[1, 4]} />
-        <meshToonMaterial color="#5b8fb0" />
-      </mesh>
-      <OrbitControls enablePan={false} minDistance={1.3} maxDistance={6} />
-    </Canvas>
+    <>
+      <div ref={tint} className="overlay" style={{ mixBlendMode: 'multiply' }} />
+      <div ref={dark} className="overlay" style={{ background: '#000' }} />
+    </>
   );
 }
+
+/** Marks the scene as drawn (for tests and the screenshot tool) a few frames after everything loads. */
+function ReadySignal() {
+  const frames = useRef(0);
+  useFrame(({ gl }) => {
+    if (++frames.current !== 10) return;
+    const w = window as { __sceneReady?: boolean; __renderer?: unknown };
+    w.__sceneReady = true;
+    if (import.meta.env.DEV) w.__renderer = gl; // for performance checks in dev
+  });
+  return null;
+}
+
+function Background() {
+  // A deep evening blue, a little warmer in the golden years.
+  const base = new Color('#22344a');
+  const warm = new Color('#3a3346');
+  useFrame(({ scene }) => {
+    if (!(scene.background instanceof Color)) scene.background = base.clone();
+    (scene.background as Color).copy(base).lerp(warm, currentLook.glow);
+  });
+  return null;
+}
+
+export function App() {
+  const quality = useStore((s) => s.quality);
+  const setQuality = useStore((s) => s.setQuality);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return;
+      // Dev: M toggles the coda's morph to the real Americas.
+      if (e.key === 'm' && import.meta.env.DEV) useStore.getState().setMorph(useStore.getState().morph > 0.5 ? 0 : 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <div className="app">
+      <Canvas
+        className="scene"
+        camera={{ fov: 40, near: 1, far: 50000, position: [0, 0, 20000] }}
+        dpr={quality === 'high' ? [1, 2] : 1}
+        gl={{ antialias: quality !== 'high', powerPreference: 'high-performance' }}
+        flat={false}
+      >
+        <Suspense fallback={null}>
+          <Background />
+          <CameraRig initial={url.view} />
+          <Globe />
+          <Labels />
+          <LookController />
+          <PostFX />
+          <ReadySignal />
+        </Suspense>
+        {Perf && url.perf && (
+          <Suspense fallback={null}>
+            <Perf position="bottom-left" />
+          </Suspense>
+        )}
+      </Canvas>
+      <LookOverlay />
+      <button className="quality" onClick={() => setQuality(quality === 'high' ? 'low' : 'high')} title="Graphics quality">
+        {quality === 'high' ? 'High quality' : 'Low quality'}
+      </button>
+    </div>
+  );
+}
+
+

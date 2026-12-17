@@ -402,7 +402,36 @@ function drawLine(g: Grid, line: Ring, mask: Uint8Array) {
   }
 }
 
-function writePng(file: string, { g, data }: MapOut) {
+/**
+ * Majority filter on the biome channel of land pixels: removes single-pixel speckle so biomes read as
+ * painted patches (style bible: Terrain biomes). Water pixels and the other channels are untouched.
+ */
+function smoothBiomes({ g, data }: MapOut, passes = 2) {
+  const counts = new Uint8Array(32);
+  for (let pass = 0; pass < passes; pass++) {
+    const src = data.slice();
+    for (let y = 0; y < g.h; y++)
+      for (let x = 0; x < g.w; x++) {
+        const i = (y * g.w + x) * 4;
+        if (src[i] === 0) continue;
+        counts.fill(0);
+        for (let dy = -1; dy <= 1; dy++)
+          for (let dx = -1; dx <= 1; dx++) {
+            const yy = y + dy, xx = (x + dx + g.w) % g.w;
+            if (yy < 0 || yy >= g.h) continue;
+            const j = (yy * g.w + xx) * 4;
+            if (src[j] > 0) counts[src[j + 2]] += dx === 0 && dy === 0 ? 2 : 1;
+          }
+        let best = src[i + 2];
+        for (let b = 0; b < counts.length; b++) if (counts[b] > counts[best]) best = b;
+        data[i + 2] = best;
+      }
+  }
+}
+
+function writePng(file: string, map: MapOut) {
+  smoothBiomes(map);
+  const { g, data } = map;
   const png = new PNG({ width: g.w, height: g.h });
   png.data = Buffer.from(data);
   writeFileSync(file, PNG.sync.write(png, { colorType: 6 }));

@@ -1,0 +1,50 @@
+// Takes the reference screenshots in docs/screenshots/ from a running dev server.
+//   npm run dev            (in another terminal)
+//   npm run screenshots    (or: tsx tools/screenshots.ts [base-url] [name-filter])
+// Uses the installed Chrome (or Edge) through Playwright; it never downloads a browser.
+import { chromium, type Browser } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ROOT = join(import.meta.dirname, '..');
+const OUT = join(ROOT, 'docs', 'screenshots');
+const BASE = process.argv[2] ?? 'http://localhost:5173';
+const FILTER = process.argv[3];
+
+/** name → query string (see src/urlState.ts). */
+export const SHOTS: Record<string, string> = {
+  'globe-old-world': 'lat=24&lon=30&d=14000',
+  'globe-new-world': 'lat=10&lon=-80&d=11000',
+  'region-new-world': 'lat=9&lon=-89.5&d=2600&tilt=30',
+  'region-zarahemla': 'lat=7.5&lon=-89.5&d=700&tilt=50',
+  'region-arabia': 'lat=24&lon=42&d=2600&tilt=30',
+  'era-golden-ad100': 'lat=10&lon=-80&d=11000&year=100',
+  'era-cool-ad350': 'lat=10&lon=-80&d=11000&year=350',
+  'era-darkness-ad34': 'lat=10&lon=-80&d=11000&year=34&light=darkness',
+  'morph-real-americas': 'lat=15&lon=-85&d=9000&morph=1&year=1827',
+  'quality-low': 'lat=7.5&lon=-89.5&d=700&tilt=50&quality=low',
+};
+
+async function launch(): Promise<Browser> {
+  for (const channel of ['chrome', 'msedge']) {
+    try {
+      return await chromium.launch({ channel, args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+    } catch {
+      /* try the next one */
+    }
+  }
+  throw new Error('No installed Chrome or Edge found (this project never runs `playwright install`).');
+}
+
+mkdirSync(OUT, { recursive: true });
+const browser = await launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+for (const [name, query] of Object.entries(SHOTS)) {
+  if (FILTER && !name.includes(FILTER)) continue;
+  await page.goto(`${BASE}/?${query}`);
+  await page.waitForFunction(() => (window as { __sceneReady?: boolean }).__sceneReady === true, null, { timeout: 60_000 });
+  await page.waitForTimeout(2500); // let the look and the morph ease in
+  await page.screenshot({ path: join(OUT, `${name}.png`) });
+  console.log(`docs/screenshots/${name}.png`);
+}
+await browser.close();

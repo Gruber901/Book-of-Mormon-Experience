@@ -1,0 +1,78 @@
+// The app's one store (zustand). Everything the renderer and the UI share lives here; derived values
+// (the current year, the era, the look) are computed from the step, never stored twice.
+import { create } from 'zustand';
+import type { LatLon } from '../globe/geo';
+import type { MomentLighting } from './look';
+
+export type Quality = 'high' | 'low';
+export type Mode = 'tour' | 'explore' | 'portal';
+export type Order = 'reading' | 'chronological';
+
+/** Where the camera should go: a point, a distance from the surface (km), tilt and heading (degrees). */
+export type CameraTarget = { at: LatLon; distanceKm: number; tilt?: number; heading?: number; instant?: boolean };
+
+export type Selection = { kind: 'step' | 'teaching' | 'location' | 'stage' | 'hotspot'; id: string; title?: string; text?: string; refs?: string[] } | null;
+
+type State = {
+  /** The current step id (moment or card). */
+  stepId: string | null;
+  /** The year shown when no step pins it (scrubbing between steps). */
+  year: number;
+  mode: Mode;
+  order: Order;
+  playing: boolean;
+  selection: Selection;
+  cameraTarget: CameraTarget | null;
+  /** Lighting preset from the current moment, if any. */
+  lighting: MomentLighting | undefined;
+  /** 0..1, the X1 morph to the real Americas. Driven by the coda, or by hand in dev. */
+  morph: number;
+  quality: Quality;
+  placement: boolean;
+  /** The stage currently open as a diorama. */
+  openStage: string | null;
+
+  setStep(id: string | null, year?: number, lighting?: MomentLighting): void;
+  setYear(year: number): void;
+  setMode(mode: Mode): void;
+  setOrder(order: Order): void;
+  setPlaying(playing: boolean): void;
+  select(selection: Selection): void;
+  flyTo(target: CameraTarget): void;
+  setMorph(morph: number): void;
+  setQuality(q: Quality): void;
+  setPlacement(on: boolean): void;
+  setOpenStage(id: string | null): void;
+};
+
+const savedQuality = (typeof localStorage !== 'undefined' && (localStorage.getItem('quality') as Quality | null)) || 'high';
+
+export const useStore = create<State>((set) => ({
+  stepId: null,
+  year: -600,
+  mode: 'tour',
+  order: 'reading',
+  playing: false,
+  selection: null,
+  cameraTarget: null,
+  lighting: undefined,
+  morph: 0,
+  quality: savedQuality,
+  placement: false,
+  openStage: null,
+
+  setStep: (stepId, year, lighting) => set((s) => ({ stepId, year: year ?? s.year, lighting })),
+  setYear: (year) => set({ year }),
+  setMode: (mode) => set({ mode }),
+  setOrder: (order) => set({ order }),
+  setPlaying: (playing) => set({ playing }),
+  select: (selection) => set({ selection }),
+  flyTo: (cameraTarget) => set({ cameraTarget }),
+  setMorph: (morph) => set({ morph: Math.max(0, Math.min(1, morph)) }),
+  setQuality: (quality) => {
+    if (typeof localStorage !== 'undefined') localStorage.setItem('quality', quality);
+    set({ quality });
+  },
+  setPlacement: (placement) => set({ placement }),
+  setOpenStage: (openStage) => set({ openStage }),
+}));

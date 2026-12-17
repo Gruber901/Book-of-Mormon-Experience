@@ -65,7 +65,7 @@ export const PEOPLE_COLORS: Record<string, string> = {
 /** Era lighting: a warm or cool grade blended over the whole scene. */
 export const MOODS = {
   neutral: { tint: '#fff4e0', strength: 0.08 },
-  golden: { tint: '#ffd98a', strength: 0.2 },
+  golden: { tint: '#ffd27a', strength: 0.32 },
   cool: { tint: '#a8b8d8', strength: 0.16 },
 } as const;
 
