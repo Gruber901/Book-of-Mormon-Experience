@@ -2,7 +2,7 @@
 id: west-sea-shipyard
 name: Hagoth's Shipyard
 kind: coast
-position: { lat: 12.05, lon: -90.2 }
+position: { lat: 12.15, lon: -90.15 }
 region: bountiful-and-the-neck
 labelRank: 3
 interpreted: true

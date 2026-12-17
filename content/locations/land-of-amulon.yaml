@@ -2,7 +2,7 @@
 id: land-of-amulon
 name: Amulon
 kind: land
-position: { lat: 5.2, lon: -88 }
+position: { lat: 5.45, lon: -88.0 }
 region: land-of-nephi
 labelRank: 3
 interpreted: true

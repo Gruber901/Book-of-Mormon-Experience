@@ -2,7 +2,7 @@
 id: city-of-gideon
 name: Gideon
 kind: city
-position: { lat: 8.25, lon: -88.95 }
+position: { lat: 7.9, lon: -88.95 }
 region: land-of-zarahemla
 labelRank: 2
 interpreted: true

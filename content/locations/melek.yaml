@@ -2,7 +2,7 @@
 id: melek
 name: Melek
 kind: land
-position: { lat: 8.5, lon: -90.85 }
+position: { lat: 8.1, lon: -90.85 }
 region: land-of-zarahemla
 labelRank: 2
 interpreted: true

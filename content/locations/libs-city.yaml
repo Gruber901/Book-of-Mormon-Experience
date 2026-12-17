@@ -2,7 +2,7 @@
 id: libs-city
 name: Lib's City
 kind: city
-position: { lat: 12.95, lon: -89.15 }
+position: { lat: 12.95, lon: -89.4 }
 region: land-northward
 labelRank: 3
 interpreted: true

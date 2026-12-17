@@ -2,7 +2,7 @@
 id: land-of-helam
 name: Helam
 kind: city
-position: { lat: 5.45, lon: -88.35 }
+position: { lat: 5.75, lon: -88.4 }
 region: land-of-nephi
 labelRank: 2
 interpreted: true

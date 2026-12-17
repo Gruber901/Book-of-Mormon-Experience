@@ -2,7 +2,7 @@
 id: river-sidon
 name: River Sidon
 kind: river
-position: { lat: 8, lon: -89.4 }
+position: { lat: 7.6, lon: -89.45 }
 region: land-of-zarahemla
 labelRank: 1
 interpreted: true

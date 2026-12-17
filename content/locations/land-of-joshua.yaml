@@ -2,7 +2,7 @@
 id: land-of-joshua
 name: Land of Joshua
 kind: land
-position: { lat: 10.6, lon: -91.6 }
+position: { lat: 10.55, lon: -91.85 }
 region: land-of-zarahemla
 labelRank: 3
 interpreted: true

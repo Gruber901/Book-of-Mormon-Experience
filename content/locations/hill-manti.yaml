@@ -2,7 +2,7 @@
 id: hill-manti
 name: Hill Manti
 kind: hill
-position: { lat: 8.4, lon: -89.7 }
+position: { lat: 8.0, lon: -89.7 }
 region: land-of-zarahemla
 labelRank: 3
 interpreted: true

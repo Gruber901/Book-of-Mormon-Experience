@@ -2,7 +2,7 @@
 id: forest-of-enos
 name: Forest near Nephi
 kind: forest
-position: { lat: 4.75, lon: -90.4 }
+position: { lat: 4.95, lon: -90.4 }
 region: land-of-nephi
 labelRank: 3
 interpreted: true

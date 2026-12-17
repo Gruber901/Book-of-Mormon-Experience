@@ -4,12 +4,14 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
+    "predev": "node -e \"require('fs').existsSync('public/world/globe.png')||process.exit(1)\" || npm run build:world",
     "dev": "vite",
-    "build": "npm run build:content && tsc -b && vite build",
+    "build": "npm run build:world && npm run build:content && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "extract:pdf": "tsx tools/extract-pdf.ts",
     "parse:scripture": "tsx tools/parse-scripture.ts",
+    "build:world": "tsx tools/build-world-map.ts",
     "build:content": "tsx tools/build-content.ts && tsx tools/check-quotes.ts"
   },
   "dependencies": {

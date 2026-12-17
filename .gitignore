@@ -3,3 +3,4 @@ dist
 content/scripture/source/*.pdf
 content/scripture/source/*.raw.txt
 public/data
+public/world

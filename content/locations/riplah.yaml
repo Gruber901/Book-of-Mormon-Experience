@@ -2,7 +2,7 @@
 id: riplah
 name: Hill Riplah
 kind: hill
-position: { lat: 7.45, lon: -89.25 }
+position: { lat: 7.15, lon: -89.25 }
 region: land-of-zarahemla
 labelRank: 3
 interpreted: true

@@ -2,7 +2,7 @@
 id: city-of-nephi
 name: City of Nephi (Lehi-Nephi)
 kind: city
-position: { lat: 4.35, lon: -89.85 }
+position: { lat: 4.6, lon: -89.85 }
 region: land-of-nephi
 labelRank: 1
 interpreted: true

@@ -2,7 +2,7 @@
 id: narrow-neck
 name: The Narrow Neck
 kind: pass
-position: { lat: 12.3, lon: -89.55 }
+position: { lat: 12.45, lon: -89.55 }
 region: bountiful-and-the-neck
 labelRank: 1
 interpreted: true

@@ -12,7 +12,7 @@ One line per notable decision, with the reason. Newest at the bottom of each sec
 - **Elements are a discriminated union** (`kit`, `cutout`, `crowd`, `object`, `portal`, `caption`) shared by stages and moments, with optional `range`, `states` and `hotspot`. Reason: one loader, one placement mode, and new element types are one schema entry plus one component.
 - **Kit piece names are a fixed list** in `src/data/kit-pieces.ts`, checked by the build. Reason: a typo in content should fail the build, not render nothing.
 - **Reading order sorts by each step's first ref**, ties broken by chronology. Reason: the storyboard says reading order is derived, never authored.
-- **Flashback banners** appear on every backward jump and on forward jumps of 50+ years, with rounded figures ("about 80 years"). A step can override the text with `flashback`. Reason: small forward steps are just the story moving on.
+- **Flashback banners** appear on backward jumps of 2+ years and on forward jumps of 50+ years, with rounded figures ("about 80 years"). A step can override the text with `flashback`. Reason: small forward steps are just the story moving on.
 - **Chapter coverage is a warning, not an error.** Reason: half-authored books should still build; the status doc tracks reaching zero.
 - **Moment elements ship in the stage bundle** (`public/data/stages/<stage>.json`), keyed by moment. Reason: zooming into a stage loads everything it can show in one request.
 
@@ -32,3 +32,14 @@ One line per notable decision, with the reason. Newest at the bottom of each sec
 - **One-year steps back get no flashback banner** unless the step authors one: they are two threads of the same season.
 - **Every quotation in content is checked word for word** against the verse text by `tools/check-quotes.ts`, which runs as part of `npm run build:content`.
 - **Lineage notes stay inside the text**: no traditions the Book of Mormon does not state (e.g. Ishmael's tribe).
+
+## Geography and world map (Milestone 3)
+- **The New World is a hand-drawn interpretation**, placed in the Americas' longitude band at Central America's scale (0.6°–21°N), and every place carries `interpreted: true`. Reason: the text gives relative geography only; the coda's morph shows the real coastline, so the map never claims to be real.
+- **Every placement follows a constraint in `docs/geography.md`**, and `src/data/geography.test.ts` checks the key ones (neck width, the Sidon's flow and banks, north and south of the strip and the neck, travel times, coastal places). Reason: later edits should fail a test, not drift from the text.
+- **The relief is hand-made, not a DEM.** The Old World comes from Natural Earth outlines (public domain) plus hand-placed ridges, plateaus and biome masks (`content/world/old-world-relief.json`); the New World from shapes in `newworld.geojson`. Reason: no elevation data with a clean license was reachable, and the storybook look wants simplified, readable relief anyway.
+- **The map is built in code** (`tools/build-world-map.ts`) into data PNGs: R = height, G = distance to the ocean (0–1200 km), B = biome index. Reason: one texture drives displacement, flat biome colors and the ocean's depth bands, and the build is deterministic.
+- **The New World gets a detail patch** (1024×1536 over 1°S–23°N, 97°–81°W) on top of the 2048×1024 globe. Reason: the Book of Mormon lands are small, and the camera spends most of its time there.
+- **Coastlines are roughened by deterministic midpoint displacement** at build time. Reason: the authored coast stays simple to edit, and the render still has a natural edge.
+- **The Sidon flows north into a bay of the north shore**, rising in the narrow strip near Manti (Alma 16:6; 22:27–29).
+- **Some places moved to fit travel times**: Helam is about 295 km from Zarahemla (twelve days with flocks), Ammonihah about 100 km north of Melek (three days), Jershon on the coast just south of Bountiful (Alma 27:22).
+- **`public/world/` is generated and gitignored**; `npm run build` and `npm run dev` build it when it is missing.

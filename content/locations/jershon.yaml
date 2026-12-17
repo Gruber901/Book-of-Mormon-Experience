@@ -2,7 +2,7 @@
 id: jershon
 name: Jershon
 kind: land
-position: { lat: 8.6, lon: -87.45 }
+position: { lat: 9.45, lon: -87.5 }
 region: land-of-zarahemla
 labelRank: 2
 interpreted: true

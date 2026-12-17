@@ -2,7 +2,7 @@
 id: waters-of-mormon
 name: Waters of Mormon
 kind: waters
-position: { lat: 4.95, lon: -89 }
+position: { lat: 4.95, lon: -89.45 }
 region: land-of-nephi
 labelRank: 2
 interpreted: true

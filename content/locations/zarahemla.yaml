@@ -2,7 +2,7 @@
 id: zarahemla
 name: Zarahemla
 kind: city
-position: { lat: 8.55, lon: -89.55 }
+position: { lat: 8.15, lon: -89.55 }
 region: land-of-zarahemla
 labelRank: 1
 interpreted: true

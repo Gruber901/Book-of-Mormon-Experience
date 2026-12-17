@@ -2,7 +2,7 @@
 id: ammonihah
 name: Ammonihah
 kind: city
-position: { lat: 9.35, lon: -91.1 }
+position: { lat: 9.0, lon: -91.1 }
 region: land-of-zarahemla
 labelRank: 2
 interpreted: true

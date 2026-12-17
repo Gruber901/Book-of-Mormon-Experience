@@ -2,7 +2,7 @@
 id: shemlon
 name: Shemlon
 kind: land
-position: { lat: 4.05, lon: -90.15 }
+position: { lat: 4.3, lon: -90.15 }
 region: land-of-nephi
 labelRank: 3
 interpreted: true

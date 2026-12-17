@@ -2,7 +2,7 @@
 id: city-of-noah
 name: City of Noah
 kind: city
-position: { lat: 9, lon: -90.65 }
+position: { lat: 8.65, lon: -90.65 }
 region: land-of-zarahemla
 labelRank: 3
 interpreted: true

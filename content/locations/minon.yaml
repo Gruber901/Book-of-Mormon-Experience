@@ -2,7 +2,7 @@
 id: minon
 name: Minon
 kind: land
-position: { lat: 7.6, lon: -89.6 }
+position: { lat: 7.35, lon: -89.6 }
 region: land-of-zarahemla
 labelRank: 3
 interpreted: true

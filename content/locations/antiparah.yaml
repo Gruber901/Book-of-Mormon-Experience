@@ -2,7 +2,7 @@
 id: antiparah
 name: Antiparah
 kind: city
-position: { lat: 7, lon: -91.3 }
+position: { lat: 7.1, lon: -91.65 }
 region: land-of-zarahemla
 labelRank: 2
 interpreted: true

@@ -2,7 +2,7 @@
 id: shilom
 name: Shilom
 kind: land
-position: { lat: 4.55, lon: -89.6 }
+position: { lat: 4.8, lon: -89.6 }
 region: land-of-nephi
 labelRank: 3
 interpreted: true

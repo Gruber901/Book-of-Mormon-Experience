@@ -2,7 +2,7 @@
 id: land-bountiful
 name: Land Bountiful
 kind: land
-position: { lat: 11.55, lon: -89.3 }
+position: { lat: 11.6, lon: -89.4 }
 region: bountiful-and-the-neck
 labelRank: 2
 interpreted: true
