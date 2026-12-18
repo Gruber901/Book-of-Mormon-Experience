@@ -127,6 +127,19 @@ export function kitMaterial() {
           #include <colorspace_fragment>
           return;
         }
+        if (pat == 11) {
+          // Water: flat toon bands that ripple, with a few drawn wave lines; unlit like the globe's sea.
+          vec2 fw3 = fwidth(vUv);
+          float r = noise(vUv * vec2(0.35, 0.9)) + 0.35 * noise(vUv * 1.7);
+          float band = floor(r * 3.0) / 3.0;
+          float wave = abs(fract(vUv.y * 0.45 + 0.6 * noise(vUv * 0.3)) - 0.5);
+          float wl = inkLine(wave, max(fw3.x, fw3.y) * 0.45, 1.0) * step(0.55, noise(vUv * 0.5 + 3.0)) * 0.35;
+          vec3 wc = base * (0.92 + 0.14 * band);
+          wc = mix(wc, vec3(0.93, 0.98, 0.96), wl);
+          gl_FragColor = vec4(wc, 1.0);
+          #include <colorspace_fragment>
+          return;
+        }
         if (pat == 7) {
           // Light, not flame: the pillar of fire and holy light are unlit.
           gl_FragColor = vec4(base * 1.4, 1.0);

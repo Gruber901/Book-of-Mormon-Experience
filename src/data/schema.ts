@@ -193,7 +193,14 @@ const ElementBase = {
 };
 
 /** A piece of the architecture kit (src/stage/kit.tsx), e.g. "house", "wall", "tower". */
-const KitElement = z.strictObject({ ...ElementBase, type: z.literal('kit'), piece: z.string(), color: HexColor.optional() });
+const KitElement = z.strictObject({
+  ...ElementBase,
+  type: z.literal('kit'),
+  piece: z.string(),
+  color: HexColor.optional(),
+  /** A named variation the piece understands (a `beast` is `ox`, `goat`, `horse`...). */
+  variant: z.string().optional(),
+});
 /** A character standee. */
 const CutoutElement = z.strictObject({
   ...ElementBase,
@@ -215,6 +222,10 @@ const CrowdElement = z.strictObject({
   /** Meters; figures are spread over a disc of this radius. */
   spread: z.number().positive().default(20),
   label: z.string().optional(),
+  /** Up to 16 figures stand as code-painted standees in this pose (src/data/poses.ts); larger crowds are pawns. */
+  pose: z.string().optional(),
+  /** Painted one-off people for the standees, used in turn: scenery `<art>-1`, `<art>-2`... (e.g. townsperson). */
+  art: Id.optional(),
 });
 /** An object standee, e.g. the plates of brass. `variant` picks a painting (e.g. "plates-chest"). */
 const ObjectElement = z.strictObject({ ...ElementBase, type: z.literal('object'), object: Id, variant: z.string().optional() });

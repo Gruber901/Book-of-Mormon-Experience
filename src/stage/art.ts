@@ -2,6 +2,7 @@
 // tools/cut-art.ts cuts the user's generated sheets into public/art/ and writes public/art/manifest.json;
 // this module reads the manifest and loads the images as textures. Anything without a painting falls back
 // to the code-painted standee (src/stage/figures.ts) or the kit piece of the same name.
+import { poseDef } from '../data/poses';
 import { useEffect, useState } from 'react';
 import { SRGBColorSpace, TextureLoader, type Texture } from 'three';
 import { Lru } from '../util/lru';
@@ -45,9 +46,14 @@ export function useArtManifest(): ArtManifest {
 export function figureArt(m: ArtManifest, character: string, pose: string | undefined): ArtImage | undefined {
   const poses = m.figures[character];
   if (!poses) return undefined;
-  // A pose the sheet lacks takes the character's standing painting, or any of theirs, rather than mixing in
-  // a code-painted figure.
-  return (pose && poses[pose]) || poses.stand || Object.values(poses)[0];
+  // A pose the sheet lacks takes the nearest painted pose (src/data/poses.ts `alt`), then the character's
+  // standing painting or any of theirs, rather than mixing in a code-painted figure. A lying pose is the
+  // exception: a standing painting would read wrong, so it falls to the code-painted figure on its side.
+  if (pose && poses[pose]) return poses[pose];
+  const def = poseDef(pose);
+  for (const a of def?.alt ?? []) if (poses[a]) return poses[a];
+  if (def?.lying) return undefined;
+  return poses.stand || Object.values(poses)[0];
 }
 
 export function objectArt(m: ArtManifest, object: string, variant: string | undefined): ArtImage | undefined {

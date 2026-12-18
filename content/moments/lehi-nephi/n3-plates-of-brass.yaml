@@ -158,23 +158,7 @@ beats:
     lighting: day
     camera: { at: [-30, 20], distance: 380, tilt: 64 }
     elements:
-      # Painted set-pieces (docs/art/prompts-batch-2.md); until they arrive, the code-built tent and altar.
-      # Tents are sized so the figures could walk in under the front edge: figures stand 28 m (7 m drawn at
-      # 4x), so the kit tent is scaled about 4x again (front edge about 30 m high, Lehi's about 135 m long).
-      - { id: camp-ground, type: scenery, art: camp-ground, lie: true, width: 125, offset: [-10, 40] }
-      - { id: tent-of-lehi, type: scenery, art: tent-lehi, width: 34, scale: 4.2, offset: [-10, 95] }
-      - { id: tent-2, type: scenery, art: tent-family, width: 30, scale: 3.8, offset: [-185, 75], rotation: -14 }
-      - { id: tent-3, type: scenery, art: tent-small, width: 27, scale: 3.6, offset: [165, 80], rotation: 16 }
-      - id: altar-of-stones
-        type: scenery
-        art: altar-of-stones
-        width: 12
-        scale: 2
-        offset: [125, -12]
-        hotspot:
-          title: The altar of stones
-          text: Lehi built an altar of stones by the river when they first camped in the valley. When his sons return with the plates, the family gives thanks and offers sacrifice and burnt offerings unto the Lord.
-          refs: [ 1ne.2.7, 1ne.5.9 ]
+      # The camp (tents, the altar, the ground, the river) stands on the valley-of-lemuel stage itself.
       - id: lehi
         type: cutout
         character: lehi

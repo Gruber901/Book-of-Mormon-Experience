@@ -6,7 +6,7 @@ import { BufferAttribute, BufferGeometry, Matrix4, Vector3 } from 'three';
 import { hexToRgb } from '../style/palette';
 
 /** Painted surface patterns (src/stage/kitMaterial.ts). */
-export const PAT = { plain: 0, stone: 1, plaster: 2, wood: 3, thatch: 4, foliage: 5, cloth: 6, glow: 7, earth: 8, flag: 9, window: 10 } as const;
+export const PAT = { plain: 0, stone: 1, plaster: 2, wood: 3, thatch: 4, foliage: 5, cloth: 6, glow: 7, earth: 8, flag: 9, window: 10, water: 11 } as const;
 export type Pattern = (typeof PAT)[keyof typeof PAT];
 
 type V3 = [number, number, number];

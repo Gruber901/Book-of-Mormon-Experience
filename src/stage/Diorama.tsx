@@ -153,16 +153,23 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
     case 'scenery': {
       const img = art.scenery[el.art];
       const piece = isKitPiece(el.art) ? el.art : el.art.split('-')[0];
+      // The rest of the name is the piece's variant (`beast-ox` stands in as a `beast` ox).
+      const variant = isKitPiece(el.art) ? undefined : el.art.split('-').slice(1).join('-');
       body = img ? (
         // `width` is the painting's own size; `scale` only enlarges the kit piece shown until it arrives.
         <PaintedFlat art={img} width={el.width / el.scale} billboard={false} base={false} lie={el.lie} />
       ) : !el.lie && isKitPiece(piece) ? (
-        <KitPiece el={{ id: el.id, type: 'kit', piece, offset: el.offset, rotation: el.rotation, scale: el.scale }} />
+        <KitPiece el={{ id: el.id, type: 'kit', piece, variant, offset: el.offset, rotation: el.rotation, scale: el.scale }} />
       ) : null;
       break;
     }
     case 'crowd':
-      body = <Crowd count={el.count} spread={el.spread} color={PEOPLE_COLORS[el.people] ?? PEOPLE_COLORS.other} label={el.label} />;
+      body =
+        el.count <= STANDEE_CROWD && (el.pose || el.art) ? (
+          <StandeeCrowd el={el} />
+        ) : (
+          <Crowd count={el.count} spread={el.spread} color={PEOPLE_COLORS[el.people] ?? PEOPLE_COLORS.other} label={el.label} />
+        );
       break;
     case 'caption':
       body = <Caption text={el.text} />;
@@ -206,6 +213,56 @@ function ObjectStandee({ name, kind }: { name: string; kind: string }) {
         {kind === 'liahona' ? <sphereGeometry args={[0.4 * s, 10, 8]} /> : kind === 'sword' ? <boxGeometry args={[0.08 * s, 0.9 * s, 0.02 * s]} /> : <boxGeometry args={[0.5 * s, 0.6 * s, 0.12 * s]} />}
       </mesh>
       {name_.shown && <Tag sprite={label} position={[0, -0.5, 0]} />}
+    </group>
+  );
+}
+
+/** Crowds this small stand as people (painted one-offs or code-painted standees); bigger ones are pawns. */
+const STANDEE_CROWD = 16;
+
+/** Positions on a golden-angle spiral filling a disc (x east, z south). */
+function spiral(count: number, spread: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const r = spread * Math.sqrt((i + 0.5) / count);
+    const a = i * 2.39996;
+    return [Math.cos(a) * r, Math.sin(a) * r] as const;
+  });
+}
+
+/**
+ * A small crowd of one-off people (the Jews mocking Lehi, 1 Ne 1:19): painted townspeople (`art`), taken in
+ * turn, or code-painted standees with varied looks, all in the crowd's pose.
+ */
+function StandeeCrowd({ el }: { el: Extract<ElementT, { type: 'crowd' }> }) {
+  const art = useArtManifest();
+  const pose = poseDef(el.pose);
+  const people = useMemo(() => {
+    const painted: string[] = [];
+    if (el.art) for (let k = 1; art.scenery[`${el.art}-${k}`]; k++) painted.push(`${el.art}-${k}`);
+    const builds = ['man', 'woman', 'man', 'elder', 'woman', 'youth'] as const;
+    const heads = ['turban', 'band', 'bare', 'turban'] as const;
+    return spiral(el.count, el.spread).map(([x, z], i) => {
+      const id = `${el.id}-${i + 1}`;
+      const build = builds[(i + el.id.length) % builds.length];
+      const look: LookT = { build, pose: pose?.code ?? 'stand', head: build === 'woman' ? 'scarf' : heads[i % heads.length], mood: 'stern' };
+      return { id, x, z, painted: painted.length ? painted[i % painted.length] : undefined, look };
+    });
+  }, [el.id, el.count, el.spread, el.art, art, pose]);
+  const name = el.label ?? 'People';
+  return (
+    <group>
+      {people.map((p) => {
+        const img = p.painted ? art.scenery[p.painted] : undefined;
+        return (
+          <group key={p.id} position={[p.x, 0, p.z]}>
+            {img ? (
+              <PaintedFlat art={img} width={(FIGURE_M * img.w) / img.h} billboard base />
+            ) : (
+              <Cutout character={{ id: p.id, name, group: el.people === 'israelite' || el.people === 'nephite' || el.people === 'lamanite' || el.people === 'jaredite' ? el.people : 'other', roles: [], look: p.look }} look={p.look} />
+            )}
+          </group>
+        );
+      })}
     </group>
   );
 }
@@ -291,7 +348,7 @@ function kitOf(elements: ElementT[], start: number) {
 }
 
 /** Kit pieces that never sit on the settled ground. */
-const WILD = new Set(['tree', 'palm', 'rock', 'cave', 'earthwork', 'ship', 'barge', 'pillar-of-fire']);
+const WILD = new Set(['tree', 'palm', 'rock', 'cave', 'earthwork', 'ship', 'barge', 'pillar-of-fire', 'sea', 'stream', 'ore', 'beast', 'tree-fruit', 'ship-frame']);
 
 /**
  * The settled ground: a hand-cut patch of packed earth around the stage's buildings, with a ragged edge,

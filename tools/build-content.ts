@@ -10,7 +10,7 @@ import { parse as parseYaml } from 'yaml';
 import type { z } from 'zod';
 import { isKitPiece } from '../src/data/kit-pieces';
 import { expandRef, type ChapterVerseCounts } from '../src/data/refs';
-import { isPose } from '../src/data/poses';
+import { isPose, poseDef } from '../src/data/poses';
 import { familyProblems } from '../src/data/relations';
 import * as S from '../src/data/schema';
 import { enlargeAll } from '../src/globe/enlarge';
@@ -161,9 +161,14 @@ function checkElements(elements: S.ElementT[], file: string, field: string, take
     if (el.type === 'cutout') {
       need('character', el.character, file, `${f}.character`);
       if (el.pose && !isPose(el.pose)) errors.push(`${rel(file)}: ${f}.pose: no pose "${el.pose}" (see src/data/poses.ts)`);
-      else if (el.pose && paintedPoses[el.character] && !paintedPoses[el.character][el.pose])
-        warnings.push(`${rel(file)}: ${f}: ${el.character} has no painting for pose "${el.pose}" (it shows their standing pose)`);
+      else if (el.pose && paintedPoses[el.character] && !paintedPoses[el.character][el.pose]) {
+        const def = poseDef(el.pose);
+        const alt = def?.alt?.find((a) => paintedPoses[el.character][a]);
+        const shows = alt ? `their "${alt}" painting` : def?.lying ? 'the code-painted figure' : 'their standing painting';
+        warnings.push(`${rel(file)}: ${f}: ${el.character} has no painting for pose "${el.pose}" yet (it shows ${shows})`);
+      }
     }
+    if (el.type === 'crowd' && el.pose && !isPose(el.pose)) errors.push(`${rel(file)}: ${f}.pose: no pose "${el.pose}" (see src/data/poses.ts)`);
     if (el.type === 'object') need('object', el.object, file, `${f}.object`);
     if (el.type === 'portal') need('portal', el.portal, file, `${f}.portal`);
   });

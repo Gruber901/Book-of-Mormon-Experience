@@ -24,6 +24,17 @@ export const KIT_PIECES = [
   'pillar-of-fire', // the pillar of fire (light, not flame)
   'rameumptom', // the Zoramite stand
   'road', // a flat path strip, 40 m
+  'house-open', // a house with its front and roof cut away, a bed inside (Lehi's house, 1 Ne 1:7)
+  'stream', // a river segment with banks and reeds, 40 m (the river Laman, 1 Ne 2:6)
+  'sea', // the sea's edge: wet sand, foam and shallows, 120 m of shore; the water lies to the piece's south
+  'forge', // a smith's hearth with a skin bellows and an anvil stone (1 Ne 17:11)
+  'ore', // an outcrop of ore; variant gold or copper (1 Ne 17:16, 18:25)
+  'timber', // a stack of hewn timbers (1 Ne 18:1)
+  'field', // a tilled field with young shoots (1 Ne 18:24)
+  'beast', // an animal; variant cow, ox, ass, horse, goat or wild-goat (1 Ne 18:25)
+  'ship-frame', // Nephi's ship being built: keel, ribs and scaffolding (1 Ne 18:1)
+  'tree-fruit', // a fruit tree (Bountiful, 1 Ne 17:5)
+  'bed', // a low bed with blankets
 ] as const;
 
 export type KitPiece = (typeof KIT_PIECES)[number];

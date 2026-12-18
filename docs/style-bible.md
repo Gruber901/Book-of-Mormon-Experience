@@ -15,7 +15,7 @@ The art serves the testimony of Jesus Christ. Light, warmth and beauty belong to
 - No Church art, logos or modern Church-edition text, and no imitation of particular artists (Friberg, Rane and others).
 
 ## Violence implied, not shown
-Battles are told by banners, armies facing each other, smoke, ruins and the aftermath. No blood, no wounds, no killing blows. Deaths are shown by an empty base, a fallen banner or a caption with the verse. The worst events (Ammonihah's fire, Cumorah) are shown at a distance and through the people who mourn.
+Battles are told by banners, armies facing each other, smoke, ruins and the aftermath. No blood, no wounds, no killing blows. Deaths are shown by an empty place where a figure stood, a fallen banner or a caption with the verse. The worst events (Ammonihah's fire, Cumorah) are shown at a distance and through the people who mourn.
 
 ## Palette
 
@@ -103,10 +103,11 @@ Lamanite and Nephite are distinguished by banner color and clothing, not by skin
 
 ## Cutouts (characters, crowds and key objects)
 - **A painted figure on a billboard** with a **thin white paper border** (`#faf7f0`, about 4% of the figure height) and a hint of card thickness at the edges.
-- **Each stands on a small round wooden base** (`#a07a52`, darker rim), sized to the figure.
+- **Each stands on a soft ground shadow**, sized to the figure, not on a wooden base (decided 2026-12-17: code-drawn bases beside the painted art looked mixed).
+- **Names show on hover or click**, not all the time; a "Show names" button shows them all.
 - **Proportions:** about 5 heads tall, simple faces with dot eyes and kind expressions, 3–4 tone shading, gouache texture, distinct silhouettes.
 - **Clothing:** earthy wool and linen (browns, creams, ochre, muted blues). Peoples are told apart by cut, headwear and banner color (the people tint).
-- **Placeholders** until the art exists: a colored silhouette in the people tint, on the base, with a name label. They follow the same size and base rules, so swapping in the art changes nothing else.
+- **Placeholders** until the art exists: a code-painted figure in the people tint, on the same ground shadow. They follow the same size and shadow rules, so swapping in the art changes nothing else.
 - **Crowds and armies** are instanced generic cutouts in 3–4 variants per people.
 
 ## Kit pieces (architecture and props)
@@ -115,4 +116,4 @@ Chunky, simplified, slightly beveled shapes with strong silhouettes, flat-colore
 ## Type and UI
 - Panels are parchment (`#f3e9d2`) with ink text (`#3b2a1e`) and a soft shadow, like cards on a table.
 - Scripture text is set in a readable serif; UI in a clean sans.
-- Globe labels are SDF text in ink with a parchment halo, sized by rank (regions > cities > minor places) and faded by altitude.
+- Globe labels are canvas-drawn sprites in the browser's own serif (no font file is shipped), in ink with a parchment halo, sized by rank (regions > cities > minor places) and faded by altitude. They hide near an open stage, where the stage's own tags take over.

@@ -8,7 +8,7 @@ import type { KitPiece } from '../data/kit-pieces';
 import { PALETTE } from '../style/palette';
 
 type V3 = [number, number, number];
-export type PieceOpts = { color?: string; seed: number };
+export type PieceOpts = { color?: string; seed: number; variant?: string };
 
 /** A small seeded random stream. */
 export function rng(seed: number) {
@@ -412,8 +412,15 @@ function hull(b: Builder, len: number, beam: number, depth: number, color: strin
   void top;
 }
 
+/**
+ * Nephi's ship, finished (1 Ne 18:4). The text says only that it was not built "after the manner of men"
+ * (18:2), so it follows no real ship: a deep, rounded hull whose stem and stern sweep up and curl inward, a
+ * deckhouse, and one mast with a striped sail.
+ */
 function ship(b: Builder, o: PieceOpts) {
   hull(b, 12, 4, 1.8, o.color ?? '#8c6040');
+  for (const sx of [-1, 1]) postCurl(b, [sx * 5.7, 1.6, 0], sx, 3.6, '#7a5434');
+  for (let i = 0; i < 6; i++) b.box([0.5, 0.5, 0.08], [-3 + i * 1.4, 1.9, 1.75], i % 2 ? '#b0563a' : '#d9b98a', PAT.plain);
   b.box([2.6, 1.3, 3], [-4, 1.8, 0], '#9a6c44', PAT.wood);
   b.cylinder(0.18, 0.14, 9.5, 6, [0.5, 1.8, 0], C.wood, PAT.wood);
   b.box([0.16, 0.16, 5.4], [0.5, 9.6, 0], C.wood, PAT.wood);
@@ -458,9 +465,14 @@ function earthwork(b: Builder, o: PieceOpts) {
   for (let i = 0; i < 6; i++) b.with({ at: [-4.5 + i * 1.8, 1.6, 0], rotZ: (i % 2 ? 0.15 : -0.15) }, () => b.cylinder(0.12, 0, 1.6, 5, [0, 0, 0], '#7a5a3a', PAT.wood));
 }
 
-const pillarOfFire = (b: Builder) => {
-  b.cylinder(1.6, 1.0, 13, 10, [0, 0, 0], '#ffe6a6', PAT.glow, { cap: false });
-  b.cylinder(1.0, 0.2, 3, 10, [0, 13, 0], '#fff2c8', PAT.glow, { cap: false });
+/** The pillar of fire that "dwelt upon a rock" before Lehi (1 Ne 1:6): light, not flame, resting on its rock. */
+const pillarOfFire = (b: Builder, o: PieceOpts) => {
+  b.blob(2.2, [0, 0.9, 0], C.slate, PAT.plain, [1.3, 0.75, 1.1], 0.4, o.seed);
+  b.blob(1.2, [2.0, 0.4, 0.8], '#a6a49c', PAT.plain, [1.2, 0.8, 1], 0.4, o.seed + 1);
+  const top = 2.3;
+  b.cylinder(2.0, 1.7, 1.2, 12, [0, top - 0.4, 0], '#fff2c8', PAT.glow, { cap: false });
+  b.cylinder(1.7, 1.1, 13, 12, [0, top + 0.8, 0], '#ffe6a6', PAT.glow, { cap: false });
+  b.cylinder(1.1, 0.15, 3.5, 12, [0, top + 13.8, 0], '#fff2c8', PAT.glow, { cap: false });
 };
 
 function rameumptom(b: Builder, o: PieceOpts) {
@@ -470,6 +482,218 @@ function rameumptom(b: Builder, o: PieceOpts) {
   b.box([3, 3, 3], [0, 6.5, 0], s, PAT.stone, { top: C.gold });
   for (const [x, z] of [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]]) b.box([0.15, 1, 0.15], [x, 9.5, z], C.gold);
   for (let i = 0; i < 6; i++) b.box([1.4, 0.45, 0.6], [0, i * 0.45, 3.3 + 2.4 - i * 0.45], C.stoneDark, PAT.stone);
+}
+
+
+/** A low bed: a wooden frame, a mattress, a blanket and a bolster (1 Ne 1:7). */
+function bed(b: Builder, o: PieceOpts) {
+  b.box([7.4, 0.3, 2.8], [0, 0, 0], C.wood, PAT.wood);
+  b.box([7.2, 0.28, 2.6], [0, 0.3, 0], '#efe3c4', PAT.cloth, { ink: false });
+  b.box([4.4, 0.08, 2.7], [0.9, 0.58, 0], o.color ?? '#9e3b2c', PAT.cloth);
+  b.box([1.1, 0.35, 2.2], [-3.0, 0.58, 0], '#e3d3b0', PAT.cloth);
+}
+
+/**
+ * A house opened like a doll's house so the room inside shows (1 Ne 1:7, "he returned to his own house at
+ * Jerusalem; and he cast himself upon his bed"): a plastered floor, the back and side walls, a low front wall
+ * either side of the doorway, a strip of roof at the back on beams, and inside a bed, a lamp, a chest and jars.
+ */
+function houseOpen(b: Builder, o: PieceOpts) {
+  const r = rng(o.seed);
+  const W = 12, D = 9, H = 3.6, t = 0.4, f = 0.35;
+  const wall = o.color ?? '#ead2a4';
+  b.box([W + 0.6, f, D + 0.6], [0, 0, 0], C.stoneDark, PAT.stone, { top: '#e2cfa6', topPattern: PAT.plaster });
+  b.box([W, H, t], [0, f, -D / 2 + t / 2], wall, PAT.plaster, { top: C.roof });
+  for (const sx of [-1, 1]) {
+    // Side walls step down toward the front, as if cut away.
+    b.box([t, H, D * 0.55], [sx * (W / 2 - t / 2), f, -D / 2 + (D * 0.55) / 2], wall, PAT.plaster, { top: C.roof });
+    b.box([t, H * 0.45, D * 0.45], [sx * (W / 2 - t / 2), f, D / 2 - (D * 0.45) / 2], wall, PAT.plaster, { top: C.roof });
+    b.box([W * 0.32, 0.9, t], [sx * (W / 2 - W * 0.16), f, D / 2 - t / 2], wall, PAT.plaster, { top: C.roof });
+  }
+  // A strip of roof over the back of the room, on beams that run out over the open part.
+  b.box([W + 0.4, 0.35, 2.4], [0, f + H, -D / 2 + 1.2], C.roof, PAT.earth);
+  for (let i = 0; i < 6; i++) b.box([0.22, 0.22, D * 0.62], [-W / 2 + 1 + i * ((W - 2) / 5), f + H - 0.1, -D / 2 + D * 0.31], C.wood, PAT.wood);
+  // A window high in the back wall, a rug, the bed against the back wall, a lamp on a stand, a chest, jars.
+  b.box([0.7, 0.7, 0.06], [2.5, f + 2.2, -D / 2 + t + 0.03], C.open, PAT.window);
+  b.box([6.5, 0.04, 3.4], [0.8, f, 1.2], pick(r, ['#9e3b2c', '#7a3a3a', '#8a4a2a']), PAT.cloth, { ink: false });
+  b.with({ at: [-0.6, f, -1.7] }, () => bed(b, { seed: o.seed + 1, color: '#6e5a44' }));
+  b.cylinder(0.12, 0.12, 1.5, 6, [3.9, f, -2.6], C.wood, PAT.wood);
+  b.cylinder(0.3, 0.2, 0.2, 7, [3.9, f + 1.5, -2.6], '#c06a45');
+  b.cylinder(0.1, 0.02, 0.3, 6, [3.9, f + 1.7, -2.6], '#ffd27a', PAT.glow, { cap: false });
+  b.box([1.6, 0.9, 1.0], [-4.9, f, 1.6], C.wood, PAT.wood, { top: '#7a4f2e' });
+  jars(b, r, [3.6, f, 2.6]);
+}
+
+/** A stretch of river, 40 m, running north and south (rotate it): water between earthen banks, with reeds. */
+function stream(b: Builder, o: PieceOpts) {
+  const r = rng(o.seed);
+  // A little longer than 40 m so consecutive pieces overlap where a river bends.
+  const L = 11, w = 3.6;
+  b.box([w, 0.06, L], [0, 0.03, 0], o.color ?? '#5fb3b3', PAT.water, { ink: false });
+  for (const sx of [-1, 1]) {
+    b.box([0.9, 0.22, L], [sx * (w / 2 + 0.35), 0, 0], '#b39a6a', PAT.earth, { ink: false });
+    for (let i = 0; i < 5; i++) {
+      const z = -L / 2 + r() * L, x = sx * (w / 2 + 0.2 + r() * 0.4);
+      for (let k = 0; k < 3; k++) b.cylinder(0.05, 0.01, 0.9 + r() * 0.6, 4, [x + (r() - 0.5) * 0.4, 0.2, z + (r() - 0.5) * 0.4], '#6f8a3a', PAT.plain);
+    }
+    if (r() < 0.7) b.blob(0.3, [sx * (w / 2 + 0.5), 0.2, -L / 2 + r() * L], C.slate, PAT.plain, [1.2, 0.6, 1], 0.4, o.seed + 7);
+  }
+}
+
+/** The sea's edge along 30 m of shore (120 m drawn): wet sand, a line of foam, the shallows and the deeper water, which lie to the piece's south (+z). */
+function sea(b: Builder, o: PieceOpts) {
+  const L = 30;
+  b.box([L, 0.05, 2.4], [0, 0.02, -1.2], '#d6c08e', PAT.earth, { ink: false });
+  b.box([L, 0.07, 0.7], [0, 0.03, 0.35], '#f3f8f2', PAT.plain, { ink: false });
+  b.box([L, 0.06, 5], [0, 0.025, 3.2], '#8fd6cc', PAT.water, { ink: false });
+  b.box([L, 0.05, 12], [0, 0.02, 11.7], o.color ?? '#3fb0b0', PAT.water, { ink: false });
+}
+
+/** A smith's hearth (1 Ne 17:11): a ring of stones round a fire, a bellows of skins, an anvil stone, a hammer. */
+function forge(b: Builder, o: PieceOpts) {
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2;
+    b.blob(0.32, [Math.cos(a) * 1.0, 0.2, Math.sin(a) * 1.0], i % 2 ? C.slate : C.stoneDark, PAT.plain, [1.1, 0.8, 1], 0.4, o.seed + i);
+  }
+  b.cylinder(0.75, 0.75, 0.1, 9, [0, 0, 0], '#3a2a20');
+  b.cylinder(0.55, 0.05, 1.1, 7, [0, 0.1, 0], '#ff9a3a', PAT.glow, { cap: false });
+  b.cylinder(0.3, 0.02, 0.8, 6, [0.1, 0.1, 0.1], '#ffe08a', PAT.glow, { cap: false });
+  // The bellows: a skin bag with two wooden boards and a nozzle into the fire.
+  b.blob(0.55, [2.0, 0.35, 0.4], '#9a6a44', PAT.plain, [1.3, 0.55, 0.9], 0.2, o.seed + 20);
+  b.box([1.4, 0.08, 0.9], [2.1, 0.62, 0.4], C.wood, PAT.wood);
+  b.box([0.12, 0.12, 0.9], [1.25, 0.2, 0.25], '#6e4a30', PAT.wood);
+  // The anvil stone, with a hammer and tongs.
+  b.box([0.9, 0.75, 0.7], [-2.0, 0, 0.3], '#8a8a84', PAT.stone, { top: '#a6a49c' });
+  b.box([0.6, 0.12, 0.12], [-2.0, 0.75, 0.2], C.wood, PAT.wood);
+  b.box([0.18, 0.18, 0.3], [-2.25, 0.75, 0.2], '#6a6a66');
+  b.box([0.08, 0.06, 1.0], [-1.6, 0.76, 0.45], '#5a5a56');
+}
+
+/** An outcrop of ore with bright veins (1 Ne 17:16; 18:25): `gold` (gold and silver) or `copper`. */
+function ore(b: Builder, o: PieceOpts) {
+  const r = rng(o.seed);
+  const copper = o.variant === 'copper';
+  const veins = copper ? ['#3f9a7a', '#b5653a', '#5fb08a'] : ['#e2b84a', '#d8dce0', '#f0cf6a'];
+  b.blob(1.7, [0, 0.8, 0], o.color ?? '#8f8a80', PAT.plain, [1.3, 0.85, 1.0], 0.45, o.seed);
+  b.blob(1.0, [1.6, 0.4, 0.5], '#a19f96', PAT.plain, [1.1, 0.8, 1], 0.4, o.seed + 1);
+  for (let i = 0; i < 5; i++)
+    b.with({ at: [(r() - 0.5) * 1.8, 0.6 + r() * 1.2, 1.25 + r() * 0.2], rotZ: (r() - 0.5) * 1.6 }, () => b.box([0.9 + r() * 0.8, 0.14, 0.12], [0, 0, 0], veins[i % veins.length], PAT.plain, { ink: false }));
+  for (let i = 0; i < 4; i++) b.blob(0.28, [-1.2 + i * 0.8, 0.15, 1.8 + r() * 0.4], i % 2 ? veins[0] : '#8f8a80', PAT.plain, [1, 0.7, 1], 0.5, o.seed + 9 + i);
+}
+
+/** A stack of hewn timbers with an adze beside it (1 Ne 18:1). */
+function timber(b: Builder, o: PieceOpts) {
+  const r = rng(o.seed);
+  for (let layer = 0; layer < 3; layer++)
+    for (let i = 0; i < 4 - layer; i++) b.box([7 + r() * 0.6, 0.5, 0.5], [(r() - 0.5) * 0.3, layer * 0.5, -0.9 + i * 0.6 + layer * 0.3], pick(r, ['#a8784c', '#9a6c44', '#b0845a']), PAT.wood);
+  b.box([0.8, 0.12, 0.12], [2.2, 0, 1.6], C.wood, PAT.wood);
+  b.box([0.12, 0.08, 0.35], [2.6, 0.04, 1.6], '#6a6a66');
+  for (let i = 0; i < 6; i++) b.box([0.25, 0.03, 0.12], [(r() - 0.5) * 6, 0, 1.2 + r() * 0.8], '#d9b98a', PAT.plain, { ink: false });
+}
+
+/** A tilled field of young shoots (1 Ne 18:24): ridged earth in rows. */
+function field(b: Builder, o: PieceOpts) {
+  const r = rng(o.seed);
+  const W = 10, D = 7, rows = 6;
+  b.box([W, 0.12, D], [0, 0, 0], '#8a6a44', PAT.earth, { ink: false });
+  for (let i = 0; i < rows; i++) {
+    const z = -D / 2 + ((i + 0.5) * D) / rows;
+    b.box([W - 0.6, 0.16, 0.5], [0, 0.12, z], '#6e5034', PAT.earth, { ink: false });
+    for (let k = 0; k < 12; k++) b.cylinder(0.14, 0, 0.45 + r() * 0.3, 4, [-W / 2 + 0.6 + (k + r() * 0.5) * ((W - 1.2) / 12), 0.28, z], pick(r, ['#7fae4a', '#8fbf55', '#6f9a3e']), PAT.plain);
+  }
+}
+
+/** One of the beasts found in the land (1 Ne 18:25), life size, from the side; `variant` picks the kind. */
+function beast(b: Builder, o: PieceOpts) {
+  const r = rng(o.seed);
+  const kinds = ['cow', 'ox', 'ass', 'horse', 'goat', 'wild-goat'];
+  const kind = o.variant && kinds.includes(o.variant) ? o.variant : pick(r, kinds);
+  const spec: Record<string, { L: number; H: number; leg: number; color: string; dark: string; horns?: number; ears?: number; mane?: boolean }> = {
+    cow: { L: 2.0, H: 0.8, leg: 0.75, color: '#c9a27a', dark: '#6e4a30', horns: 0.15 },
+    ox: { L: 2.3, H: 0.95, leg: 0.8, color: '#8a5a3a', dark: '#4a3020', horns: 0.35 },
+    ass: { L: 1.5, H: 0.6, leg: 0.75, color: '#9a948a', dark: '#5a564e', ears: 0.4 },
+    horse: { L: 2.0, H: 0.75, leg: 1.0, color: '#7a5034', dark: '#3a2618', mane: true },
+    goat: { L: 1.1, H: 0.45, leg: 0.5, color: '#d8d0c0', dark: '#6a5a4a', horns: 0.2 },
+    'wild-goat': { L: 1.2, H: 0.5, leg: 0.55, color: '#a8865a', dark: '#4a3828', horns: 0.6 },
+  };
+  const s = spec[kind];
+  const y = s.leg;
+  b.blob(s.H * 0.75, [0, y + s.H * 0.45, 0], o.color ?? s.color, PAT.plain, [s.L / (s.H * 1.5), 1, 0.75], 0.15, o.seed);
+  for (const [x, z] of [[-s.L * 0.36, 0.22], [-s.L * 0.36, -0.22], [s.L * 0.34, 0.22], [s.L * 0.34, -0.22]])
+    b.cylinder(0.09 * (s.H / 0.6), 0.07 * (s.H / 0.6), y + 0.1, 5, [x, 0, z * (s.H / 0.7)], s.dark, PAT.plain);
+  // Neck and head, held forward and up; a tail behind.
+  const hx = s.L * 0.55, hy = y + s.H * (kind === 'horse' ? 1.35 : 1.05);
+  b.with({ at: [s.L * 0.42, y + s.H * 0.55, 0], rotZ: -0.7 }, () => b.box([s.H * 0.38, s.H * 0.75, s.H * 0.32], [0, 0, 0], o.color ?? s.color));
+  b.box([s.H * 0.65, s.H * 0.36, s.H * 0.32], [hx, hy - s.H * 0.18, 0], o.color ?? s.color);
+  b.box([s.H * 0.2, s.H * 0.18, s.H * 0.3], [hx + s.H * 0.38, hy - s.H * 0.18, 0], s.dark);
+  b.with({ at: [-s.L * 0.5, y + s.H * 0.7, 0], rotZ: 0.4 }, () => b.box([0.06, s.H * 0.7, 0.06], [0, -s.H * 0.7, 0], s.dark));
+  if (s.horns)
+    for (const z of [-0.12, 0.12]) b.with({ at: [hx - s.H * 0.1, hy + s.H * 0.15, z * (s.H / 0.5)], rotZ: kind === 'wild-goat' ? 0.9 : 0.2, rotX: z > 0 ? -0.4 : 0.4 }, () => b.cylinder(0.04, 0.01, s.horns!, 4, [0, 0, 0], '#e8dcc0'));
+  if (s.ears) for (const z of [-0.08, 0.08]) b.with({ at: [hx - s.H * 0.15, hy + s.H * 0.15, z], rotZ: 0.3 }, () => b.box([0.06, s.ears!, 0.12], [0, 0, 0], s.color));
+  if (s.mane) b.with({ at: [s.L * 0.4, y + s.H * 0.9, 0], rotZ: -0.7 }, () => b.box([0.12, s.H * 0.8, 0.1], [-s.H * 0.2, 0, 0], s.dark));
+}
+
+/** Nephi's ship as it is built (1 Ne 18:1): the keel on blocks, the ribs, a few strakes of planking, a scaffold and a ladder. */
+function shipFrame(b: Builder, o: PieceOpts) {
+  const len = 14, beam = 4.6, depth = 2.4;
+  const wood = '#a8784c', dark = '#7a5434';
+  for (const x of [-5, -1.5, 2, 5.5]) b.box([0.8, 0.5, 1.6], [x, 0, 0], C.stoneDark, PAT.stone);
+  b.box([len, 0.5, 0.5], [0, 0.5, 0], dark, PAT.wood);
+  // The stem and stern posts sweep up and curl inward, as the finished ship's do.
+  for (const sx of [-1, 1]) postCurl(b, [sx * (len / 2 - 0.3), 0.9, 0], sx, 4.2, dark);
+  const ribs = 11;
+  for (let i = 1; i < ribs; i++) {
+    const t = i / ribs, x = -len / 2 + t * len;
+    const w = (beam / 2) * Math.pow(Math.sin(Math.PI * t), 0.6);
+    const top = depth + Math.pow(Math.abs(t - 0.5) * 2, 3) * 1.4;
+    for (const sz of [-1, 1]) {
+      // Each rib in three straight pieces from the keel out and up.
+      const p: V3[] = [[x, 0.9, 0], [x, 1.2, sz * w * 0.7], [x, 0.9 + top * 0.55, sz * w], [x, 0.9 + top, sz * w * 0.95]];
+      for (let k = 0; k < 3; k++) {
+        const a = p[k], c = p[k + 1];
+        const mid: V3 = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2];
+        const l = Math.hypot(c[1] - a[1], c[2] - a[2]);
+        b.with({ at: [mid[0], mid[1], mid[2]], rotX: -Math.atan2(c[2] - a[2], c[1] - a[1]) }, () => b.box([0.22, l + 0.1, 0.22], [0, -l / 2 - 0.05, 0], wood, PAT.wood));
+      }
+    }
+  }
+  // Two strakes of planking along the lower hull, the rest still open.
+  for (const sz of [-1, 1])
+    for (let i = 2; i < ribs - 1; i++) {
+      const t0 = i / ribs, t1 = (i + 1) / ribs;
+      const w0 = (beam / 2) * Math.pow(Math.sin(Math.PI * t0), 0.6) * 0.75, w1 = (beam / 2) * Math.pow(Math.sin(Math.PI * t1), 0.6) * 0.75;
+      const x0 = -len / 2 + t0 * len, x1 = -len / 2 + t1 * len;
+      const q: V3[] = [[x0, 1.0, sz * w0 * 0.85], [x1, 1.0, sz * w1 * 0.85], [x1, 1.9, sz * w1 * 1.12], [x0, 1.9, sz * w0 * 1.12]];
+      if (sz > 0) b.quad(q[0], q[1], q[2], q[3], '#b0845a', PAT.wood, false);
+      else b.quad(q[1], q[0], q[3], q[2], '#b0845a', PAT.wood, false);
+    }
+  // A scaffold along one side, and a ladder.
+  for (const x of [-4.5, 0, 4.5]) b.box([0.16, 3.6, 0.16], [x, 0, 3.4], C.wood, PAT.wood);
+  b.box([10, 0.14, 0.7], [0, 2.4, 3.1], C.wood, PAT.wood);
+  ladder(b, 2.6, [-5.6, 0, 3.6], 0);
+}
+
+/** A post that sweeps up and curls over at its top, for the ship's stem and stern. */
+function postCurl(b: Builder, at: V3, dir: number, h: number, color: string) {
+  let x = at[0], y = at[1];
+  const n = 7;
+  for (let i = 0; i < n; i++) {
+    const a = dir * (0.15 + (i / n) * 1.9);
+    const l = h / n;
+    b.with({ at: [x, y, at[2]], rotZ: -a }, () => b.cylinder(0.26 - i * 0.02, 0.24 - i * 0.02, l + 0.05, 6, [0, 0, 0], color, PAT.wood));
+    x += Math.sin(a) * l;
+    y += Math.cos(a) * l;
+  }
+}
+
+/** A fruit tree laden with fruit (Bountiful, "because of its much fruit", 1 Ne 17:6). */
+function treeFruit(b: Builder, o: PieceOpts) {
+  const r = rng(o.seed);
+  tree(b, { seed: o.seed, color: o.color ?? pick(r, ['#6f9a48', '#7fa850', '#5f8f40']) });
+  for (let i = 0; i < 12; i++) {
+    const a = r() * Math.PI * 2, h = 2.9 + r() * 1.5, rad = 1.2 + r() * 0.9;
+    b.blob(0.18, [Math.cos(a) * rad, h, Math.sin(a) * rad * 0.9], pick(r, ['#f0b43a', '#e8903a', '#f2c94a']), PAT.plain);
+  }
 }
 
 const road = (b: Builder, o: PieceOpts) => b.box([3.2, 0.08, 10], [0, 0, 0], o.color ?? '#d9c08a', PAT.flag, { ink: false });
@@ -498,4 +722,15 @@ export const PIECE_BUILDERS: Record<KitPiece, (b: Builder, o: PieceOpts) => void
   'pillar-of-fire': pillarOfFire,
   rameumptom,
   road,
+  'house-open': houseOpen,
+  stream,
+  sea,
+  forge,
+  ore,
+  timber,
+  field,
+  beast,
+  'ship-frame': shipFrame,
+  'tree-fruit': treeFruit,
+  bed,
 };

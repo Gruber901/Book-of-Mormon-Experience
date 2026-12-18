@@ -28,3 +28,20 @@ cave: { kind: scenery, scenery: cave }
 # Batch 2: Lehi's camp in the Valley of Lemuel.
 tents: { kind: scenery, cells: [tent-lehi, tent-family, tent-small, altar-of-stones] }
 camp-ground: { kind: ground, scenery: camp-ground }
+
+# Batch 3: N1, N2, N5, N9 and N11 (docs/art/prompts-batch-3.md).
+lehi-2: { kind: figure, character: lehi, cells: [quake, overcome, exhort, offer, lead, tell] }
+nephi-2: { kind: figure, character: nephi, cells: [ponder, stretch-hand, smith, build, engrave, carry-tools] }
+laman-2: { kind: figure, character: laman, cells: [walk, mock, shaken, humble, carry-timber, plant] }
+lemuel-2: { kind: figure, character: lemuel, cells: [mock, shaken, humble, carry-timber, plant, listen] }
+sam-2: { kind: figure, character: sam, cells: [carry-timber, plant, rejoice] }
+sariah-2: { kind: figure, character: sariah, cells: [walk, listen, plant] }
+# One-off people for crowds (a `crowd` element with `art: townsperson` uses them in turn).
+townspeople: { kind: scenery, cells: [townsperson-1, townsperson-2, townsperson-3, townsperson-4, townsperson-5, townsperson-6] }
+beasts: { kind: scenery, cells: [beast-cow, beast-ox, beast-ass, beast-horse, beast-goat, beast-wild-goat] }
+workshop: { kind: scenery, cells: [forge, ore-gold, ore-copper, timber-stack, field-sprouts, tree-fruit] }
+objects-nephi:
+  kind: object
+  cells:
+    - { object: plates-of-nephi, variant: default }
+    - { object: plates-of-nephi, variant: plates-open }

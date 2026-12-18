@@ -16,6 +16,8 @@ export type PoseDef = {
   lying?: boolean;
   /** Wears another character's clothes (Nephi in Laban's garments, 1 Ne 4:19). */
   dress?: string;
+  /** Painted poses to show, in order, when the character's sheet lacks this one (before their standing one). */
+  alt?: string[];
 };
 
 export const POSES = {
@@ -27,7 +29,7 @@ export const POSES = {
   clasped: { code: 'clasped' },
   raised: { code: 'raised' },
   // Moving.
-  walk: { code: 'stand' },
+  walk: { code: 'stand', alt: ['carry'] },
   follow: { code: 'clasped' },
   flee: { code: 'raised' },
   creep: { code: 'clasped' },
@@ -44,7 +46,7 @@ export const POSES = {
   angry: { code: 'raised' },
   greedy: { code: 'open-arms' },
   astonished: { code: 'raised' },
-  listen: { code: 'clasped' },
+  listen: { code: 'clasped', alt: ['murmur', 'clasped'] },
   rejoice: { code: 'open-arms' },
   mourn: { code: 'clasped' },
   oath: { code: 'raised' },
@@ -63,6 +65,24 @@ export const POSES = {
   unlock: { code: 'stand', holds: 'keys' },
   carry: { code: 'stand' },
   'carry-jar': { code: 'stand', holds: 'jar' },
+  // Batch 3 (N1, N2, N5, N9, N11).
+  quake: { code: 'raised', alt: ['far-look', 'astonished', 'pray'] }, // Lehi before the pillar of fire (1 Ne 1:6)
+  overcome: { code: 'stand', lying: true }, // Lehi on his bed (1 Ne 1:7)
+  exhort: { code: 'open-arms', alt: ['speak', 'rejoice'] }, // "with all the feeling of a tender parent" (1 Ne 8:37)
+  offer: { code: 'raised', alt: ['pray', 'rejoice'] }, // at the altar of stones (1 Ne 2:7)
+  lead: { code: 'stand', holds: 'staff', alt: ['walk'] },
+  tell: { code: 'open-arms', alt: ['speak'] }, // Lehi telling his dream (1 Ne 8:2)
+  ponder: { code: 'clasped', alt: ['listen', 'clasped'] }, // "as I sat pondering in mine heart" (1 Ne 11:1)
+  'stretch-hand': { code: 'raised', alt: ['speak', 'point', 'garments-command'] }, // 1 Ne 17:54
+  smith: { code: 'clasped' }, // the bellows (1 Ne 17:11)
+  build: { code: 'clasped' }, // working the timbers (1 Ne 18:1)
+  engrave: { code: 'stand', holds: 'plates', alt: ['read-plates', 'carry-plates'] }, // Nephi's own plates (1 Ne 19:1)
+  'carry-tools': { code: 'stand', alt: ['walk'] },
+  mock: { code: 'hands-hips', alt: ['complain', 'murmur', 'hands-hips', 'arms-crossed'] },
+  shaken: { code: 'raised', alt: ['astonished', 'kneel-wonder'] }, // "the Lord did shake them" (1 Ne 17:54)
+  humble: { code: 'clasped', alt: ['kneel-wonder', 'pray', 'hide'] }, // 1 Ne 18:4
+  'carry-timber': { code: 'stand', alt: ['walk', 'carry'] },
+  plant: { code: 'clasped', alt: ['hide', 'pray'] }, // 1 Ne 18:24
   // Nephi in Laban's garments (1 Ne 4:19–21).
   'garments-command': { code: 'raised', holds: 'sword', dress: 'laban' },
   'garments-beckon': { code: 'open-arms', holds: 'sword', dress: 'laban' },
