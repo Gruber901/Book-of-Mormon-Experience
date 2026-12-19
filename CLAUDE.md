@@ -3,11 +3,14 @@
 ## Purpose
 The point of this project is to be a testimony of Jesus Christ, just as the Book of Mormon is. Every scene, summary, and design choice should serve that purpose: help people see Christ in the record and come unto Him.
 
-## Read these docs first
-1. [docs/status.md](docs/status.md): what's done, what's next, the backlog. Update it when you finish.
-2. [docs/architecture.md](docs/architecture.md): how the code fits together and where to extend it.
-3. [docs/authoring.md](docs/authoring.md): how to add content, with examples.
-4. [docs/storyboard.md](docs/storyboard.md), [docs/geography.md](docs/geography.md), [docs/style-bible.md](docs/style-bible.md) and [docs/decisions.md](docs/decisions.md) when your work touches story, places, look or past choices.
+## Docs
+Read [docs/status.md](docs/status.md) first, and update it when you finish. Open the others only when the task touches them, one section at a time (`graphify section "<heading>"`): [architecture](docs/architecture.md), [authoring](docs/authoring.md), [storyboard](docs/storyboard.md), [geography](docs/geography.md), [style-bible](docs/style-bible.md), [decisions](docs/decisions.md).
+
+## Keep token use low
+- One task per session: hand off (`/handoff`) instead of carrying on into the next one.
+- Read and change files with Read and Edit, not `cat`, `sed` or heredocs.
+- Check pictures with one contact sheet (`npx tsx tools/contact-sheet.ts <out.png> <images or folders>`) at the end of a change, not one image at a time.
+- Show only failures from tests and builds (pipe long output through `tail`).
 
 ## Commands
 - `npm run dev`: builds content (and the world maps if missing), then serves on http://localhost:5173.
@@ -29,12 +32,6 @@ The point of this project is to be a testimony of Jesus Christ, just as the Book
 - **Record notable decisions** in `docs/decisions.md`.
 
 ## graphify
+Code graph in `graphify-out/`. Before searching or reading source, use `graphify def|callers|callees|outline NAME`, or `graphify query "<question>"` for broad questions; tell subagents to do the same. Run `graphify update .` after changing code.
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
-
-Rules:
-- When graphify-out/graph.json exists, use the graph before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. For a precise structural lookup, run a terse `file:line` command — `graphify def NAME`, `graphify callers NAME` / `graphify callees NAME` (add `--depth 3` for callers of callers), `graphify chain FROM TO`, `graphify importers FILE`, `graphify tests NAME`, or `graphify outline FILE`; `callers` already cross-checks with rg, so do not grep again to confirm. Use `graphify query "<question>"` for a broad question about how a feature spans files. Read raw files only for the lines these commands point to. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+**Follow YAGNI principles, add one-liner solutions**
