@@ -20,7 +20,7 @@ Tested from 600 BC through the reading order. Not approved yet; fix these, then 
 
 **Scenes** (beat numbers are 1-based)
 - [x] `n1-lehis-vision` 1: flip Lehi so he faces the pillar of fire.
-- [ ] `n1-lehis-vision` 2: replace the golden portal ring with a cloudy opening that blends smoothly out of the scene (all portals).
+- [x] `n1-lehis-vision` 2: replace the golden portal ring with a cloudy opening that blends smoothly out of the scene (all portals).
 - [x] `n1-lehis-vision` 3: flip the mocking people so they face Lehi.
 - [x] `n2-into-the-wilderness` 3: river wider and more curvy.
 - [x] `n2-into-the-wilderness` 4: the river behind the two boys is chopped into pieces; make it one connected river.
@@ -36,7 +36,7 @@ Tested from 600 BC through the reading order. Not approved yet; fix these, then 
 - [ ] Geographic transitions are too fast: the camera should travel along the drawn trail, so it reads as a journey.
 - [ ] Text: drop the paraphrased summaries. Almost all text should be the Book of Mormon's own words, with a few key verses in the side panel, and each step shows the chapters it covers (e.g. "1 Nephi 1:1–19" or "1 Nephi 1–3").
 
-Scene fixes done 2026-12-19 (11 of 12; the portal look is its own task). Figures take `flip: true` to face the other way; rivers and shores are now one smooth `stream`/`sea` piece along a `path` (see authoring.md).
+Scene fixes done 2026-12-19. The portal look followed the same day: every portal is now a soft cloud parting on light (`src/stage/VisionCloud.tsx`). Figures take `flip: true` to face the other way; rivers and shores are now one smooth `stream`/`sea` piece along a `path` (see authoring.md).
 
 ## How to change things fast
 - Placement is in `content/stages/*.yaml` (lasting things) and `content/moments/lehi-nephi/n*.yaml` (beats). Run `npm run build:content` after every yaml edit, or the app shows stale data.

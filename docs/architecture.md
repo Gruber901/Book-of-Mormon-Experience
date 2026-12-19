@@ -95,7 +95,7 @@ Add the name to `KIT_PIECES` (`src/data/kit-pieces.ts`); TypeScript then require
 Add it to `Appearance` in the schema, give it an icon in `src/world/icons.ts`, and use it in stage `states` and element `states` filters.
 
 ### A new portal world
-Portals are data (`content/portals/`) with a frame moment. The portal element (`type: portal`) draws a frame today; a portal world is a new mode (`mode: 'portal'` in the store) that swaps the scene for the vision's own stage. Build it as a separate component tree under `src/portal/` and switch on the mode in `App`.
+Portals are data (`content/portals/`) with a frame moment. The portal element (`type: portal`) draws a cloudy opening today (`VisionCloud` in `src/stage/VisionCloud.tsx`, which takes `children` for a door into the world); a portal world is a new mode (`mode: 'portal'` in the store) that swaps the scene for the vision's own stage. Build it as a separate component tree under `src/portal/` and switch on the mode in `App`.
 
 ### A new lighting preset or era mood
 Add the preset to the moment `lighting` enum and a case in `lookFor`. Add a mood to `MOODS` in the palette and the `Era` schema.
