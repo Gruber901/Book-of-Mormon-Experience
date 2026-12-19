@@ -8,6 +8,7 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 - Milestones 1 (engine) and 2 (N3 rebuild, approved) are done.
 - **Milestone 3 (N1, N2, N5, N9, N11) is built and reviewed; the user's fix list is in [milestone-3-feedback.md](milestone-3-feedback.md)**. All of it is done: the 11 scene fixes, cloudy vision portals, journey transitions along the trail, and scripture-first text (the panel prints each beat's key verses and the step's chapters; paraphrase gone from those five steps). Waiting on the user's approval.
 - The painted land (trails, slopes, colour) is still awaiting the user's look.
+- **Scenes now appear one by one** (setting, then objects, then figures, 0.25 s apart), and N9's ship frame and ship build plank by plank. Not committed yet; waiting on the user's look.
 - **Public site:** https://book-of-mormon-explorer.alexgruber496.workers.dev (Cloudflare Workers). It rebuilds on every push to main and is unlisted (noindex).
 
 ## Next

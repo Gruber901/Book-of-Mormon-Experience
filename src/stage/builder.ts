@@ -20,8 +20,10 @@ export class Builder {
   size: number[] = [];
   pat: number[] = [];
   extra: number[] = []; // per-vertex delay for the pop-up
+  grows: number[] = []; // per-vertex [anchor x, y, z, axis]: axis 0 pops up from the ground, 1–3 grows along x, y or z out of the anchor
   private stack: Matrix4[] = [new Matrix4()];
   delay = 0;
+  private grow = [0, 0, 0, 0];
 
   get m() {
     return this.stack[this.stack.length - 1];
@@ -40,6 +42,21 @@ export class Builder {
     this.stack.push(this.m.clone().multiply(m));
     f();
     this.stack.pop();
+  }
+
+  /**
+   * Runs `f` as one build step: its faces appear `after` seconds into the piece's own pop-up and grow out of
+   * `from` along the piece's `axis` (0 x, 1 y, 2 z), as if fitted in place (src/stage/kitMaterial.ts).
+   */
+  part(after: number, from: V3, axis: 0 | 1 | 2, f: () => void) {
+    const [delay, grow] = [this.delay, this.grow];
+    const o = new Vector3(...from).applyMatrix4(this.m);
+    const d = new Vector3(axis === 0 ? 1 : 0, axis === 1 ? 1 : 0, axis === 2 ? 1 : 0).transformDirection(this.m);
+    const k = [Math.abs(d.x), Math.abs(d.y), Math.abs(d.z)];
+    this.delay = delay + after * 0.75; // Built pieces finish in about 3 s, like the scene cap.
+    this.grow = [o.x, o.y, o.z, k.indexOf(Math.max(...k)) + 1];
+    f();
+    [this.delay, this.grow] = [delay, grow];
   }
 
   /**
@@ -62,6 +79,7 @@ export class Builder {
         this.size.push(size[0], size[1]);
         this.pat.push(pattern);
         this.extra.push(this.delay);
+        this.grows.push(...this.grow);
       }
   }
 
@@ -126,6 +144,7 @@ export class Builder {
     g.setAttribute('faceSize', new BufferAttribute(new Float32Array(this.size), 2));
     g.setAttribute('pattern', new BufferAttribute(new Float32Array(this.pat), 1));
     g.setAttribute('delay', new BufferAttribute(new Float32Array(this.extra), 1));
+    g.setAttribute('grow', new BufferAttribute(new Float32Array(this.grows), 4));
     g.computeBoundingSphere();
     return g;
   }

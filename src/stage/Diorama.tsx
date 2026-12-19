@@ -16,7 +16,7 @@ import { stageStateAt } from '../state/timeline';
 import { useStore } from '../state/store';
 import { liveView } from '../camera/CameraRig';
 import { buildKit, KIT_MATERIAL, toon, PIECE_SCALE } from './kit';
-import { KIT_UNIFORMS } from './kitMaterial';
+import { KIT_UNIFORMS, POP_S } from './kitMaterial';
 import { Builder, PAT } from './builder';
 import { noise3 } from '../globe/noise';
 import { Cutout, PaintedFlat, Tag, tagSprite, useNameOnHover, FIGURE_M } from './Cutout';
@@ -71,16 +71,41 @@ function visible(el: ElementT, year: number, appearance: string | undefined) {
   return true;
 }
 
-/** Pops an element up from the tile (style: a pop-up book), staggered by its order. */
-function PopUp({ delay, children }: { delay: number; children: ReactNode }) {
+/** Seconds between items appearing, and the longest a scene's items take to start. */
+const GAP_S = 0.25;
+const SCENE_S = 3;
+/** The order a scene appears in: the setting, then objects, then figures; captions at once (-1). */
+const RANK: Record<ElementT['type'], number> = { caption: -1, kit: 0, scenery: 0, portal: 0, object: 1, cutout: 2, crowd: 2 };
+/** When everything scheduled on the open stage has finished appearing, on the pop-up clock; the last schedule. */
+let revealEnd = 0;
+let last: { key: string; at: Map<string, number> } | null = null;
+
+/**
+ * Each element's start on the stage's pop-up clock (KIT_UNIFORMS.uPop). Elements already showing stay
+ * (-100). New ones appear one by one from now, setting first; whatever was still on its way finishes at
+ * once, so pressing Next never leaves the last scene half built.
+ */
+function schedule(elements: ElementT[], shown: Set<string>, key: string) {
+  // Once per scene (React may run this twice), or the second run would skip past the first's.
+  if (last?.key === key) return last.at;
+  const u = KIT_UNIFORMS.uPop;
+  if (u.value > 0) u.value = Math.max(u.value, revealEnd);
+  const fresh = elements.filter((e) => !shown.has(e.id) && RANK[e.type] >= 0).sort((a, b) => RANK[a.type] - RANK[b.type]);
+  const gap = Math.min(GAP_S, SCENE_S / Math.max(1, fresh.length));
+  const at = new Map(elements.map((e) => [e.id, -100]));
+  fresh.forEach((e, i) => at.set(e.id, u.value + i * gap));
+  // Generous (a built piece takes up to SCENE_S): finishing early only skips ahead on the clock.
+  revealEnd = Math.max(revealEnd, u.value + fresh.length * gap + SCENE_S);
+  last = { key, at };
+  return at;
+}
+
+/** Pops an element up from the tile (style: a pop-up book) at `at` on the stage's pop-up clock. */
+function PopUp({ at, children }: { at: number; children: ReactNode }) {
   const g = useRef<Group>(null);
-  const t = useRef(-delay);
-  useFrame((_, dt) => {
+  useFrame(() => {
     if (!g.current) return;
-    // Wait until the camera is close enough to see it.
-    if (liveView.distanceKm > Math.max(12, openTile.radiusKm * 4) && t.current <= -delay) return;
-    t.current = Math.min(1, t.current + dt * 2.2);
-    const x = Math.max(0, t.current);
+    const x = Math.min(1, Math.max(0, (KIT_UNIFORMS.uPop.value - at) / POP_S));
     const back = 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); // ease-out-back
     g.current.scale.set(1, Math.max(0.001, back), 1);
   });
@@ -91,7 +116,7 @@ function PopUp({ delay, children }: { delay: number; children: ReactNode }) {
   );
 }
 
-function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
+function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?: number }) {
   const select = useStore((s) => s.select);
   const art = useArtManifest();
   // Between beats a figure walks to its new place instead of jumping.
@@ -123,7 +148,7 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
   switch (el.type) {
     case 'kit':
       // Only kit pieces with hotspots come here; the rest are merged into the stage's one kit mesh.
-      body = isKitPiece(el.piece) ? <KitPiece el={el} /> : null;
+      body = isKitPiece(el.piece) ? <KitPiece el={el} at={at} /> : null;
       break;
     case 'cutout': {
       const c = index.characters.find((x) => x.id === el.character);
@@ -333,18 +358,17 @@ function poseLook(index: ContentIndex, look: LookT | undefined, pose: PoseDef | 
   };
 }
 
-function KitPiece({ el }: { el: Extract<ElementT, { type: 'kit' }> }) {
-  const geometry = useMemo(() => buildKit([{ el, delay: 0 }], true), [el]);
+function KitPiece({ el, at = -100 }: { el: Extract<ElementT, { type: 'kit' }>; at?: number }) {
+  const geometry = useMemo(() => buildKit([{ el, delay: at }], true), [el, at]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   return <mesh geometry={geometry} material={KIT_MATERIAL} name="kit-piece" />;
 }
 
-/** The kit elements to merge (those without hotspots), with pop-up delays from `start` seconds. */
-function kitOf(elements: ElementT[], start: number) {
+/** The kit elements to merge (those without hotspots), with their starts on the pop-up clock. */
+function kitOf(elements: ElementT[], at: Map<string, number>) {
   return elements
-    .map((el, i) => ({ el, i }))
-    .filter((x): x is { el: Extract<ElementT, { type: 'kit' }>; i: number } => x.el.type === 'kit' && !x.el.hotspot)
-    .map(({ el, i }) => ({ el, delay: start + 0.025 * i }));
+    .filter((el): el is Extract<ElementT, { type: 'kit' }> => el.type === 'kit' && !el.hotspot)
+    .map((el) => ({ el, delay: at.get(el.id) ?? -100 }));
 }
 
 /** Kit pieces that never sit on the settled ground. */
@@ -391,6 +415,22 @@ export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; ancho
   const beatEls = (beat !== null && scene?.beats[beat]) || [];
   const elements = [...settled, ...beatEls.filter((el) => visible(el, year, appearance))];
 
+  // What appears when: new elements one by one, those already up stay (`shown`: the ids on stage last time).
+  const shown = useRef<Set<string> | null>(null);
+  const ids = elements.map((e) => e.id).join(',');
+  const at = useMemo(() => {
+    if (!shown.current) {
+      // A newly opened stage: the clock starts once the camera comes close.
+      KIT_UNIFORMS.uPop.value = revealEnd = 0;
+      last = null;
+      shown.current = new Set();
+    }
+    return schedule(elements, shown.current, `${stage.id}|${ids}`);
+  }, [ids]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    shown.current = new Set(ids.split(','));
+  }, [ids]);
+
   const matrix = useMemo(() => stageMatrix(stage.anchor, anchorHeightKm, new Matrix4(), STAGE_SCALE), [stage, anchorHeightKm]);
   const groundColor = appearance ? GROUND_COLOR[appearance] : undefined;
   // Every kit piece of the stage and the moment without a hotspot, and the settled ground, in one mesh.
@@ -400,21 +440,16 @@ export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; ancho
     b.delay = -100;
     if (groundColor) addGround(b, settled, groundColor, stage.id.length);
     const ground = b.geometry();
-    return { ground, kit: buildKit(kitOf(settled, 0)) };
+    return { ground, kit: buildKit(kitOf(settled, at)) };
   }, [settled.map((e) => e.id).join(','), groundColor]); // eslint-disable-line react-hooks/exhaustive-deps
-  // A beat's own kit pieces in a second, small mesh, so changing beats never rebuilds the city. They pop up
-  // from now on the shared clock.
+  // A beat's own kit pieces in a second, small mesh, so changing beats never rebuilds the city.
   const beatKit = useMemo(
-    () => buildKit(kitOf(beatEls, KIT_UNIFORMS.uPop.value > 0 ? KIT_UNIFORMS.uPop.value : 0)),
+    () => buildKit(kitOf(beatEls, at)),
     [beatEls.map((e) => e.id).join(',')], // eslint-disable-line react-hooks/exhaustive-deps
   );
   // Free the GPU copies when the stage closes or the meshes are rebuilt.
   useEffect(() => () => (merged.ground.dispose(), merged.kit.dispose()), [merged]);
   useEffect(() => () => beatKit.dispose(), [beatKit]);
-  // The pop-up clock: starts once the camera has come close enough to see the stage.
-  useEffect(() => {
-    KIT_UNIFORMS.uPop.value = 0;
-  }, [stage.id]);
   useFrame((_, dt) => {
     // Lamplit windows at night (1 Ne 4:5: "it was by night").
     const l = useStore.getState().lighting;
@@ -443,11 +478,11 @@ export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; ancho
       <mesh geometry={merged.kit} material={KIT_MATERIAL} name="stage-kit" />
       <mesh geometry={beatKit} material={KIT_MATERIAL} name="beat-kit" />
       {/* Keyed by element id: a figure in consecutive beats stays and moves; new ones pop up. */}
-      {elements.map((el, i) =>
+      {elements.map((el) =>
         el.type === 'kit' ? (
-          el.hotspot ? <ElementView key={el.id} el={el} index={index} /> : null
+          el.hotspot ? <ElementView key={el.id} el={el} index={index} at={at.get(el.id)} /> : null
         ) : (
-          <PopUp key={el.id} delay={0.025 * Math.min(i, 40)}>
+          <PopUp key={el.id} at={at.get(el.id) ?? -100}>
             <ElementView el={el} index={index} />
           </PopUp>
         ),

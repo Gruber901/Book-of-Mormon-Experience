@@ -8,6 +8,10 @@ import { DoubleSide, ShaderMaterial } from 'three';
 /** Shared by every diorama piece: uPop counts seconds since the stage began to rise. */
 export const KIT_UNIFORMS = { uPop: { value: 0 }, /** 0 = day, 1 = night: windows glow with lamplight. */ uNight: { value: 0 } };
 
+/** Seconds one piece takes to pop up, and one build step to grow (Builder.part). */
+export const POP_S = 0.7;
+export const PART_S = 0.45;
+
 export function kitMaterial() {
   return new ShaderMaterial({
     uniforms: KIT_UNIFORMS,
@@ -16,6 +20,7 @@ export function kitMaterial() {
       attribute vec2 faceSize;
       attribute float pattern;
       attribute float delay;
+      attribute vec4 grow;
       attribute vec3 color;
       uniform float uPop;
       varying vec3 vNormal;
@@ -31,7 +36,14 @@ export function kitMaterial() {
       }
       void main() {
         vec3 p = position;
-        p.y *= max(0.001, pop((uPop - delay) * 2.2));
+        if (grow.w < 0.5) p.y *= max(0.001, pop((uPop - delay) / ${POP_S.toFixed(2)}));
+        else {
+          // A build step: grows along one axis out of its anchor, smoothly, as if fitted in place.
+          float s = max(0.001, smoothstep(0.0, 1.0, (uPop - delay) / ${PART_S.toFixed(2)}));
+          vec3 m = vec3(equal(vec3(grow.w), vec3(1.0, 2.0, 3.0)));
+          // Across the growth it is full size almost at once; before its turn it shrinks to a point, unseen.
+          p = grow.xyz + (p - grow.xyz) * mix(vec3(min(1.0, s * 20.0)), vec3(s), m);
+        }
         vNormal = normalize(normal);
         vColor = color;
         vUv = uv;

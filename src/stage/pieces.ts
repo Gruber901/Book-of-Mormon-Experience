@@ -447,8 +447,12 @@ const well = (b: Builder, o: PieceOpts) => {
 };
 
 /** A boat hull from a deck outline, tapering to its keel. */
-function hull(b: Builder, len: number, beam: number, depth: number, color: string) {
-  const n = 9;
+/**
+ * A planked hull: a keel, then STRAKES planks a side laid from the keel up, each running bow to stern, then
+ * the deck. With `build`, each goes on as a build step (Builder.part); returns the seconds that takes.
+ */
+function hull(b: Builder, len: number, beam: number, depth: number, color: string, build = false) {
+  const n = 9, STRAKES = 5;
   const deck: V3[] = [], keel: V3[] = [];
   for (let i = 0; i <= n; i++) {
     const t = i / n, x = -len / 2 + t * len;
@@ -456,19 +460,34 @@ function hull(b: Builder, len: number, beam: number, depth: number, color: strin
     deck.push([x, depth + Math.pow(Math.abs(t - 0.5) * 2, 3) * 0.8, w]);
     keel.push([x * 0.92, Math.pow(Math.abs(t - 0.5) * 2, 3) * depth * 0.7, w * 0.35]);
   }
-  for (let i = 0; i < n; i++) {
-    const [d0, d1, k0, k1] = [deck[i], deck[i + 1], keel[i], keel[i + 1]];
-    const m = (p: V3): V3 => [p[0], p[1], -p[2]];
-    b.quad(k0, k1, d1, d0, color, PAT.wood, false);
-    b.quad(m(k1), m(k0), m(d0), m(d1), color, PAT.wood, false);
-    b.quad(m(k0), m(k1), k1, k0, '#6e4a30', PAT.wood, false);
-  }
-  const top = [...deck, ...deck.slice().reverse().map((p) => [p[0], p[1], -p[2]] as V3)];
-  for (let i = 1; i < deck.length - 1; i++) {
-    const a = deck[i], c = deck[i + 1];
-    b.quad([a[0], a[1], -a[2]], [c[0], c[1], -c[2]], c, a, '#a8784c', PAT.wood, false);
-  }
-  void top;
+  const m = (p: V3): V3 => [p[0], p[1], -p[2]];
+  const bow: V3 = [-len / 2, 0, 0];
+  const step = (after: number, f: () => void) => (build ? b.part(after, bow, 0, f) : f());
+  step(0, () => {
+    for (let i = 0; i < n; i++) b.quad(m(keel[i]), m(keel[i + 1]), keel[i + 1], keel[i], '#6e4a30', PAT.wood, false);
+  });
+  // Between keel and deck the side bellies out a little.
+  const side = (i: number, f: number): V3 => {
+    const [k, d] = [keel[i], deck[i]];
+    return [k[0] + (d[0] - k[0]) * f, k[1] + (d[1] - k[1]) * f, k[2] + (d[2] - k[2]) * f + Math.sin(Math.PI * f) * d[2] * 0.15];
+  };
+  for (let s = 0; s < STRAKES; s++)
+    step(0.25 + s * 0.3, () => {
+      const c = s % 2 ? color : '#9a6c48';
+      for (let i = 0; i < n; i++) {
+        const [a0, a1, d1, d0] = [side(i, s / STRAKES), side(i + 1, s / STRAKES), side(i + 1, (s + 1) / STRAKES), side(i, (s + 1) / STRAKES)];
+        b.quad(a0, a1, d1, d0, c, PAT.wood);
+        b.quad(m(a1), m(a0), m(d0), m(d1), c, PAT.wood);
+      }
+    });
+  const t = 0.25 + STRAKES * 0.3;
+  step(t, () => {
+    for (let i = 1; i < deck.length - 1; i++) {
+      const a = deck[i], c = deck[i + 1];
+      b.quad(m(a), m(c), c, a, '#a8784c', PAT.wood, false);
+    }
+  });
+  return build ? t + 0.2 : 0;
 }
 
 /**
@@ -477,21 +496,25 @@ function hull(b: Builder, len: number, beam: number, depth: number, color: strin
  * deckhouse, and one mast with a striped sail.
  */
 function ship(b: Builder, o: PieceOpts) {
-  hull(b, 12, 4, 1.8, o.color ?? '#8c6040');
-  for (const sx of [-1, 1]) postCurl(b, [sx * 5.7, 1.6, 0], sx, 3.6, '#7a5434');
-  for (let i = 0; i < 6; i++) b.box([0.5, 0.5, 0.08], [-3 + i * 1.4, 1.9, 1.75], i % 2 ? '#b0563a' : '#d9b98a', PAT.plain);
-  b.box([2.6, 1.3, 3], [-4, 1.8, 0], '#9a6c44', PAT.wood);
-  b.cylinder(0.18, 0.14, 9.5, 6, [0.5, 1.8, 0], C.wood, PAT.wood);
-  b.box([0.16, 0.16, 5.4], [0.5, 9.6, 0], C.wood, PAT.wood);
-  // A bellied sail.
+  // It builds itself as the scene appears (Builder.part): the keel and the planks laid bow to stern from the
+  // bottom up, the deck, the curled posts, the shields and deckhouse, the mast and yard, and the sail unrolls.
+  const t = hull(b, 12, 4, 1.8, o.color ?? '#8c6040', true);
+  for (const sx of [-1, 1]) postCurl(b, [sx * 5.7, 1.6, 0], sx, 3.6, '#7a5434', t);
+  for (let i = 0; i < 6; i++) b.part(t + 0.6 + i * 0.08, [0, 1.9, 0], 1, () => b.box([0.5, 0.5, 0.08], [-3 + i * 1.4, 1.9, 1.75], i % 2 ? '#b0563a' : '#d9b98a', PAT.plain));
+  b.part(t + 0.7, [0, 1.8, 0], 1, () => b.box([2.6, 1.3, 3], [-4, 1.8, 0], '#9a6c44', PAT.wood));
+  b.part(t + 1.0, [0, 1.8, 0], 1, () => b.cylinder(0.18, 0.14, 9.5, 6, [0.5, 1.8, 0], C.wood, PAT.wood));
+  b.part(t + 1.3, [0.5, 9.6, 0], 2, () => b.box([0.16, 0.16, 5.4], [0.5, 9.6, 0], C.wood, PAT.wood));
+  // A bellied sail, unrolling down from the yard.
   const s: V3[][] = [];
   for (let j = 0; j <= 2; j++) s.push([-2.6, 0, 2.6].map((z, i) => [0.75 + (i === 1 ? 0.6 : 0.2) * (j === 1 ? 1.3 : 1), 9.4 - j * 2.7, z] as V3));
-  for (let j = 0; j < 2; j++)
-    for (let i = 0; i < 2; i++) {
-      b.quad(s[j + 1][i], s[j + 1][i + 1], s[j][i + 1], s[j][i], C.cloth, PAT.cloth, false);
-      b.quad(s[j][i], s[j][i + 1], s[j + 1][i + 1], s[j + 1][i], '#ddd0b0', PAT.cloth, false);
-    }
-  b.poly([[0.5, 11.2, 0], [0.5, 10.5, 0], [-1.2, 10.85, 0]], C.stripe, PAT.plain, [[0, 0], [0, 0.7], [1.7, 0.35]]);
+  b.part(t + 1.6, [0, 9.4, 0], 1, () => {
+    for (let j = 0; j < 2; j++)
+      for (let i = 0; i < 2; i++) {
+        b.quad(s[j + 1][i], s[j + 1][i + 1], s[j][i + 1], s[j][i], C.cloth, PAT.cloth, false);
+        b.quad(s[j][i], s[j][i + 1], s[j + 1][i + 1], s[j + 1][i], '#ddd0b0', PAT.cloth, false);
+      }
+  });
+  b.part(t + 1.9, [0.5, 0, 0], 0, () => b.poly([[0.5, 11.2, 0], [0.5, 10.5, 0], [-1.2, 10.85, 0]], C.stripe, PAT.plain, [[0, 0], [0, 0.7], [1.7, 0.35]]));
 }
 
 function barge(b: Builder, o: PieceOpts) {
@@ -698,12 +721,13 @@ function beast(b: Builder, o: PieceOpts) {
 function shipFrame(b: Builder, o: PieceOpts) {
   const len = 14, beam = 4.6, depth = 2.4;
   const wood = '#a8784c', dark = '#7a5434';
+  // It builds itself as the scene appears (Builder.part): blocks, the keel, the posts, then rib after rib.
   for (const x of [-5, -1.5, 2, 5.5]) b.box([0.8, 0.5, 1.6], [x, 0, 0], C.stoneDark, PAT.stone);
-  b.box([len, 0.5, 0.5], [0, 0.5, 0], dark, PAT.wood);
+  b.part(0.3, [-len / 2, 0, 0], 0, () => b.box([len, 0.5, 0.5], [0, 0.5, 0], dark, PAT.wood));
   // The stem and stern posts sweep up and curl inward, as the finished ship's do.
-  for (const sx of [-1, 1]) postCurl(b, [sx * (len / 2 - 0.3), 0.9, 0], sx, 4.2, dark);
+  for (const sx of [-1, 1]) postCurl(b, [sx * (len / 2 - 0.3), 0.9, 0], sx, 4.2, dark, 0.7);
   const ribs = 11;
-  for (let i = 1; i < ribs; i++) {
+  for (let i = 1; i < ribs; i++) b.part(1.2 + i * 0.15, [0, 0.9, 0], 1, () => {
     const t = i / ribs, x = -len / 2 + t * len;
     const w = (beam / 2) * Math.pow(Math.sin(Math.PI * t), 0.6);
     const top = depth + Math.pow(Math.abs(t - 0.5) * 2, 3) * 1.4;
@@ -717,8 +741,9 @@ function shipFrame(b: Builder, o: PieceOpts) {
         b.with({ at: [mid[0], mid[1], mid[2]], rotX: -Math.atan2(c[2] - a[2], c[1] - a[1]) }, () => b.box([0.22, l + 0.1, 0.22], [0, -l / 2 - 0.05, 0], wood, PAT.wood));
       }
     }
-  }
+  });
   // Two strakes of planking along the lower hull, the rest still open.
+  b.part(3.0, [-len / 2, 0, 0], 0, () => {
   for (const sz of [-1, 1])
     for (let i = 2; i < ribs - 1; i++) {
       const t0 = i / ribs, t1 = (i + 1) / ribs;
@@ -728,6 +753,7 @@ function shipFrame(b: Builder, o: PieceOpts) {
       if (sz > 0) b.quad(q[0], q[1], q[2], q[3], '#b0845a', PAT.wood, false);
       else b.quad(q[1], q[0], q[3], q[2], '#b0845a', PAT.wood, false);
     }
+  });
   // A scaffold along one side, and a ladder.
   for (const x of [-4.5, 0, 4.5]) b.box([0.16, 3.6, 0.16], [x, 0, 3.4], C.wood, PAT.wood);
   b.box([10, 0.14, 0.7], [0, 2.4, 3.1], C.wood, PAT.wood);
@@ -735,13 +761,14 @@ function shipFrame(b: Builder, o: PieceOpts) {
 }
 
 /** A post that sweeps up and curls over at its top, for the ship's stem and stern. */
-function postCurl(b: Builder, at: V3, dir: number, h: number, color: string) {
+function postCurl(b: Builder, at: V3, dir: number, h: number, color: string, after = 0) {
   let x = at[0], y = at[1];
   const n = 7;
   for (let i = 0; i < n; i++) {
     const a = dir * (0.15 + (i / n) * 1.9);
     const l = h / n;
-    b.with({ at: [x, y, at[2]], rotZ: -a }, () => b.cylinder(0.26 - i * 0.02, 0.24 - i * 0.02, l + 0.05, 6, [0, 0, 0], color, PAT.wood));
+    // Built a segment at a time, growing up and over.
+    b.with({ at: [x, y, at[2]], rotZ: -a }, () => b.part(after + i * 0.07, [0, 0, 0], 1, () => b.cylinder(0.26 - i * 0.02, 0.24 - i * 0.02, l + 0.05, 6, [0, 0, 0], color, PAT.wood)));
     x += Math.sin(a) * l;
     y += Math.cos(a) * l;
   }
