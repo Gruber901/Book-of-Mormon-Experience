@@ -1,6 +1,6 @@
 # Status and next steps
 
-_Last updated 2026-12-18, during Phase 2 (milestone 3 work in progress, not yet committed). Read this first when starting a session, and update it when you finish._
+_Last updated 2026-12-19, during Phase 2 (milestone 3 in progress; **next session: start with [milestone-3-handoff.md](milestone-3-handoff.md)**). Read this first when starting a session, and update it when you finish._
 
 ## Documents
 - [../CLAUDE.md](../CLAUDE.md): the project's purpose, which every scene, summary and design choice should serve. Commands and conventions.
@@ -71,11 +71,11 @@ The plan was settled in an interview with the user on 2026-12-17. The full brief
 - **The painted land** (2026-12-17, from user feedback at the Valley of Lemuel; awaiting the user's look): trails painted onto the ground, smooth-lit slopes with warm light and cool shadow, colour drift, darker hollows, blended biome edges, coasts that slope up from the sea, and wider pad blends. See decisions.md, "The painted land". **Images are now generated with ChatGPT**, not Nano Banana.
   - Still rough: the sea's shallow band shows a rectangular edge near the Gulf of Aqaba (the detail map's box), and the three trails between Jerusalem and the valley run side by side.
 - **Next, after approval:** milestone 3 (N1, N2, N5, N9, N11).
-- **Milestone 3 is started but not committed** (as of 2026-12-18). The working tree holds:
+- **Milestone 3 is in progress** (committed in `75679f8`; handoff in [milestone-3-handoff.md](milestone-3-handoff.md)). Batch 2 and batch 3 art have arrived in `art-src/incoming/` and are not cut yet. Done so far:
   - N1, N2 and N5 authored as dioramas, the Valley of Lemuel stage extended, and an N3 touch-up.
   - New kit pieces: `house-open`, `stream`, `sea`, `forge`, `ore`, `timber`, `field`, `beast`, `ship-frame`, `tree-fruit` and `bed`. Kit elements take a `variant`.
   - Batch 3 poses, each with `alt` fallbacks to batch 1 paintings. Crowds take a `pose` and painted one-off `art`.
-  - The batch 3 sheets in `art-src/sheets.yaml`, and the prompts in `docs/art/prompts-batch-3.md`. The art isn't generated yet; code-painted figures stand in.
+  - The batch 3 sheets in `art-src/sheets.yaml`, and the prompts in `docs/art/prompts-batch-3.md`. The art has arrived but is not cut yet.
   - Still to do: N9 and N11, then run `npm test` and commit. The painted land is still awaiting the user's look.
 
 ## Backlog, by phase
