@@ -45,6 +45,36 @@
         "src": "figures/nephi-garments-carry-plates.webp",
         "w": 369,
         "h": 640
+      },
+      "ponder": {
+        "src": "figures/nephi-ponder.webp",
+        "w": 352,
+        "h": 399
+      },
+      "stretch-hand": {
+        "src": "figures/nephi-stretch-hand.webp",
+        "w": 332,
+        "h": 457
+      },
+      "smith": {
+        "src": "figures/nephi-smith.webp",
+        "w": 438,
+        "h": 376
+      },
+      "build": {
+        "src": "figures/nephi-build.webp",
+        "w": 394,
+        "h": 463
+      },
+      "engrave": {
+        "src": "figures/nephi-engrave.webp",
+        "w": 438,
+        "h": 360
+      },
+      "carry-tools": {
+        "src": "figures/nephi-carry-tools.webp",
+        "w": 321,
+        "h": 470
       }
     },
     "laman": {
@@ -77,6 +107,36 @@
         "src": "figures/laman-complain.webp",
         "w": 399,
         "h": 453
+      },
+      "walk": {
+        "src": "figures/laman-walk.webp",
+        "w": 309,
+        "h": 439
+      },
+      "mock": {
+        "src": "figures/laman-mock.webp",
+        "w": 327,
+        "h": 442
+      },
+      "shaken": {
+        "src": "figures/laman-shaken.webp",
+        "w": 363,
+        "h": 370
+      },
+      "humble": {
+        "src": "figures/laman-humble.webp",
+        "w": 260,
+        "h": 425
+      },
+      "carry-timber": {
+        "src": "figures/laman-carry-timber.webp",
+        "w": 412,
+        "h": 462
+      },
+      "plant": {
+        "src": "figures/laman-plant.webp",
+        "w": 403,
+        "h": 400
       }
     },
     "lemuel": {
@@ -109,6 +169,36 @@
         "src": "figures/lemuel-murmur.webp",
         "w": 217,
         "h": 457
+      },
+      "mock": {
+        "src": "figures/lemuel-mock.webp",
+        "w": 308,
+        "h": 433
+      },
+      "shaken": {
+        "src": "figures/lemuel-shaken.webp",
+        "w": 381,
+        "h": 350
+      },
+      "humble": {
+        "src": "figures/lemuel-humble.webp",
+        "w": 272,
+        "h": 358
+      },
+      "carry-timber": {
+        "src": "figures/lemuel-carry-timber.webp",
+        "w": 400,
+        "h": 456
+      },
+      "plant": {
+        "src": "figures/lemuel-plant.webp",
+        "w": 411,
+        "h": 371
+      },
+      "listen": {
+        "src": "figures/lemuel-listen.webp",
+        "w": 230,
+        "h": 471
       }
     },
     "sam": {
@@ -141,6 +231,21 @@
         "src": "figures/sam-listen.webp",
         "w": 175,
         "h": 460
+      },
+      "carry-timber": {
+        "src": "figures/sam-carry-timber.webp",
+        "w": 444,
+        "h": 640
+      },
+      "plant": {
+        "src": "figures/sam-plant.webp",
+        "w": 498,
+        "h": 566
+      },
+      "rejoice": {
+        "src": "figures/sam-rejoice.webp",
+        "w": 441,
+        "h": 640
       }
     },
     "laban": {
@@ -227,6 +332,36 @@
         "src": "figures/lehi-far-look.webp",
         "w": 249,
         "h": 465
+      },
+      "quake": {
+        "src": "figures/lehi-quake.webp",
+        "w": 380,
+        "h": 437
+      },
+      "overcome": {
+        "src": "figures/lehi-overcome.webp",
+        "w": 507,
+        "h": 242
+      },
+      "exhort": {
+        "src": "figures/lehi-exhort.webp",
+        "w": 354,
+        "h": 444
+      },
+      "offer": {
+        "src": "figures/lehi-offer.webp",
+        "w": 274,
+        "h": 467
+      },
+      "lead": {
+        "src": "figures/lehi-lead.webp",
+        "w": 344,
+        "h": 473
+      },
+      "tell": {
+        "src": "figures/lehi-tell.webp",
+        "w": 363,
+        "h": 443
       }
     },
     "sariah": {
@@ -259,6 +394,21 @@
         "src": "figures/sariah-carry-jar.webp",
         "w": 289,
         "h": 466
+      },
+      "walk": {
+        "src": "figures/sariah-walk.webp",
+        "w": 436,
+        "h": 640
+      },
+      "listen": {
+        "src": "figures/sariah-listen.webp",
+        "w": 359,
+        "h": 640
+      },
+      "plant": {
+        "src": "figures/sariah-plant.webp",
+        "w": 564,
+        "h": 630
       }
     },
     "angel-of-the-lord": {
@@ -317,6 +467,18 @@
         "w": 353,
         "h": 441
       }
+    },
+    "plates-of-nephi": {
+      "default": {
+        "src": "objects/plates-of-nephi-default.webp",
+        "w": 512,
+        "h": 463
+      },
+      "plates-open": {
+        "src": "objects/plates-of-nephi-plates-open.webp",
+        "w": 512,
+        "h": 366
+      }
     }
   },
   "scenery": {
@@ -324,6 +486,121 @@
       "src": "scenery/cave.webp",
       "w": 1024,
       "h": 570
+    },
+    "beast-cow": {
+      "src": "scenery/beast-cow.webp",
+      "w": 560,
+      "h": 398
+    },
+    "beast-ox": {
+      "src": "scenery/beast-ox.webp",
+      "w": 575,
+      "h": 422
+    },
+    "beast-ass": {
+      "src": "scenery/beast-ass.webp",
+      "w": 448,
+      "h": 414
+    },
+    "beast-horse": {
+      "src": "scenery/beast-horse.webp",
+      "w": 589,
+      "h": 471
+    },
+    "beast-goat": {
+      "src": "scenery/beast-goat.webp",
+      "w": 408,
+      "h": 397
+    },
+    "beast-wild-goat": {
+      "src": "scenery/beast-wild-goat.webp",
+      "w": 480,
+      "h": 462
+    },
+    "camp-ground": {
+      "src": "scenery/camp-ground.webp",
+      "w": 1529,
+      "h": 927
+    },
+    "tent-lehi": {
+      "src": "scenery/tent-lehi.webp",
+      "w": 982,
+      "h": 484
+    },
+    "tent-family": {
+      "src": "scenery/tent-family.webp",
+      "w": 667,
+      "h": 415
+    },
+    "tent-small": {
+      "src": "scenery/tent-small.webp",
+      "w": 587,
+      "h": 379
+    },
+    "altar-of-stones": {
+      "src": "scenery/altar-of-stones.webp",
+      "w": 429,
+      "h": 409
+    },
+    "townsperson-1": {
+      "src": "scenery/townsperson-1.webp",
+      "w": 305,
+      "h": 447
+    },
+    "townsperson-2": {
+      "src": "scenery/townsperson-2.webp",
+      "w": 190,
+      "h": 445
+    },
+    "townsperson-3": {
+      "src": "scenery/townsperson-3.webp",
+      "w": 253,
+      "h": 448
+    },
+    "townsperson-4": {
+      "src": "scenery/townsperson-4.webp",
+      "w": 308,
+      "h": 464
+    },
+    "townsperson-5": {
+      "src": "scenery/townsperson-5.webp",
+      "w": 271,
+      "h": 445
+    },
+    "townsperson-6": {
+      "src": "scenery/townsperson-6.webp",
+      "w": 308,
+      "h": 462
+    },
+    "forge": {
+      "src": "scenery/forge.webp",
+      "w": 544,
+      "h": 448
+    },
+    "ore-gold": {
+      "src": "scenery/ore-gold.webp",
+      "w": 526,
+      "h": 440
+    },
+    "ore-copper": {
+      "src": "scenery/ore-copper.webp",
+      "w": 526,
+      "h": 445
+    },
+    "timber-stack": {
+      "src": "scenery/timber-stack.webp",
+      "w": 520,
+      "h": 393
+    },
+    "field-sprouts": {
+      "src": "scenery/field-sprouts.webp",
+      "w": 560,
+      "h": 411
+    },
+    "tree-fruit": {
+      "src": "scenery/tree-fruit.webp",
+      "w": 489,
+      "h": 453
     }
   }
 }

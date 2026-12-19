@@ -36,7 +36,7 @@ beats:
     lighting: day
     camera: { at: [40, -40], distance: 360, tilt: 60 }
     elements:
-      - { id: lehi, type: cutout, character: lehi, pose: offer, offset: [118, -52] }
+      - { id: lehi, type: cutout, character: lehi, pose: offer, offset: [100, -42] }
       - { id: sariah, type: cutout, character: sariah, pose: pray, offset: [80, -62] }
       - { id: nephi, type: cutout, character: nephi, pose: pray, offset: [150, -78] }
       - { id: sam, type: cutout, character: sam, pose: clasped, offset: [48, -70] }

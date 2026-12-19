@@ -5,7 +5,118 @@ era: lehi-nephi
 year: -589
 approx: true
 stage: land-of-first-inheritance
-cast: [ nephi, lehi ]
+tier: diorama
+cast: [ nephi, lehi, sariah, sam, laman, lemuel ]
 props: [ plates-of-nephi ]
 summary: The family lands, plants their seeds, and finds beasts of every kind and ore of gold, silver and copper. Nephi makes plates for his record and teaches from Isaiah that the God of Israel, the Holy One, will gather His people and redeem all who will come unto Him.
 refs: [ 1ne.18.23-25, 1ne.19, 1ne.20, 1ne.21, 1ne.22 ]
+# Four beats (milestone 3): the landing, looking west past the family to the ship on the west sea; the seeds and
+# the forest edge, looking east; Nephi's plates; and Nephi's witness of the God of Israel, who yields Himself as
+# a man to be lifted up. The ship stays at the shore through every beat.
+elements:
+  - id: ship
+    type: kit
+    piece: ship
+    scale: 2.5
+    offset: [-530, -40]
+    rotation: 90
+    hotspot:
+      title: Nephi's ship
+      text: Nephi guides the ship toward the promised land, and after many days on the sea they arrive.
+      refs: [ 1ne.18.22-23 ]
+beats:
+  - id: the-promised-land
+    title: The promised land
+    text: After sailing for many days the family arrives at the promised land. They go forth upon the land, pitch their tents, and call it the promised land.
+    refs: [ 1ne.18.22-23 ]
+    caption: "\"we did arrive at the promised land; and we went forth upon the land, and did pitch our tents\" (1 Ne 18:23)"
+    lighting: day
+    camera: { at: [-430, -60], distance: 420, tilt: 40, heading: 270 }
+    elements:
+      - { id: lehi, type: cutout, character: lehi, pose: offer, offset: [-400, 0] }
+      - { id: sariah, type: cutout, character: sariah, pose: rejoice, offset: [-385, 28] }
+      - { id: nephi, type: cutout, character: nephi, pose: stand, offset: [-415, 44] }
+      - { id: sam, type: cutout, character: sam, pose: rejoice, offset: [-372, 62] }
+      - { id: laman, type: cutout, character: laman, pose: walk, offset: [-350, -40] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: walk, offset: [-328, -66] }
+  - id: seeds-and-beasts
+    title: Seeds, beasts and ore
+    text: They till the earth and put into it all the seeds they brought from the land of Jerusalem, and the seeds grow exceedingly. In the forests they find beasts of every kind, both the cow and the ox, the ass and the horse, the goat and the wild goat, and all manner of ore, of gold, of silver and of copper.
+    refs: [ 1ne.18.24-25 ]
+    caption: "\"we did put all our seeds into the earth, which we had brought from the land of Jerusalem\" (1 Ne 18:24)"
+    lighting: day
+    camera: { at: [170, -30], distance: 480, tilt: 52, heading: 90 }
+    elements:
+      - id: field
+        type: scenery
+        art: field-sprouts
+        width: 28
+        offset: [130, -90]
+        rotation: 90
+        hotspot:
+          title: The seeds from Jerusalem
+          text: The family puts all the seeds they brought from the land of Jerusalem into the earth, and they grow exceedingly; they are blessed in abundance.
+          refs: [ 1ne.18.24 ]
+      - { id: sariah, type: cutout, character: sariah, pose: plant, offset: [80, -130] }
+      - { id: sam, type: cutout, character: sam, pose: plant, offset: [70, -60] }
+      - { id: laman, type: cutout, character: laman, pose: plant, offset: [96, -20] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: plant, offset: [100, -170] }
+      - id: beast-ox
+        type: scenery
+        art: beast-ox
+        width: 11
+        offset: [330, -10]
+        rotation: 90
+        hotspot:
+          title: Beasts in the forests
+          text: The family finds beasts of every kind in the forests, the cow and the ox, the ass and the horse, the goat and the wild goat, for the use of men.
+          refs: [ 1ne.18.25 ]
+      - { id: beast-cow, type: scenery, art: beast-cow, width: 10, offset: [310, 70], rotation: 90 }
+      - { id: beast-ass, type: scenery, art: beast-ass, width: 7, offset: [300, -90], rotation: 90 }
+      - { id: beast-horse, type: scenery, art: beast-horse, width: 10, offset: [345, -160], rotation: 90 }
+      - { id: beast-goat, type: scenery, art: beast-goat, width: 5, offset: [290, -220], rotation: 90 }
+      - { id: beast-wild-goat, type: scenery, art: beast-wild-goat, width: 6, offset: [330, -280], rotation: 90 }
+      - id: ore-gold
+        type: scenery
+        art: ore-gold
+        width: 20
+        offset: [270, 160]
+        rotation: 90
+        hotspot:
+          title: All manner of ore
+          text: Ore of gold, of silver and of copper. Nephi later makes plates of ore for his record.
+          refs: [ 1ne.18.25, 1ne.19.1 ]
+      - { id: ore-copper, type: scenery, art: ore-copper, width: 20, offset: [250, -340], rotation: 90 }
+  - id: plates-of-ore
+    title: The plates of Nephi
+    text: The Lord commands Nephi, and he makes plates of ore to engrave the record of his people, his father's record, their journeyings in the wilderness, and the prophecies; and he writes nothing on them but what he thinks is sacred.
+    refs: [ 1ne.19.1-6 ]
+    caption: "\"I did make plates of ore that I might engraven upon them the record of my people\" (1 Ne 19:1)"
+    lighting: day
+    camera: { at: [-40, 50], distance: 280, tilt: 58 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: engrave, offset: [10, 60] }
+      - id: plates-of-nephi
+        type: object
+        object: plates-of-nephi
+        variant: plates-open
+        offset: [40, 52]
+        hotspot:
+          title: The plates of Nephi
+          text: Plates of ore that Nephi makes by commandment, for the record of his father, their journeyings, and the prophecies, kept for the instruction of his people.
+          refs: [ 1ne.19.1-6 ]
+  - id: he-cometh
+    title: The God of Israel will come
+    text: Nephi writes the words of the angel. Six hundred years from the time Lehi left Jerusalem the God of Israel comes. The world judges Him a thing of naught; they scourge and smite Him, and He suffers it, because of His loving kindness and His long-suffering toward the children of men. He yields Himself as a man to be lifted up and crucified. Nephi reads Isaiah to his brothers, that they might believe in the Lord their Redeemer.
+    refs: [ 1ne.19.7-10, 1ne.19.22-24 ]
+    caption: "\"the God of Jacob, yieldeth himself... as a man, into the hands of wicked men, to be lifted up\" (1 Ne 19:10)"
+    lighting: dusk
+    camera: { at: [-40, 50], distance: 390, tilt: 56 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: speak, offset: [-80, 66] }
+      - { id: plates-of-nephi, type: object, object: plates-of-nephi, offset: [-100, 56] }
+      - { id: lehi, type: cutout, character: lehi, pose: stand, offset: [-30, 44] }
+      - { id: sariah, type: cutout, character: sariah, pose: listen, offset: [0, 58] }
+      - { id: sam, type: cutout, character: sam, pose: listen, offset: [30, 42] }
+      - { id: laman, type: cutout, character: laman, pose: arms-crossed, offset: [60, 62] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: listen, offset: [88, 46] }

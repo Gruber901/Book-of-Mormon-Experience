@@ -73,7 +73,7 @@ elements:
     offset: [20, 150]
 ```
 
-Other element types: `crowd` (`people`, `count`, `spread`, `label`) for armies and multitudes, `portal` (`portal: <id>`) for a vision frame, and `scenery` (`art: cave`, `width` in metres) for a painted set-piece that faces its `rotation`; add `lie: true` for a painted ground mat. Without its painting, a scenery element shows the kit piece named by its art's first part (`tent-lehi` shows a `tent`), so a scene can be laid out before its art arrives. A figure's name shows when hovered or clicked, so standees can stand close without their tags colliding. Any element can take `range: { from, to }` (only shown in those years), `states: [...]` (only in those stage appearances) and `scale`.
+Other element types: `crowd` (`people`, `count`, `spread`, `label`) for armies and multitudes (16 or fewer with a `pose`, or `art: townsperson` for the painted one-off people, stand as standees, as in N1's mocking crowd), `portal` (`portal: <id>`) for a vision frame, and `scenery` (`art: cave`, `width` in metres) for a painted set-piece that faces its `rotation`; add `lie: true` for a painted ground mat. Without its painting, a scenery element shows the kit piece named by its art's first part (`tent-lehi` shows a `tent`), so a scene can be laid out before its art arrives. A figure's name shows when hovered or clicked, so standees can stand close without their tags colliding. Kit elements take a `variant` the piece understands (`beast`: `cow`, `ox`, `ass`, `horse`, `goat`, `wild-goat`; `ore`: `gold`, `copper`). Pieces added for 1 Nephi: `house-open` (a house cut away to show a bed), `bed`, `stream` (about 40 m of river; chain them with small rotations to bend it), `sea` (30 m of shore, water to the piece's south; rotate it so the water faces out, about `scale: 3.6`), `forge`, `ore`, `timber`, `field`, `beast`, `ship-frame`, `ship` and `tree-fruit`; most have paintings too (`art-src/sheets.yaml`, batch 3). Any element can take `range: { from, to }` (only shown in those years), `states: [...]` (only in those stage appearances) and `scale`.
 
 **Depiction rules** (style bible): Christ is a clearly human figure in white with no facial detail, radiating light. Angels are figures in white with a simple, kind face, a soft glow and no wings. **Violence is implied, not shown**: banners, armies facing each other, smoke, ruins and aftermath; never blood, wounds or killing blows.
 
@@ -85,6 +85,8 @@ Most dioramas play as 2–4 **beats**: small scenes that Next and Play step thro
 - Give each beat a short `title`, one or two sentences of `text`, its `refs`, and a `caption`: a quotation (checked word for word) with its reference. The caption shows as a storybook strip over the scene.
 - Optional per beat: `lighting` (night falls in N3's third beat), `camera` (`at` is an `[east, north]` offset; `distance`, `tilt`, `heading`), and `stage` to play on another stage: the camera flies there and the step doesn't change.
 - A teaching's banner shows over its speaker in the first beat only.
+- **Turn the camera to face the subject.** `heading: 180` looks south (N9 looks out to the sea), `270` looks west. The info panel covers the screen's left third, so set `at` 30–60 m to the screen's left of the subject: west of it at heading 0, east at 180, south at 270.
+- **Painted figures face one way.** A pointing or gesturing painting points to the screen's right or left as drawn, so place the person it points at on that side (N9's brothers mock from Nephi's left).
 
 ```yaml
 beats:
@@ -103,7 +105,7 @@ beats:
 **Poses** come from `src/data/poses.ts` and match the painted pose sheets (`art-src/sheets.yaml` lists each character's). The content build warns when a character has paintings but not the pose you asked for. Open a beat directly with `/?step=<moment-id>&beat=<n>` (1-based).
 
 ## Ask for painted art
-People, key objects and set-pieces are painted by the user (Nano Banana) from prompt files Claude writes:
+People, key objects and set-pieces are painted by the user (ChatGPT; Nano Banana before 2026-12-17) from prompt files Claude writes:
 1. Write `docs/art/prompts-batch-<n>.md` for the next scenes only, following batch 1: the shared style block (flat #00FF00 background, white sticker border, no base, no text), one pose sheet per character, the poses in a fixed order.
 2. Add each image to `art-src/sheets.yaml` with its cells in that order.
 3. When the images are in `art-src/incoming/`, look at every one before using it, rename them to the sheet names, and run `npx tsx tools/cut-art.ts`. It writes `public/art/` and the manifest, and moves the originals to `art-src/originals/`.

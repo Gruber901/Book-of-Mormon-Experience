@@ -29,7 +29,7 @@ export const POSES = {
   clasped: { code: 'clasped' },
   raised: { code: 'raised' },
   // Moving.
-  walk: { code: 'stand', alt: ['carry'] },
+  walk: { code: 'stand', alt: ['carry', 'carry-tools'] },
   follow: { code: 'clasped' },
   flee: { code: 'raised' },
   creep: { code: 'clasped' },
@@ -46,7 +46,7 @@ export const POSES = {
   angry: { code: 'raised' },
   greedy: { code: 'open-arms' },
   astonished: { code: 'raised' },
-  listen: { code: 'clasped', alt: ['murmur', 'clasped'] },
+  listen: { code: 'clasped', alt: ['murmur', 'clasped', 'ponder'] },
   rejoice: { code: 'open-arms' },
   mourn: { code: 'clasped' },
   oath: { code: 'raised' },

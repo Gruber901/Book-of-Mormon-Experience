@@ -13,3 +13,32 @@ states:
   - range: { from: -587, to: 30 }
     appearance: village
     note: Lamanite settlement
+# The landing (1 Ne 18:23-25): the west seashore, with the sea along the stage's west side; tents back from the
+# beach and the forest edge to the east, where the beasts are found. The location sits just inside the drawn
+# coast, so `sea` pieces (430 m drawn at scale 3.6, water to their outer side) curve round the pad's west edge.
+elements:
+  - { id: sea-nw, type: kit, piece: sea, scale: 3.6, offset: [-400, 300], rotation: 130 }
+  - { id: sea-w, type: kit, piece: sea, scale: 3.6, offset: [-490, 0], rotation: 90 }
+  - { id: sea-sw, type: kit, piece: sea, scale: 3.6, offset: [-400, -300], rotation: 50 }
+  - id: tent-of-lehi-landing
+    type: scenery
+    art: tent-lehi
+    width: 34
+    scale: 4.2
+    offset: [60, 170]
+    states: [ tents ]
+    hotspot:
+      title: The first tents in the promised land
+      text: After many days on the sea the family arrives, goes forth upon the land, pitches its tents, and calls it the promised land.
+      refs: [ 1ne.18.23 ]
+  - { id: tent-landing-2, type: scenery, art: tent-family, width: 30, scale: 3.8, offset: [-130, 190], rotation: -12, states: [ tents ] }
+  - { id: tent-landing-3, type: scenery, art: tent-small, width: 27, scale: 3.6, offset: [240, 130], rotation: 14, states: [ tents ] }
+  - { id: forest-1, type: kit, piece: tree, offset: [380, 260], scale: 2.2 }
+  - { id: forest-2, type: kit, piece: tree, offset: [430, 120], scale: 2.6 }
+  - { id: forest-3, type: kit, piece: tree, offset: [400, -30], scale: 2.3 }
+  - { id: forest-4, type: kit, piece: tree, offset: [450, -170], scale: 2.5 }
+  - { id: forest-5, type: kit, piece: tree, offset: [370, -300], scale: 2.2 }
+  - { id: forest-6, type: kit, piece: tree, offset: [300, 360], scale: 2 }
+  - { id: forest-7, type: kit, piece: tree, offset: [500, 20], scale: 2.4 }
+  - { id: palm-landing-1, type: kit, piece: palm, offset: [-300, 260] }
+  - { id: palm-landing-2, type: kit, piece: palm, offset: [-330, -220] }

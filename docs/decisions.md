@@ -141,3 +141,16 @@ User feedback on the Valley of Lemuel: the land was nearly two colours, its slop
 - **Biome edges are blended** across the biome map's pixels on fine tiles, so map pixels no longer show as pale rectangles.
 - **Coasts slope up from the sea.** `reliefToKm` is now continuous through the shore: the land's 0.5 km base and the sea's first 1 km drop ease in over the last fraction of a map pixel. Before, every coast was a wall, drawn as a row of saw-teeth. Beach sand fades out up the slope and applies at every tile size, so neighbouring tiles agree.
 - **Stage pads blend over 2.4 radii** (was 1.6), so the ground eases down to a scene instead of stepping.
+
+## Phase 2, milestone 3: N1, N2, N5, N9, N11 (2026-12-19)
+- **The camp lives on the stage**, not in N3's last beat: the ground mat, the tents, the altar and the river belong to `valley-of-lemuel`, so every moment there (N2, N3, N5, N6) shares one camp.
+- **The river runs through the painted mat.** Batch 2's ground mat paints a stream across its north side; rather than hide it, the code river comes in from the west, the mat's own stream carries it past the tents, and kit `stream` pieces take it south from the mat's east edge toward the Red Sea (1 Ne 2:8–9).
+- **The altar stands about waist high** (painting 6 m wide beside 7 m figures). At 12 m it stood over Lehi.
+- **The ship's stem and stern curl**, because it was built "not after the manner of men" (1 Ne 18:2); the frame curls the same way, so beat 3 of N9 reads as the same ship unfinished.
+- **Small crowds are standees**: 16 or fewer with a `pose` or painted `art` stand as people (N1's mocking crowd uses the six painted townspeople), larger ones stay pawns.
+- **A lying pose with no painting falls to the code-painted figure**, not the standing painting, since a standing figure can't lie on a bed.
+- **Missing poses borrow a near painting through `alt`**: Nephi's `walk` shows his walking-with-a-sack painting (`carry-tools`), and his `listen` shows `ponder`, until he has his own.
+- **The land of first inheritance moved to the drawn shore** (lon −93.05 → −93.42, still 3.2°N). The old point lay about 25 km inland of the drawn coast, but on landing the family "did pitch our tents" (1 Ne 18:23), in "the place of their fathers’ first inheritance, and thus bordering along by the seashore" (Alma 22:28). The geojson coast there is near −93.3 to −93.5, so the point now matches both.
+- **Sea at a stage is drawn with `sea` kit pieces.** A level pad never quite meets the globe's sea, so three `sea` pieces curve round the pad's sea side (south at Bountiful, west at the landing), their water running past the pad's edge.
+- **Beats that face the sea turn the camera** (`heading: 180` at Bountiful, `270` at the landing) so the sea and the ship lie beyond the family instead of behind the camera.
+- **N11's Christ beat stays plain**: Nephi reads and testifies to his family at dusk, with the caption from 1 Ne 19:10 ("yieldeth himself... as a man, into the hands of wicked men, to be lifted up"). The text names the scourging and the cross; the scene shows none of it.

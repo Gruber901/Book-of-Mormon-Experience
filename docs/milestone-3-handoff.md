@@ -1,5 +1,7 @@
 # Handoff: milestone 3 (N1, N2, N5, N9, N11)
 
+_Carried out on 2026-12-19 (see status.md); kept for its notes and gotchas._
+
 _Written 2026-12-19 at the end of a session, for the next one. Read with [phase-2-session.md](phase-2-session.md) (milestone 3) and [status.md](status.md)._
 
 ## Where it stands

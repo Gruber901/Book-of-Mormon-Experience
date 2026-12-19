@@ -1,6 +1,6 @@
 # Status and next steps
 
-_Last updated 2026-12-19, during Phase 2 (milestone 3 in progress; **next session: start with [milestone-3-handoff.md](milestone-3-handoff.md)**). Read this first when starting a session, and update it when you finish._
+_Last updated 2026-12-19, during Phase 2 (milestone 3 built; waiting for the user's test on their second laptop). Read this first when starting a session, and update it when you finish._
 
 ## Documents
 - [../CLAUDE.md](../CLAUDE.md): the project's purpose, which every scene, summary and design choice should serve. Commands and conventions.
@@ -71,25 +71,12 @@ The plan was settled in an interview with the user on 2026-12-17. The full brief
 - **The painted land** (2026-12-17, from user feedback at the Valley of Lemuel; awaiting the user's look): trails painted onto the ground, smooth-lit slopes with warm light and cool shadow, colour drift, darker hollows, blended biome edges, coasts that slope up from the sea, and wider pad blends. See decisions.md, "The painted land". **Images are now generated with ChatGPT**, not Nano Banana.
   - Still rough: the sea's shallow band shows a rectangular edge near the Gulf of Aqaba (the detail map's box), and the three trails between Jerusalem and the valley run side by side.
 - **Next, after approval:** milestone 3 (N1, N2, N5, N9, N11).
-- **Milestone 3 is in progress** (committed in `75679f8`; handoff in [milestone-3-handoff.md](milestone-3-handoff.md)). Batch 2 and batch 3 art have arrived in `art-src/incoming/` and are not cut yet. Done so far:
-  - N1, N2 and N5 authored as dioramas, the Valley of Lemuel stage extended, and an N3 touch-up.
-  - New kit pieces: `house-open`, `stream`, `sea`, `forge`, `ore`, `timber`, `field`, `beast`, `ship-frame`, `tree-fruit` and `bed`. Kit elements take a `variant`.
-  - Batch 3 poses, each with `alt` fallbacks to batch 1 paintings. Crowds take a `pose` and painted one-off `art`.
-  - The batch 3 sheets in `art-src/sheets.yaml`, and the prompts in `docs/art/prompts-batch-3.md`. The art has arrived but is not cut yet.
-  - Still to do: N9 and N11, then run `npm test` and commit. The painted land is still awaiting the user's look.
-
-## Backlog, by phase
-- **Phase 3, 2 Nephi – Omni**: the Nephi/Laman split and the city of Nephi with its temple; the people tints splitting at S2; the Mulekites and Zarahemla; Mosiah I's migration; Coriantumr found. Key verses for these teachings.
-- **Phase 4, Mosiah**: Zeniff and Noah, Abinadi, the waters of Mormon, Limhi's escape, Alma's people in Helam; King Benjamin's address with its full teaching card.
-- **Phase 5, Alma**: Amlici; the missionary journeys; the war chapters with instanced armies (crowd cutouts), Moroni's fortifications (earthworks, palisades, towers), the Title of Liberty, Helaman's 2,000; Alma 32–34 teachings.
-- **Phase 6, Helaman – 3 Nephi**: the Gadianton robbers; the great destruction as ruin and sunk states; the three days of darkness wired to C2; the visit of Christ at Bountiful (C5a–C7c) with the depiction rule, the glory lighting and the chapter titles.
-- **Phase 7, 4 Nephi – Moroni and Ether**: the Era of Peace and the tints merging (4 Ne 1:17) and splitting again; the final wars at Cumorah; Moroni alone; the Jaredite history (the tower, the barges, the kingdoms, Ramah); **the coda**: drive the X1 morph from the coda's steps and fly to the hill in New York. **Before coda work, ask the user for a public-domain Joseph Smith history file. Don't fetch one.**
-- **Phase 8, polish**: search; deep links (the URL parameters exist, add `?step=` sharing to the UI); accessibility and keyboard navigation beyond the scrubber and tour; mobile and touch (pinch zoom exists, the panel needs a mobile layout); a "Teachings" library with progress; the home-screen shortcut "Jump to the visit of Christ".
-
-## Reminders
-- Before coda work (X1–X3), ask the user for a public-domain Joseph Smith history file. Don't fetch one.
-- Depicting Christ: a clearly human figure in white with no facial detail, radiating light.
-- Violence is implied, not shown.
-- Never author from memory: read the verses. The build checks quotations, not paraphrases.
-- The 2013 PDF is copyrighted and gitignored; keep it out of the app.
-- Don't run `playwright install`; the tests use the installed Chrome or Edge.
+- **Milestone 3 is built and awaiting the user's test on their second laptop** (2026-12-19). [milestone-3-handoff.md](milestone-3-handoff.md) has been carried out:
+  - **Batch 2 and 3 art is cut and in the game**: the painted tents, altar and ground mat; Lehi, Nephi, Laman, Lemuel, Sam and Sariah's new poses; six townspeople; six beasts; the forge, ore, timber, field and fruit tree; Nephi's plates.
+  - **The camp**: the altar shrunk to waist height, and the river now runs through the mat's own painted stream (in from the west, out the east edge, south to the Red Sea).
+  - **N1, N2, N3 and N5** retaken with the art; all read well.
+  - **N9 (Bountiful)**: four beats, the seashore, the forge and the mocking, "I am thy brother" before the ship's frame, and the finished ship at the water. The sea runs along the stage's south side as `sea` pieces.
+  - **N11 (the promised land)**: four beats, the landing with the ship on the west sea, the seeds with the beasts and ore at the forest edge, Nephi's plates, and his witness that the God of Israel "yieldeth himself... as a man" (1 Ne 19:10). The location moved to the drawn west shore (decisions.md).
+  - New e2e tests for N1's and N5's frames; new reference shots for N1, N2, N5, N9 and N11. `npm test`, `tsc -b`, `vite build` and all 7 Playwright tests pass.
+  - **Still to do:** the user's test on the second laptop, then their approval. Nephi has no own `walk` or `listen` painting (they borrow `carry-tools` and `ponder`). The pad at Bountiful shows a thin sandy band between the `sea` pieces and the globe's sea in wide views.
+- **Next, after approval:** milestone 4, the Tree of Life portal (see [phase-2-session.md](phase-2-session.md)).

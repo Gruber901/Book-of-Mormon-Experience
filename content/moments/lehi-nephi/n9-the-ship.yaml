@@ -6,7 +6,95 @@ year: -592
 approx: true
 textDate: eight years in the wilderness
 stage: old-world-bountiful
-cast: [ nephi, laman, lemuel ]
+tier: diorama
+cast: [ nephi, laman, lemuel, lehi, sariah, sam, zoram ]
 props: [ nephis-ship ]
 summary: After eight years in the wilderness the family reaches a land they call Bountiful by the sea. The Lord shows Nephi how to build a ship; when his brothers mock and seek to throw him into the sea, the Lord shakes them through Nephi, and together they finish a ship of exceeding fine workmanship.
 refs: [ 1ne.17, 1ne.18.1-4 ]
+# Four beats (milestone 3): the seashore, the forge and the mocking, the Lord shaking the brothers before the
+# ship's frame, and the finished ship. Beats 1 and 4 look south over the beach to the sea (heading 180, so the
+# camera's `at` sits east of the subject to clear the info panel); beats 2 and 3 look north to the work.
+beats:
+  - id: the-seashore
+    title: By the seashore
+    text: After eight years in the wilderness, where the Lord nourished and strengthened them, the family comes to a land of much fruit and wild honey. They call it Bountiful, and the sea Irreantum, many waters. They pitch their tents by the seashore and rejoice exceedingly.
+    refs: [ 1ne.17.1-6 ]
+    caption: "\"we were exceedingly rejoiced when we came to the seashore\" (1 Ne 17:6)"
+    lighting: day
+    camera: { at: [50, -330], distance: 380, tilt: 50, heading: 180 }
+    elements:
+      - { id: lehi, type: cutout, character: lehi, pose: rejoice, offset: [-30, -350] }
+      - { id: sariah, type: cutout, character: sariah, pose: rejoice, offset: [-2, -338] }
+      - { id: nephi, type: cutout, character: nephi, pose: stretch-hand, offset: [32, -362] }
+      - { id: sam, type: cutout, character: sam, pose: rejoice, offset: [60, -340] }
+      - { id: laman, type: cutout, character: laman, pose: walk, offset: [-72, -310] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: walk, offset: [-100, -296] }
+      - { id: zoram, type: cutout, character: zoram, pose: carry, offset: [94, -312] }
+  - id: our-brother-is-a-fool
+    title: The forge, and the mocking
+    text: The Lord commands Nephi to build a ship after the manner He will show him. Nephi makes a bellows and tools, and exhorts his brothers to faithfulness and diligence. When they see he is about to build a ship, Laman and Lemuel murmur and will not labor, and they rejoice over him when he is sorrowful.
+    refs: [ 1ne.17.7-19 ]
+    caption: "\"Our brother is a fool, for he thinketh that he can build a ship\" (1 Ne 17:17)"
+    lighting: day
+    camera: { at: [-230, -90], distance: 320, tilt: 58 }
+    elements:
+      - id: forge
+        type: scenery
+        art: forge
+        width: 11
+        offset: [-150, -60]
+        hotspot:
+          title: The bellows and the forge
+          text: The Lord tells Nephi where to find ore. He makes a bellows of the skins of beasts, smites two stones together to make fire, and makes tools of the ore he melts out of the rock.
+          refs: [ 1ne.17.9-16 ]
+      - { id: ore-outcrop, type: scenery, art: ore-copper, width: 22, offset: [-290, 10] }
+      - { id: timber, type: scenery, art: timber-stack, width: 13, offset: [150, -70] }
+      - { id: nephi, type: cutout, character: nephi, pose: smith, offset: [-120, -82] }
+      - { id: laman, type: cutout, character: laman, pose: mock, offset: [-235, -100] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: mock, offset: [-268, -82] }
+  - id: the-lord-did-shake-them
+    title: "\"I am thy brother\""
+    text: Nephi reminds his brothers how the Lord led Israel out of Egypt, and that they were past feeling. Angry, they would throw him into the sea, but he is filled with the power of God. At the Lord's word he stretches forth his hand and the Lord shakes them. They fall down to worship him, and he will not let them.
+    refs: [ 1ne.17.20-55 ]
+    caption: "\"I am thy brother, yea, even thy younger brother; wherefore, worship the Lord thy God\" (1 Ne 17:55)"
+    lighting: day
+    camera: { at: [-40, -220], distance: 380, tilt: 55 }
+    elements:
+      - id: forge
+        type: scenery
+        art: forge
+        width: 11
+        offset: [-150, -60]
+        hotspot:
+          title: The bellows and the forge
+          text: The Lord tells Nephi where to find ore. He makes a bellows of the skins of beasts, smites two stones together to make fire, and makes tools of the ore he melts out of the rock.
+          refs: [ 1ne.17.9-16 ]
+      - { id: ore-outcrop, type: scenery, art: ore-copper, width: 22, offset: [-290, 10] }
+      - { id: timber, type: scenery, art: timber-stack, width: 13, offset: [150, -70] }
+      - { id: ship-frame, type: kit, piece: ship-frame, scale: 2.2, offset: [20, -120] }
+      - { id: nephi, type: cutout, character: nephi, pose: stretch-hand, offset: [70, -232] }
+      - { id: laman, type: cutout, character: laman, pose: shaken, offset: [0, -246] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: shaken, offset: [-34, -232] }
+  - id: exceedingly-fine
+    title: The ship is finished
+    text: The brothers worship the Lord and work the timbers with Nephi, not after the manner of men but after the manner the Lord shows him; Nephi goes into the mount oft to pray. When the ship is finished they see that it is good, and humble themselves again before the Lord.
+    refs: [ 1ne.18.1-4 ]
+    caption: "\"the workmanship thereof was exceedingly fine\" (1 Ne 18:4)"
+    lighting: dusk
+    camera: { at: [60, -400], distance: 400, tilt: 48, heading: 180 }
+    elements:
+      - { id: timber, type: scenery, art: timber-stack, width: 13, offset: [150, -250] }
+      - id: ship
+        type: kit
+        piece: ship
+        scale: 2.5
+        offset: [-20, -500]
+        hotspot:
+          title: Nephi's ship
+          text: Built not after the manner of men, but after the manner which the Lord showed Nephi from time to time.
+          refs: [ 1ne.18.1-4 ]
+      - { id: nephi, type: cutout, character: nephi, pose: stand, offset: [0, -370] }
+      - { id: lehi, type: cutout, character: lehi, pose: rejoice, offset: [70, -352] }
+      - { id: sam, type: cutout, character: sam, pose: rejoice, offset: [36, -362] }
+      - { id: laman, type: cutout, character: laman, pose: humble, offset: [-40, -378] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: humble, offset: [-70, -364] }

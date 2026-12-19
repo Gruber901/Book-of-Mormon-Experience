@@ -11,9 +11,10 @@ states:
     note: Lehi's camp by the river Laman
     refs: [ 1ne.2.15 ]
 # The camp (1 Ne 2:6-7, 15): Lehi's tent and the family's tents, the altar of stones, and the river Laman on
-# the east, running south toward the Red Sea (2:8). Painted set-pieces (docs/art/prompts-batch-2.md); until
-# they arrive, the code-built tents and altar. Tents are sized so the figures could walk in under the front
-# edge: figures stand 28 m (7 m drawn at 4x), so the kit tent is scaled about 4x again.
+# the east, running south toward the Red Sea (2:8). Painted set-pieces (docs/art/prompts-batch-2.md). Tents are
+# sized so the figures could walk in under the front edge; the altar stands about waist high. The river comes in
+# from the west, crosses the camp's north side as the mat's own painted stream, and leaves its east edge to run
+# south as kit `stream` pieces.
 elements:
   - { id: camp-ground, type: scenery, art: camp-ground, lie: true, width: 125, offset: [-10, 40] }
   - id: tent-of-lehi
@@ -31,7 +32,7 @@ elements:
   - id: altar-of-stones
     type: scenery
     art: altar-of-stones
-    width: 12
+    width: 6
     scale: 2
     offset: [125, -12]
     hotspot:
@@ -49,13 +50,14 @@ elements:
   - { id: river-9, type: kit, piece: stream, offset: [251, -20], rotation: 11 }
   - { id: river-10, type: kit, piece: stream, offset: [259, 20], rotation: 11 }
   - { id: river-11, type: kit, piece: stream, offset: [267, 60], rotation: 10 }
-  - { id: river-12, type: kit, piece: stream, offset: [273, 100], rotation: 9 }
-  - { id: river-13, type: kit, piece: stream, offset: [279, 140], rotation: 6 }
-  - { id: river-14, type: kit, piece: stream, offset: [282, 180], rotation: 3 }
-  - { id: river-15, type: kit, piece: stream, offset: [283, 220], rotation: 0 }
-  - { id: river-16, type: kit, piece: stream, offset: [282, 260], rotation: -3 }
-  - { id: river-17, type: kit, piece: stream, offset: [279, 300], rotation: -6 }
-  - { id: river-18, type: kit, piece: stream, offset: [273, 340], rotation: -9 }
+  - { id: river-12, type: kit, piece: stream, offset: [252, 90], rotation: -50 }
+  # Upstream: the mat's own painted stream carries the river across the camp's north side; these pieces feed
+  # it from the west, where it leaves the mat's west edge.
+  - { id: river-up-1, type: kit, piece: stream, offset: [-270, 114], rotation: 88 }
+  - { id: river-up-2, type: kit, piece: stream, offset: [-324, 116], rotation: 82 }
+  - { id: river-up-3, type: kit, piece: stream, offset: [-362, 124], rotation: 76 }
+  - { id: river-up-4, type: kit, piece: stream, offset: [-399, 136], rotation: 70 }
+  - { id: river-up-5, type: kit, piece: stream, offset: [-435, 151], rotation: 64 }
   - { id: palm-river-1, type: kit, piece: palm, offset: [300, -150] }
   - { id: palm-river-2, type: kit, piece: palm, offset: [215, 60] }
   - { id: palm-river-3, type: kit, piece: palm, offset: [305, 190] }

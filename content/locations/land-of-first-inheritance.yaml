@@ -2,7 +2,7 @@
 id: land-of-first-inheritance
 name: Land of First Inheritance
 kind: coast
-position: { lat: 3.2, lon: -93.05 }
+position: { lat: 3.2, lon: -93.42 }
 region: land-of-nephi
 labelRank: 2
 interpreted: true
