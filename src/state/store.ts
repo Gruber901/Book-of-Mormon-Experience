@@ -9,7 +9,18 @@ export type Mode = 'tour' | 'explore' | 'portal';
 export type Order = 'reading' | 'chronological';
 
 /** Where the camera should go: a point, a distance from the surface (km), tilt and heading (degrees). */
-export type CameraTarget = { at: LatLon; distanceKm: number; tilt?: number; heading?: number; instant?: boolean };
+export type CameraTarget = {
+  at: LatLon;
+  distanceKm: number;
+  tilt?: number;
+  heading?: number;
+  instant?: boolean;
+  /** Travel along this stretch of a journey on the way (src/state/travel.ts); `holdTime` is the story time once there. */
+  route?: { points: LatLon[]; times: number[]; holdTime: number };
+};
+
+/** Story time while the camera travels a journey: it overrides the step's time for drawing journeys. */
+export type Travel = { time: number; moving: boolean } | null;
 
 export type Selection = { kind: 'step' | 'teaching' | 'location' | 'stage' | 'hotspot'; id: string; title?: string; text?: string; refs?: string[] } | null;
 
@@ -39,6 +50,7 @@ type State = {
   placementHit: PlacementHit;
   /** The stage currently open as a diorama. */
   openStage: string | null;
+  travel: Travel;
 
   setStep(id: string | null, year?: number, lighting?: MomentLighting, beat?: number): void;
   setBeat(beat: number, lighting?: MomentLighting): void;
@@ -54,6 +66,7 @@ type State = {
   setPlacement(on: boolean): void;
   setPlacementHit(hit: PlacementHit): void;
   setOpenStage(id: string | null): void;
+  setTravel(travel: Travel): void;
 };
 
 const savedQuality = (typeof localStorage !== 'undefined' && (localStorage.getItem('quality') as Quality | null)) || 'high';
@@ -74,8 +87,9 @@ export const useStore = create<State>((set) => ({
   placement: false,
   placementHit: null,
   openStage: null,
+  travel: null,
 
-  setStep: (stepId, year, lighting, beat = 0) => set((s) => ({ stepId, year: year ?? s.year, lighting, beat })),
+  setStep: (stepId, year, lighting, beat = 0) => set((s) => ({ stepId, year: year ?? s.year, lighting, beat, travel: null })),
   setBeat: (beat, lighting) => set({ beat, lighting }),
   setYear: (year) => set({ year }),
   setMode: (mode) => set({ mode }),
@@ -92,4 +106,5 @@ export const useStore = create<State>((set) => ({
   setPlacement: (placement) => set({ placement, placementHit: null }),
   setPlacementHit: (placementHit) => set({ placementHit }),
   setOpenStage: (openStage) => set({ openStage }),
+  setTravel: (travel) => set({ travel }),
 }));

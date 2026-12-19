@@ -33,7 +33,7 @@ Tested from 600 BC through the reading order. Not approved yet; fix these, then 
 - [x] `n11-the-promised-land` 2: the garden stands upright; lay it flat on the ground.
 
 **General**
-- [ ] Geographic transitions are too fast: the camera should travel along the drawn trail, so it reads as a journey.
+- [x] Geographic transitions are too fast: the camera should travel along the drawn trail, so it reads as a journey.
 - [x] Text: drop the paraphrased summaries. Almost all text should be the Book of Mormon's own words, with a few key verses in the side panel, and each step shows the chapters it covers (e.g. "1 Nephi 1:1–19" or "1 Nephi 1–3").
 
 Text done 2026-12-19 for N1, N2, N5, N9 and N11: each beat prints 1–3 key verses in full (chosen with the user), the step shows its chapters, and the paraphrase is gone; beat titles stay as headings (`docs/screenshots/panel-key-verses-*.png`). N3, the hotspots and the teaching cards still paraphrase.
