@@ -1,12 +1,12 @@
 # Session brief: the first build session (Phase 1 foundations)
 
-_Revised 2026-12-16. This is a one-time brief for the first build session: one long, autonomous Opus session. Later sessions work from [status.md](status.md) and the handoff docs this session writes._
+_Revised 2026-12-16. This is a one-time brief for the first build session: one long, autonomous Opus session. Later sessions work from [status.md](../status.md) and the handoff docs this session writes._
 
 ## How to start the session
 
 Paste this as the first message:
 
-> Read `CLAUDE.md`, `docs/first-build-session.md`, `docs/storyboard.md`, `docs/plan.md` and `docs/status.md`, in that order. Then carry out `docs/first-build-session.md` from milestone 1 to the end without stopping to ask, except for the items under "Ask before doing". Commit and push after each milestone.
+> Read `CLAUDE.md`, `docs/archive/first-build-session.md`, `docs/storyboard.md`, `docs/plan.md` and `docs/status.md`, in that order. Then carry out `docs/archive/first-build-session.md` from milestone 1 to the end without stopping to ask, except for the items under "Ask before doing". Commit and push after each milestone.
 
 ---
 
@@ -94,7 +94,7 @@ Also write `docs/geography.md`: the constraints and the refs that support each o
 
 ## Milestone 4: The globe and the art direction
 
-Build the visual language that every later diorama must match. Start from the user's chosen style-board images in `docs/art/` (made from [art/style-board-prompts.md](art/style-board-prompts.md)): a warm, painterly family-board-game look, with characters detailed enough to be charming but simple enough to reproduce. If no images are there yet, ask the user for them before you lock the palette. Write `docs/style-bible.md` first: palette hex codes (terrain biomes, ocean bands, era colors, people tints), toon ramp, outline weight, paper grain, cutout rules (white border, base disk), the depiction rules for Christ and angels, and "violence implied, not shown".
+Build the visual language that every later diorama must match. Start from the user's chosen style-board images in `docs/art/` (made from [art/style-board-prompts.md](../art/style-board-prompts.md)): a warm, painterly family-board-game look, with characters detailed enough to be charming but simple enough to reproduce. If no images are there yet, ask the user for them before you lock the palette. Write `docs/style-bible.md` first: palette hex codes (terrain biomes, ocean bands, era colors, people tints), toon ramp, outline weight, paper grain, cutout rules (white border, base disk), the depiction rules for Christ and angels, and "violence implied, not shown".
 
 Then build:
 - **Globe:** a low-poly cube-sphere displaced by the heightmap and flat-shaded by biome. A toon ocean with banded color and coastal foam. Coastline outlines. An atmosphere rim.

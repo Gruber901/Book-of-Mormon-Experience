@@ -2,7 +2,7 @@
 
 _Carried out on 2026-12-19 (see status.md); kept for its notes and gotchas._
 
-_Written 2026-12-19 at the end of a session, for the next one. Read with [phase-2-session.md](phase-2-session.md) (milestone 3) and [status.md](status.md)._
+_Written 2026-12-19 at the end of a session, for the next one. Read with [phase-2-session.md](../phase-2-session.md) (milestone 3) and [status.md](../status.md)._
 
 ## Where it stands
 Committed in `75679f8`:
@@ -19,7 +19,7 @@ Committed in `75679f8`:
 - All quotations pass the build. N1 and N2 were checked in screenshots and look right. N5 was screenshotted but not yet looked at.
 
 ## Step 1: cut the new art (it is in `art-src/incoming/`)
-All of batch 2 and batch 3 arrived under ChatGPT's own file names. **Open each image and check what it holds and the order of its cells** against [art/prompts-batch-2.md](art/prompts-batch-2.md), [art/prompts-batch-3.md](art/prompts-batch-3.md) and `art-src/sheets.yaml`. Then rename it and run `npx tsx tools/cut-art.ts`. The likely mapping, judged from the names only:
+All of batch 2 and batch 3 arrived under ChatGPT's own file names. **Open each image and check what it holds and the order of its cells** against [art/prompts-batch-2.md](../art/prompts-batch-2.md), [art/prompts-batch-3.md](../art/prompts-batch-3.md) and `art-src/sheets.yaml`. Then rename it and run `npx tsx tools/cut-art.ts`. The likely mapping, judged from the names only:
 
 | Incoming file | Rename to |
 |---|---|

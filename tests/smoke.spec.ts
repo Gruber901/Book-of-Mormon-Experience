@@ -1,4 +1,4 @@
-// The first build session's smoke test (docs/first-build-session.md, Milestone 5).
+// The first build session's smoke test (docs/archive/first-build-session.md, Milestone 5).
 import { expect, test, type Page } from '@playwright/test';
 
 const ready = (page: Page) => page.waitForFunction(() => window.__sceneReady === true && !!window.__app, null, { timeout: 90_000 });
