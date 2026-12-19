@@ -37,6 +37,9 @@ test("N1's throne-vision frame stands in its second beat", async ({ page }) => {
   await page.goto('/?step=n1-lehis-vision&beat=2');
   await page.waitForFunction(() => window.__sceneReady === true && !!window.__app, null, { timeout: 90_000 });
   await expect(page.getByTestId('beat-card')).toContainText('Scene 2 of 3');
+  // The panel speaks in the record's own words: the chapters, then the beat's key verses in full.
+  await expect(page.getByTestId('step-chapters')).toHaveText('1 Nephi 1');
+  await expect(page.getByTestId('beat-verses')).toContainText('he saw One descending out of the midst of heaven');
   await expect.poll(() => page.evaluate(() => !!window.__app!.elementScreen('throne-vision')), { timeout: 30_000 }).toBe(true);
 
   await page.getByRole('button', { name: 'Next' }).click();

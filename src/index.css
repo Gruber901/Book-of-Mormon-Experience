@@ -82,6 +82,10 @@ body { font-family: system-ui, 'Segoe UI', sans-serif; color: #3b2a1e; }
 .beats button.dot { width: 11px; height: 11px; padding: 0; border-radius: 50%; border: 1.5px solid #7a5b45; background: transparent; cursor: pointer; }
 .beats button.dot.on { background: #7a5b45; }
 .beat-title { font: 700 15px Georgia, serif; margin: 6px 0 2px; }
+/* The chapters a step covers, under its title. */
+.panel p.chapters { margin: 0 0 6px; font: 600 13.5px Georgia, serif; color: #7a5b45; }
+/* A beat's key verses: the record's own words, printed in full in the panel's body text. */
+.key-verses .verses { max-height: none; border-top: none; margin-top: 2px; padding-top: 0; font: 15px/1.45 Georgia, 'Palatino Linotype', serif; }
 
 .placement {
   position: absolute; top: 52px; right: 12px; width: 300px; background: #3b2a1e; color: #f3e9d2; border-radius: 8px; padding: 10px 12px;

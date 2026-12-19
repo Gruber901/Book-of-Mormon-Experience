@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { expandRef, formatRef, parseRef, RefError } from './refs';
+import { expandRef, formatRef, parseRef, RefError, spanLabel } from './refs';
 
 const counts = { '1ne.3': 31, '1ne.4': 38, 'alma.43': 54, 'alma.44': 24 };
 
@@ -39,5 +39,19 @@ describe('formatRef', () => {
     expect(formatRef('alma.43-44', 'full')).toBe('Alma 43–44');
     expect(formatRef('1ne.3.29-4.3')).toBe('1 Ne. 3:29–4:3');
     expect(formatRef('hel.5')).toBe('Hel. 5');
+  });
+});
+
+describe('spanLabel', () => {
+  const c = { ...counts, '1ne.1': 20, '1ne.17': 55, '1ne.18': 25, '1ne.19': 24, '1ne.22': 31 };
+  it('labels whole chapters, chapter ranges and verse spans', () => {
+    expect(spanLabel(['1ne.1'], c)).toBe('1 Nephi 1');
+    expect(spanLabel(['1ne.3', '1ne.4'], c)).toBe('1 Nephi 3–4');
+    expect(spanLabel(['1ne.1.1-20'], c)).toBe('1 Nephi 1');
+    expect(spanLabel(['1ne.1.1-19'], c)).toBe('1 Nephi 1:1–19');
+    expect(spanLabel(['1ne.17', '1ne.18.1-4'], c)).toBe('1 Nephi 17:1–18:4');
+    expect(spanLabel(['1ne.18.23-25', '1ne.19', '1ne.22'], c)).toBe('1 Nephi 18:23–22:31');
+    expect(spanLabel(['1ne.19.9-10'], c)).toBe('1 Nephi 19:9–10');
+    expect(spanLabel(['1ne.3', 'alma.43'], c)).toBe('1 Nephi 3; Alma 43');
   });
 });

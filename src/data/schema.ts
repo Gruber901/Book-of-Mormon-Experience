@@ -306,8 +306,11 @@ const StepBase = {
   order: z.number().default(0),
   /** The first ref also fixes the step's place in reading order. */
   refs: z.array(Ref).min(1, 'every step needs at least one scripture ref'),
-  /** 1–2 sentences, reverent and accurate to the verses. */
-  summary: z.string().min(1),
+  /**
+   * 1–2 sentences, reverent and accurate to the verses. A moment whose beats all give `keyVerses` leaves it
+   * out: the record's own words stand in its place (the build checks this).
+   */
+  summary: z.string().default(''),
   /** A chapter title shown by the tour (used for the visit of Christ). */
   chapterTitle: z.string().optional(),
   /** Overrides the generated flashback banner text. */
@@ -330,10 +333,12 @@ const Lighting = z.enum(['day', 'dusk', 'night', 'storm', 'darkness', 'glory', '
 export const Beat = z.strictObject({
   id: Id,
   title: z.string().min(1),
-  /** One or two sentences, reverent and true to the verses. */
+  /** Paraphrase, only for a beat without `keyVerses` (the panel prefers the record's own words). */
   text: z.string().default(''),
-  /** The verses this beat shows. */
+  /** The verses this beat covers. */
   refs: z.array(Ref).min(1),
+  /** The few verses the panel prints in full for this beat; each lies within `refs`. */
+  keyVerses: z.array(Ref).default([]),
   /** The storybook caption over the scene: a quotation (checked word for word) and its reference, e.g. (1 Ne 3:7). */
   caption: z.string().optional(),
   /** Plays on another stage (the camera flies there); defaults to the moment's stage. */

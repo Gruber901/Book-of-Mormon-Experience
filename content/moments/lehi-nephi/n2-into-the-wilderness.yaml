@@ -8,15 +8,14 @@ stage: valley-of-lemuel
 journey: lehi-to-lemuel
 tier: diorama
 cast: [ lehi, sariah, laman, lemuel, sam, nephi ]
-summary: Warned in a dream, Lehi leaves his house, his gold and his precious things and takes his family into the wilderness by the Red Sea. In the valley of Lemuel he builds an altar and gives thanks, and Nephi, after crying unto the Lord, believes his father's words.
 refs: [ 1ne.2 ]
 # Four beats (milestone 3): leaving Jerusalem by the south gate, then at the camp in the valley of Lemuel
 # (on the stage itself: tents, the altar, the river) the offering, the river and the valley, and Nephi.
 beats:
   - id: leaving-jerusalem
     title: Out of Jerusalem
-    text: The Lord warns Lehi in a dream that the people seek his life and commands him to take his family into the wilderness. He is obedient. He leaves his house, the land of his inheritance, his gold and his silver, and takes only his family, provisions and tents.
     refs: [ 1ne.2.1-5 ]
+    keyVerses: [ 1ne.2.2-4 ]
     caption: "\"took nothing with him, save it were his family, and provisions, and tents\" (1 Ne 2:4)"
     stage: jerusalem
     lighting: day
@@ -30,8 +29,8 @@ beats:
       - { id: lemuel, type: cutout, character: lemuel, pose: walk, offset: [-20, -305] }
   - id: the-altar-of-stones
     title: An altar of stones
-    text: After three days in the wilderness Lehi pitches his tent in a valley by the side of a river of water. He builds an altar of stones, makes an offering unto the Lord, and gives thanks unto the Lord our God.
     refs: [ 1ne.2.6-7 ]
+    keyVerses: [ 1ne.2.6-7 ]
     caption: "\"he built an altar of stones, and made an offering unto the Lord, and gave thanks unto the Lord our God\" (1 Ne 2:7)"
     lighting: day
     camera: { at: [40, -40], distance: 360, tilt: 60 }
@@ -44,8 +43,8 @@ beats:
       - { id: lemuel, type: cutout, character: lemuel, pose: hands-hips, offset: [-14, -56] }
   - id: like-unto-this-river
     title: The river and the valley
-    text: Lehi names the river Laman and the valley Lemuel, and pleads with his eldest sons, who murmur because he has led them from their riches to the wilderness. He speaks to them with power, filled with the Spirit, until their frames shake before him.
     refs: [ 1ne.2.8-14 ]
+    keyVerses: [ 1ne.2.9-10 ]
     caption: "\"O that thou mightest be like unto this river, continually running into the fountain of all righteousness!\" (1 Ne 2:9)"
     lighting: day
     camera: { at: [190, -110], distance: 320, tilt: 58 }
@@ -55,8 +54,8 @@ beats:
       - { id: lemuel, type: cutout, character: lemuel, pose: murmur, offset: [162, -132] }
   - id: nephi-believes
     title: Nephi cries unto the Lord
-    text: Nephi, young but large in stature, desires to know the mysteries of God and cries unto the Lord. The Lord visits him and softens his heart, so that he believes all his father's words. He tells Sam, and Sam believes; the Lord promises Nephi a land of promise, choice above all other lands.
     refs: [ 1ne.2.16-24 ]
+    keyVerses: [ 1ne.2.16, 1ne.2.19-20 ]
     caption: "\"he did visit me, and did soften my heart that I did believe all the words which had been spoken by my father\" (1 Ne 2:16)"
     lighting: dusk
     camera: { at: [-320, -70], distance: 300, tilt: 58 }

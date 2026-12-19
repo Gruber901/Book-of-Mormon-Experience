@@ -6,7 +6,7 @@ _Last updated 2026-12-19. Read this first when starting a session, and update it
 Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-session.md); its decisions are in [decisions.md](decisions.md) under "Phase 2 planning".
 
 - Milestones 1 (engine) and 2 (N3 rebuild, approved) are done.
-- **Milestone 3 (N1, N2, N5, N9, N11) is built and reviewed; the user's fix list is in [milestone-3-feedback.md](milestone-3-feedback.md)**. The 11 scene fixes are done; still to do: cloudy portals, journey transitions along the trail, and scripture-first text. Approval waits on those.
+- **Milestone 3 (N1, N2, N5, N9, N11) is built and reviewed; the user's fix list is in [milestone-3-feedback.md](milestone-3-feedback.md)**. The 11 scene fixes and scripture-first text are done (the panel prints each beat's key verses and the step's chapters; paraphrase gone from those five steps). Still to do: cloudy portals and journey transitions along the trail. Approval waits on those.
 - The painted land (trails, slopes, colour) is still awaiting the user's look.
 
 ## Next
@@ -26,6 +26,7 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 - **Looks:** characters without an authored look get one from group and roles. Author looks as each diorama is built.
 - **Poses:** Nephi has no own `walk` or `listen` painting (they borrow `carry-tools` and `ponder`).
 - **Key verses** exist for 16 of the 49 teachings; the rest skip level 2 of their cards.
+- **Paraphrase left:** N3's beats and summary, every hotspot's `text`, teaching summaries and the card steps still paraphrase. Give N3's beats `keyVerses` next, the same way as N1–N11.
 - **Terrain:** the New World silhouette is a little "two-blob", the east-jungle edge is nearly straight and the Nephi highlands read dark. The sea's shallow band has a rectangular edge near the Gulf of Aqaba, the three trails from Jerusalem to the valley run side by side, and Bountiful shows a thin sandy band by the sea in wide views.
 - **Performance** was measured only in the desktop preview pane (30 fps cap, about 28 draw calls and 445k triangles at region zoom).
 - **The coda (X1–X3)** is placeholder cards. The morph works (`?morph=1`, or `M` in dev) but the coda's steps don't drive it.

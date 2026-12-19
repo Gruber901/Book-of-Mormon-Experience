@@ -7,7 +7,6 @@ approx: true
 stage: valley-of-lemuel
 tier: diorama
 cast: [ lehi, nephi, sariah, sam, laman, lemuel ]
-summary: Lehi dreams of a tree whose fruit is most desirable above all, and of the iron rod that leads to it. Nephi, desiring to see what his father saw, is shown that the tree represents the love of God, made manifest in the Son of God, the Lamb, who is born of a virgin, ministers, and is lifted up upon the cross for the sins of the world.
 refs: [ 1ne.8, 1ne.9, 1ne.10, 1ne.11, 1ne.12, 1ne.13, 1ne.14, 1ne.15 ]
 # Four beats (milestone 3) at the tents: the dream told, the tender father, the prophecy of the Messiah, and
 # Nephi pondering. The two vision frames stand for every beat; each opens as a world of its own (milestones 4
@@ -32,8 +31,8 @@ elements:
 beats:
   - id: i-have-dreamed-a-dream
     title: "\"I have dreamed a dream\""
-    text: Lehi tells his family of his dream. He followed a man in a white robe through a dark and dreary waste, prayed, and came to a tree whose fruit filled his soul with exceedingly great joy. He beckoned his family to come and partake; Sariah, Sam and Nephi came, but Laman and Lemuel would not.
     refs: [ 1ne.8.2-18 ]
+    keyVerses: [ 1ne.8.10-12, 1ne.8.15 ]
     caption: "\"I beheld a tree, whose fruit was desirable to make one happy\" (1 Ne 8:10)"
     lighting: day
     camera: { at: [-60, -20], distance: 380, tilt: 60 }
@@ -46,8 +45,8 @@ beats:
       - { id: lemuel, type: cutout, character: lemuel, pose: hands-hips, offset: [-74, 2] }
   - id: a-tender-parent
     title: The feeling of a tender parent
-    text: Lehi fears exceedingly for Laman and Lemuel, lest they be cast off from the presence of the Lord. He exhorts them with all the feeling of a tender parent to hearken to his words and keep the commandments.
     refs: [ 1ne.8.35-38 ]
+    keyVerses: [ 1ne.8.37 ]
     caption: "\"he did exhort them then with all the feeling of a tender parent\" (1 Ne 8:37)"
     lighting: day
     camera: { at: [-80, -20], distance: 320, tilt: 60 }
@@ -58,8 +57,8 @@ beats:
       - { id: sariah, type: cutout, character: sariah, pose: mourn, offset: [30, 22] }
   - id: a-savior-of-the-world
     title: A Messiah, a Savior of the world
-    text: Lehi prophesies that six hundred years after he left Jerusalem the Lord will raise up a Messiah, a Savior of the world, on whom all mankind must rely. A prophet will prepare His way and baptize Him; He will be slain, rise from the dead, and make Himself manifest to the Gentiles.
     refs: [ 1ne.10.2-16 ]
+    keyVerses: [ 1ne.10.4, 1ne.10.6, 1ne.10.10-11 ]
     caption: "\"a prophet would the Lord God raise up among the Jews—even a Messiah, or, in other words, a Savior of the world\" (1 Ne 10:4)"
     lighting: day
     camera: { at: [-60, -20], distance: 360, tilt: 60 }
@@ -72,8 +71,8 @@ beats:
       - { id: lemuel, type: cutout, character: lemuel, pose: murmur, offset: [-74, 2] }
   - id: nephi-desires-to-see
     title: Nephi desires to see
-    text: Nephi desires to see, and hear, and know these things by the power of the Holy Ghost. Believing that the Lord is able to make them known, he sits pondering in his heart and is caught away in the Spirit, where he is shown the tree, and the Son of God.
-    refs: [ 1ne.10.17-19, 1ne.11.1-7 ]
+    refs: [ 1ne.10.17-19, 1ne.11.1-7, 1ne.11.21-22 ]
+    keyVerses: [ 1ne.10.17, 1ne.11.1, 1ne.11.21-22 ]
     caption: "\"as I sat pondering in mine heart I was caught away in the Spirit of the Lord\" (1 Ne 11:1)"
     lighting: dusk
     camera: { at: [20, -110], distance: 300, tilt: 58 }

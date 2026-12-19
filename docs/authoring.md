@@ -82,7 +82,7 @@ Most dioramas play as 2–4 **beats**: small scenes that Next and Play step thro
 
 - The moment's own `elements` stay for every beat on its stage: the buildings and places that matter (Laban's house, the treasury, the cave).
 - Each beat lists its people and props. **Use the same element id in consecutive beats for the same figure**: it stays and walks to its new `offset`, with a new `pose`. A figure missing from a beat leaves.
-- Give each beat a short `title`, one or two sentences of `text`, its `refs`, and a `caption`: a quotation (checked word for word) with its reference. The caption shows as a storybook strip over the scene.
+- Give each beat a short `title`, its `refs`, 1–3 `keyVerses` and a `caption`. **The panel speaks in the record's own words** (user feedback, 2026-12-19): it prints the key verses in full under the beat's title, and the step shows the chapters it covers ("1 Nephi 8–15"). Key verses must lie within the beat's `refs`, and the beat's `refs` within the step's. A moment whose beats all give `keyVerses` leaves out `summary`, and its beats leave out `text` (paraphrase, kept only for beats without key verses). The `caption` is a quotation from the beat's own verses (the build checks both the words and the verses), shown as a storybook strip over the scene.
 - Optional per beat: `lighting` (night falls in N3's third beat), `camera` (`at` is an `[east, north]` offset; `distance`, `tilt`, `heading`), and `stage` to play on another stage: the camera flies there and the step doesn't change.
 - A teaching's banner shows over its speaker in the first beat only.
 - **Turn the camera to face the subject.** `heading: 180` looks south (N9 looks out to the sea), `270` looks west. The info panel covers the screen's left third, so set `at` 30–60 m to the screen's left of the subject: west of it at heading 0, east at 180, south at 270.
@@ -92,8 +92,8 @@ Most dioramas play as 2–4 **beats**: small scenes that Next and Play step thro
 beats:
   - id: by-night
     title: By night, led by the Spirit
-    text: Nephi creeps into the city alone ...
     refs: [ 1ne.4.5-18 ]
+    keyVerses: [ 1ne.4.6, 1ne.4.10 ]
     caption: "\"I shrunk and would that I might not slay him\" (1 Ne 4:10)"
     lighting: night
     camera: { at: [30, 55], distance: 260 }
@@ -171,7 +171,7 @@ Useful URL parameters (`src/urlState.ts`): `lat`, `lon`, `d` (camera distance in
 
 ## Write a summary in the right voice
 
-Summaries are one or two sentences: **reverent, plain and accurate to the verses**. Use the text's own words where you can, and check quotations (the build will). Name Christ where the text does.
+Dioramas with beats show key verses instead of a summary (see "Tell a moment in beats"). For cards and other steps, summaries are one or two sentences: **reverent, plain and accurate to the verses**. Use the text's own words where you can, and check quotations (the build will). Name Christ where the text does.
 
 **Good**:
 > The brother of Jared carries sixteen clear stones up Mount Shelem and asks the Lord to touch them so they will shine. Because of his faith the veil is taken away, and he sees the finger of the Lord and then the Lord Himself, who declares, "I am Jesus Christ." (J4)

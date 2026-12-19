@@ -158,3 +158,11 @@ User feedback on the Valley of Lemuel: the land was nearly two colours, its slop
 ## Milestone 3 feedback: scene fixes (2026-12-19)
 - **`flip`** on any element mirrors a painted figure or flat, so figures face who they speak to without new art.
 - **Rivers and shores follow a `path`.** Chained `stream` and `sea` segments looked choppy; a `path` draws one smooth Catmull-Rom band instead (the valley of Lemuel, Bountiful and the land of first inheritance). The river Laman is 34 m wide and joins the camp mat's painted stream at both edges. A sea's open water is filled out radially from the stage's centre past the stage pad (2600 m), in a colour that, lit, matches the globe's shallows, so the stage sea runs into the globe's sea without a seam.
+
+## Milestone 3 feedback: the record's own words (2026-12-19)
+The user dislikes paraphrased paragraphs and wants the panel to be almost all real verses.
+- **Beats give `keyVerses`** (1–3 refs, chosen with the user) and the panel prints them in full under the beat's title, with chapter headings where a beat spans chapters. The paraphrased `text` and the step `summary` are dropped from N1, N2, N5, N9 and N11; beat titles stay as one-line headings (the user's choice over dropping them too).
+- **`summary` is optional** for a moment whose beats all give key verses; the content build requires one otherwise, so cards and other steps keep theirs until they get beats.
+- **Every step shows the chapters it covers** under its title ("1 Nephi 8–15", "1 Nephi 17:1–18:4"), from `spanLabel` in `src/data/refs.ts`; whole chapters print without verses.
+- **The build checks the verses fit**: key verses within the beat's refs (an error), the beat's refs within the step's (a warning), and each beat's caption quoted from the beat's own verses (`tools/check-quotes.ts`). The check caught N11's landing beat citing 1 Ne 18:22, which belongs to N10; it now cites 18:23.
+- **N5's last beat** now also covers 1 Ne 11:21–22 ("it is the love of God"), so its key verses can name the meaning of the tree.

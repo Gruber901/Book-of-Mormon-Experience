@@ -8,7 +8,6 @@ stage: jerusalem
 tier: diorama
 lighting: glory
 cast: [ lehi ]
-summary: Lehi prays for his people and sees a pillar of fire, then a vision of God on His throne and One descending out of heaven whose brightness exceeds the sun. He testifies in Jerusalem of the coming of a Messiah and the redemption of the world, and the people seek his life.
 refs: [ 1ne.1 ]
 # Three beats (milestone 3): the pillar of fire outside the city, the vision on his bed, and the mocking.
 # Lehi's house stands for every beat; the vision itself opens as a portal world later (its frame is closed).
@@ -25,8 +24,8 @@ elements:
 beats:
   - id: the-pillar-of-fire
     title: A pillar of fire upon a rock
-    text: Many prophets cry repentance in Jerusalem. Lehi goes forth and prays unto the Lord with all his heart in behalf of his people, and a pillar of fire comes and dwells upon a rock before him. Because of what he sees and hears, he quakes and trembles exceedingly.
     refs: [ 1ne.1.4-6 ]
+    keyVerses: [ 1ne.1.5-6 ]
     caption: "\"there came a pillar of fire and dwelt upon a rock before him\" (1 Ne 1:6)"
     lighting: glory
     camera: { at: [-545, -390], distance: 380, tilt: 50 }
@@ -42,8 +41,8 @@ beats:
       - { id: lehi, type: cutout, character: lehi, pose: quake, flip: true, offset: [-468, -398] }
   - id: the-vision
     title: Carried away in a vision
-    text: Lehi returns to his own house and casts himself upon his bed, overcome with the Spirit. He sees the heavens open and God sitting upon His throne, and One descending out of the midst of heaven, with twelve others following; the first gives him a book to read.
     refs: [ 1ne.1.7-15 ]
+    keyVerses: [ 1ne.1.8-9, 1ne.1.14 ]
     caption: "\"he saw One descending out of the midst of heaven, and he beheld that his luster was above that of the sun at noon-day\" (1 Ne 1:9)"
     lighting: glory
     camera: { at: [-290, -70], distance: 280, tilt: 58 }
@@ -59,8 +58,8 @@ beats:
           refs: [ 1ne.1.8-15 ]
   - id: the-jews-mock-him
     title: He testifies, and they mock him
-    text: Lehi goes forth among the people and declares what he has seen and heard. He testifies of their wickedness, and that the things he saw and read manifest plainly the coming of the Messiah. The Jews mock him and are angry, and they seek his life.
     refs: [ 1ne.1.18-20 ]
+    keyVerses: [ 1ne.1.19-20 ]
     caption: "\"manifested plainly of the coming of the Messiah, and also the redemption of the world\" (1 Ne 1:19)"
     lighting: day
     camera: { at: [-90, 80], distance: 300, tilt: 55 }

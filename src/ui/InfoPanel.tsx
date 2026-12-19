@@ -3,10 +3,11 @@
 import { Suspense, use, useState } from 'react';
 import { loadIndex, type ContentIndex } from '../data/content';
 import type { TeachingT } from '../data/schema';
+import type { BeatSummary } from '../data/content';
 import { formatYear } from '../data/time';
 import { useStore } from '../state/store';
 import { goToBeat } from '../state/actions';
-import { RefList, Verses } from './Verses';
+import { RefList, Span, Verses } from './Verses';
 
 const OPENED_KEY = 'teachings-opened';
 const opened = (): Set<string> => new Set(JSON.parse(localStorage.getItem(OPENED_KEY) ?? '[]'));
@@ -66,6 +67,28 @@ export function ScrollIcon() {
   );
 }
 
+/** A beat's title and its key verses in full (the record's own words); paraphrase only where there are none. */
+function BeatText({ beat }: { beat: BeatSummary | undefined }) {
+  if (!beat) return null;
+  return (
+    <>
+      <p className="beat-title">{beat.title}</p>
+      {beat.keyVerses.length > 0 ? (
+        <Suspense fallback={<p className="loading">Loading the text…</p>}>
+          <div className="key-verses" data-testid="beat-verses">
+            <Verses refs={beat.keyVerses} />
+          </div>
+        </Suspense>
+      ) : (
+        beat.text && <p>{beat.text}</p>
+      )}
+      <p className="meta">
+        <RefList refs={beat.refs} />
+      </p>
+    </>
+  );
+}
+
 function Selection() {
   const selection = useStore((s) => s.selection);
   const select = useStore((s) => s.select);
@@ -120,10 +143,12 @@ export function InfoPanel() {
           {step.chapterTitle && <p className="chapter-title">{step.chapterTitle}</p>}
           <h2>{step.title}</h2>
           {step.kind === 'card' && step.placeholder && <p className="placeholder-note">This card is a placeholder and will be written later.</p>}
-          <p>{step.summary}</p>
-          <p className="meta">
-            <RefList refs={step.refs} />
+          <p className="chapters" data-testid="step-chapters">
+            <Suspense fallback={<RefList refs={step.refs} />}>
+              <Span refs={step.refs} />
+            </Suspense>
           </p>
+          {step.summary && <p>{step.summary}</p>}
           {step.kind === 'moment' && step.beats.length > 1 && (
             <div className="beat" data-testid="beat-card">
               <div className="beats" role="group" aria-label="Scenes">
@@ -134,13 +159,10 @@ export function InfoPanel() {
                   Scene {beatNo + 1} of {step.beats.length}
                 </span>
               </div>
-              <p className="beat-title">{step.beats[beatNo]?.title}</p>
-              {step.beats[beatNo]?.text && <p>{step.beats[beatNo].text}</p>}
-              <p className="meta">
-                <RefList refs={step.beats[beatNo]?.refs ?? []} />
-              </p>
+              <BeatText beat={step.beats[beatNo]} />
             </div>
           )}
+          {step.kind === 'moment' && step.beats.length === 1 && <BeatText beat={step.beats[0]} />}
           <div className="levels">
             {reading !== step.id ? <button onClick={() => setReading(step.id)}>Read the chapters</button> : <button onClick={() => setReading(null)}>Hide the text</button>}
           </div>

@@ -256,6 +256,32 @@ else {
       }
     }
   }
+  // Beats speak in the record's own words: key verses lie within the beat's refs, which lie within the step's.
+  const keys = (refs: readonly string[]) => {
+    try {
+      return new Set(refs.flatMap((r) => expandRef(r, counts)));
+    } catch {
+      return new Set<string>(); // already reported above
+    }
+  };
+  for (const { item, file } of moments) {
+    const stepKeys = keys(item.refs);
+    item.beats.forEach((b, i) => {
+      const beatKeys = keys(b.refs);
+      for (const k of beatKeys) if (!stepKeys.has(k)) warnings.push(`${rel(file)}: beats.${i}: ${k} is outside the step's refs`);
+      for (const k of keys(b.keyVerses)) if (!beatKeys.has(k)) errors.push(`${rel(file)}: beats.${i}.keyVerses: ${k} is outside the beat's refs`);
+    });
+  }
+}
+for (const { item, file } of [...moments, ...cards]) {
+  const beats = 'beats' in item ? item.beats : [];
+  if (!item.summary && !(beats.length && beats.every((b) => b.keyVerses.length)))
+    errors.push(`${rel(file)}: needs a summary, or beats that all give keyVerses`);
+}
+for (const { item, file } of moments) {
+  item.beats.forEach((b, i) => {
+    if (!b.keyVerses.length && !b.text) warnings.push(`${rel(file)}: beats.${i}: no keyVerses, so the panel shows only its title`);
+  });
 }
 
 // ---------------------------------------------------------------- derived step data

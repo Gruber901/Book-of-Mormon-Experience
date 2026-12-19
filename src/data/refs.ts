@@ -75,6 +75,36 @@ export function expandRef(ref: string, counts: ChapterVerseCounts): string[] {
   return keys;
 }
 
+/**
+ * The span a list of refs covers, one label per book in order: "1 Nephi 8–15" when it starts and ends on
+ * whole chapters, else "1 Nephi 17:1–18:4" (counts fill in the last verse of a whole end chapter).
+ */
+export function spanLabel(refs: readonly string[], counts: ChapterVerseCounts, style: 'abbr' | 'full' = 'full'): string {
+  const byBook = new Map<string, { s: [number, number | null]; e: [number, number | null] }>();
+  const before = (a: [number, number | null], b: [number, number | null]) => a[0] < b[0] || (a[0] === b[0] && (a[1] ?? 0) < (b[1] ?? 0));
+  const after = (a: [number, number | null], b: [number, number | null]) => a[0] > b[0] || (a[0] === b[0] && (a[1] ?? Infinity) > (b[1] ?? Infinity));
+  for (const ref of refs) {
+    const r = parseRef(ref);
+    const s: [number, number | null] = [r.startChapter, r.startVerse];
+    const e: [number, number | null] = [r.endChapter, r.endVerse];
+    const cur = byBook.get(r.book);
+    if (!cur) byBook.set(r.book, { s, e });
+    else {
+      if (before(s, cur.s)) cur.s = s;
+      if (after(e, cur.e)) cur.e = e;
+    }
+  }
+  return [...byBook]
+    .map(([book, { s, e }]) => {
+      const total = (ch: number) => counts[`${book}.${ch}`];
+      // A range that starts at verse 1 and ends on a chapter's last verse is whole chapters.
+      const whole = (s[1] === null || s[1] === 1) && (e[1] === null || e[1] === total(e[0]));
+      const body = whole ? `${s[0]}–${e[0]}` : `${s[0]}:${s[1] ?? 1}–${e[0]}:${e[1] ?? total(e[0])}`;
+      return formatRef(`${book}.${body.replace(/:/g, '.').replace('–', '-')}`, style);
+    })
+    .join('; ');
+}
+
 /** Human label, e.g. "1 Ne. 3:7–15", "Alma 43–44", "1 Ne. 3:29–4:3". */
 export function formatRef(ref: string, style: 'abbr' | 'full' = 'abbr'): string {
   const r = parseRef(ref);
