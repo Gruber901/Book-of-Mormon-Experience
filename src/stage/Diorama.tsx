@@ -21,6 +21,7 @@ import { Builder, PAT } from './builder';
 import { noise3 } from '../globe/noise';
 import { Cutout, PaintedFlat, Tag, tagSprite, useNameOnHover, FIGURE_M } from './Cutout';
 import { PALETTE, PEOPLE_COLORS } from '../style/palette';
+import { VisionCloud } from './VisionCloud';
 import { formatRef } from '../data/refs';
 
 /** Scene objects by element id, for placement mode and tests (window.__app.elementScreen). */
@@ -303,16 +304,14 @@ function Caption({ text }: { text: string }) {
   return <Tag sprite={tag} position={[0, 30, 0]} />;
 }
 
+/** A vision portal's opening: a soft cloud that parts on light (src/stage/VisionCloud.tsx), titled above. */
 function PortalFrame({ title }: { title: string }) {
   const tag = useMemo(() => tagSprite(title, { px: 12, bold: true, banner: true }), [title]);
   const r = 4 * PIECE_SCALE;
   return (
-    <group>
-      <mesh position={[0, r, 0]} material={toon(PALETTE.warmGold, '#a8822a')}>
-        <torusGeometry args={[r, r * 0.08, 8, 32]} />
-      </mesh>
-      <Tag sprite={tag} position={[0, r * 2 + 2, 0]} />
-    </group>
+    <VisionCloud radius={r}>
+      <Tag sprite={tag} position={[0, r * 3.9, 0]} />
+    </VisionCloud>
   );
 }
 

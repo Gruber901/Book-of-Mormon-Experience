@@ -45,13 +45,13 @@ beats:
     keyVerses: [ 1ne.1.8-9, 1ne.1.14 ]
     caption: "\"he saw One descending out of the midst of heaven, and he beheld that his luster was above that of the sun at noon-day\" (1 Ne 1:9)"
     lighting: glory
-    camera: { at: [-290, -70], distance: 280, tilt: 58 }
+    camera: { at: [-270, -45], distance: 320, tilt: 52 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: overcome, offset: [-266, -66] }
       - id: throne-vision
         type: portal
         portal: lehis-throne-vision
-        offset: [-180, -88]
+        offset: [-205, -40]
         hotspot:
           title: Lehi's throne vision
           text: Lehi sees God sitting upon His throne, surrounded by numberless concourses of angels, and One descending whose luster is above that of the sun at noon-day. He reads in a book of the destruction of Jerusalem, and praises the Lord, whose mercy is over all who come unto Him.

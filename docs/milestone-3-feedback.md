@@ -20,7 +20,7 @@ Tested from 600 BC through the reading order. Not approved yet; fix these, then 
 
 **Scenes** (beat numbers are 1-based)
 - [x] `n1-lehis-vision` 1: flip Lehi so he faces the pillar of fire.
-- [ ] `n1-lehis-vision` 2: replace the golden portal ring with a cloudy opening that blends smoothly out of the scene (all portals).
+- [x] `n1-lehis-vision` 2: replace the golden portal ring with a cloudy opening that blends smoothly out of the scene (all portals).
 - [x] `n1-lehis-vision` 3: flip the mocking people so they face Lehi.
 - [x] `n2-into-the-wilderness` 3: river wider and more curvy.
 - [x] `n2-into-the-wilderness` 4: the river behind the two boys is chopped into pieces; make it one connected river.
@@ -38,7 +38,7 @@ Tested from 600 BC through the reading order. Not approved yet; fix these, then 
 
 Text done 2026-12-19 for N1, N2, N5, N9 and N11: each beat prints 1–3 key verses in full (chosen with the user), the step shows its chapters, and the paraphrase is gone; beat titles stay as headings (`docs/screenshots/panel-key-verses-*.png`). N3, the hotspots and the teaching cards still paraphrase.
 
-Scene fixes done 2026-12-19 (11 of 12; the portal look is its own task). Figures take `flip: true` to face the other way; rivers and shores are now one smooth `stream`/`sea` piece along a `path` (see authoring.md).
+Scene fixes done 2026-12-19. The portal look followed the same day: every portal is now a soft cloud parting on light (`src/stage/VisionCloud.tsx`). Figures take `flip: true` to face the other way; rivers and shores are now one smooth `stream`/`sea` piece along a `path` (see authoring.md).
 
 ## How to change things fast
 - Placement is in `content/stages/*.yaml` (lasting things) and `content/moments/lehi-nephi/n*.yaml` (beats). Run `npm run build:content` after every yaml edit, or the app shows stale data.
