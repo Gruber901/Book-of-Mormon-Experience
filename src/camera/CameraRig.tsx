@@ -1,10 +1,11 @@
 // The camera rig: drag to pan the focus across the globe, wheel or pinch to zoom, right-drag (or
-// shift-drag) to turn and tilt. store.flyTo() starts a flight. The live view is exported for the
+// shift-drag) to turn and tilt. store.flyTo() starts a flight; one with a route travels along a journey
+// and runs the story time with it (store.travel). The live view is exported for the
 // renderer (labels, stage loading) to read each frame without React re-renders.
 import { use, useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import type { PerspectiveCamera } from 'three';
-import { cameraPose, clipPlanes, flight, MAX_DISTANCE_KM, MIN_DISTANCE_KM, tierOf, type View } from './view';
+import { cameraPose, clipPlanes, flight, MAX_DISTANCE_KM, MIN_DISTANCE_KM, routeFlight, tierOf, type View } from './view';
 import { useStore } from '../state/store';
 import { loadSurface } from '../globe/surface';
 import { distanceKm } from '../globe/geo';
@@ -26,13 +27,23 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
   const surface = use(loadSurface());
   const { camera, gl } = useThree();
   const view = useRef<View>({ ...liveView, ...initial });
-  const fly = useRef<{ f: ReturnType<typeof flight>; t: number } | null>(null);
+  type Flight = { duration: number; at(t: number): View; timeAt?(t: number): number; moving?(t: number): boolean };
+  // A journey flight belongs to the step it started on: it sets the travel time only while that step is current.
+  const fly = useRef<{ f: Flight; t: number; holdTime?: number; step?: string | null } | null>(null);
+  const ownsTime = (f: typeof fly.current) => f?.holdTime !== undefined && useStore.getState().stepId === f.step;
+  /** Stops a flight; a journey flight cut short jumps to its end time, as if it had arrived. */
+  const stop = () => {
+    const f = fly.current;
+    fly.current = null;
+    if (ownsTime(f)) useStore.getState().setTravel({ time: f!.holdTime!, moving: false });
+  };
   const ground = useRef<number | null>(null);
 
   // Start a flight whenever the store asks for one.
   const target = useStore((s) => s.cameraTarget);
   useEffect(() => {
     if (!target) return;
+    if (ownsTime(fly.current)) stop(); // a beat's camera move ends the journey on the same step
     const to: View = {
       focus: target.at,
       distanceKm: target.distanceKm,
@@ -42,6 +53,10 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
     if (target.instant) {
       view.current = to;
       fly.current = null;
+    } else if (target.route) {
+      const f = routeFlight(view.current, target.route, to);
+      fly.current = { f, t: 0, holdTime: target.route.holdTime, step: useStore.getState().stepId };
+      useStore.getState().setTravel({ time: f.timeAt(0), moving: true });
     } else fly.current = { f: flight(view.current, to), t: 0 };
   }, [target]);
 
@@ -60,7 +75,7 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
         const [a, b] = [...pointers.values()];
         pinch = Math.hypot(a.x - b.x, a.y - b.y);
       }
-      fly.current = null;
+      stop();
     };
     const move = (e: PointerEvent) => {
       const prev = pointers.get(e.pointerId);
@@ -98,7 +113,7 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
     const zoomBy = (k: number) => {
       const v = view.current;
       v.distanceKm = Math.min(MAX_DISTANCE_KM, Math.max(MIN_DISTANCE_KM, v.distanceKm * k));
-      fly.current = null;
+      stop();
     };
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -122,10 +137,17 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
   }, [gl, camera]);
 
   useFrame((_, dt) => {
-    if (fly.current) {
-      fly.current.t += dt / fly.current.f.duration;
-      view.current = fly.current.f.at(fly.current.t);
-      if (fly.current.t >= 1) fly.current = null;
+    const fl = fly.current;
+    if (fl) {
+      fl.t += dt / fl.f.duration;
+      view.current = fl.f.at(fl.t);
+      if (fl.f.timeAt && fl.t < 1 && ownsTime(fl)) {
+        const moving = fl.f.moving?.(fl.t) ?? false;
+        const time = moving ? fl.f.timeAt(fl.t) : fl.holdTime!;
+        const cur = useStore.getState().travel;
+        if (!cur || cur.time !== time || cur.moving !== moving) useStore.getState().setTravel({ time, moving });
+      }
+      if (fl.t >= 1) stop();
     }
     const v = view.current;
     // Follow the terrain under the focus, smoothed so hills don't jolt the camera.

@@ -76,3 +76,65 @@ export function flight(from: View, to: View) {
     },
   };
 }
+
+/** Seconds the camera takes to follow a route of this length (km): a steady pace, longer for longer journeys. */
+export const routeSeconds = (km: number) => Math.min(12, Math.max(3.5, 3 + Math.sqrt(km) / 15));
+/** Height the camera travels at over a route of this length (km): high enough to see where it is going. */
+export const routeHeightKm = (km: number) => Math.min(7000, Math.max(350, km * 0.6));
+/** Share of the route spent speeding up (and again slowing down); the rest is at a steady pace. */
+const RAMP = 0.12;
+
+/** 0..1 along the route at time 0..1: steady in the middle, easing in and out at the ends. */
+function steady(t: number) {
+  const v = 1 / (1 - RAMP);
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  if (t < RAMP) return (v * t * t) / (2 * RAMP);
+  if (t > 1 - RAMP) return 1 - (v * (1 - t) ** 2) / (2 * RAMP);
+  return v * (t - RAMP / 2);
+}
+
+/**
+ * A journey flight: up to the start of a route, along it (great circles between its points, as the trail is
+ * drawn) at a steady pace, then down to the destination view. `times` gives the story time at each point, so
+ * `timeAt` can run the year along with the camera.
+ */
+export function routeFlight(from: View, route: { points: LatLon[]; times: number[] }, to: View) {
+  const { points, times } = route;
+  const legs = points.slice(1).map((p, i) => distanceKm(points[i], p));
+  const total = legs.reduce((a, b) => a + b, 0);
+  const height = routeHeightKm(total);
+  const cruise = (focus: LatLon): View => ({ focus, distanceKm: height, tilt: 25, heading: 0 });
+  const up = flight(from, cruise(points[0]));
+  const down = flight(cruise(points[points.length - 1]), to);
+  const along = routeSeconds(total);
+  const duration = up.duration + along + down.duration;
+  const a = up.duration / duration, b = (up.duration + along) / duration;
+
+  /** Leg index and fraction at a distance along the route. */
+  const legAt = (km: number) => {
+    let k = 0;
+    while (k < legs.length - 1 && km > legs[k]) km -= legs[k++];
+    return { k, f: legs[k] > 0 ? Math.min(1, km / legs[k]) : 1 };
+  };
+  const routeU = (t: number) => steady((t - a) / (b - a));
+
+  return {
+    duration,
+    at(t: number): View {
+      if (t < a) return up.at(t / a);
+      if (t >= b) return down.at((t - b) / (1 - b));
+      const { k, f } = legAt(routeU(t) * total);
+      return cruise(slerpLatLon(points[k], points[k + 1], f));
+    },
+    /** Story time at flight time t: the route's start until it moves, then along it, then its end. */
+    timeAt(t: number): number {
+      if (t < a) return times[0];
+      if (t >= b) return times[times.length - 1];
+      const { k, f } = legAt(routeU(t) * total);
+      return times[k] + (times[k + 1] - times[k]) * f;
+    },
+    /** True while the camera is still on its way (before the descent). */
+    moving: (t: number) => t < b,
+  };
+}

@@ -1,7 +1,7 @@
 // Pure timeline logic shared by the scrubber, the tour and the map: no React, no Three.js.
 import type { EraT, JourneyT, StageT } from '../data/schema';
 import type { Step } from '../data/content';
-import type { LatLon } from '../globe/geo';
+import { slerpLatLon, type LatLon } from '../globe/geo';
 
 /**
  * A continuous time value for drawing journeys: year + fraction of that year. Waypoints carry `t`
@@ -120,10 +120,10 @@ export function journeyAt(j: JourneyT, T: number, resolve: Resolve): JourneyAt |
   for (let i = 0; i < pts.length; i++) {
     if (pts[i].time <= T) drawn.push(pts[i].p!);
     else {
-      // Partway along this leg.
+      // Partway along this leg, on the great circle the trail is drawn on (and the travelling camera follows).
       const a = pts[i - 1], b = pts[i];
       const f = b.time > a.time ? (T - a.time) / (b.time - a.time) : 1;
-      drawn.push({ lat: a.p!.lat + (b.p!.lat - a.p!.lat) * f, lon: a.p!.lon + (b.p!.lon - a.p!.lon) * f });
+      drawn.push(slerpLatLon(a.p!, b.p!, f));
       break;
     }
   }

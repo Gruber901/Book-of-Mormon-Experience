@@ -33,7 +33,7 @@ Tested from 600 BC through the reading order. Not approved yet; fix these, then 
 - [x] `n11-the-promised-land` 2: the garden stands upright; lay it flat on the ground.
 
 **General**
-- [ ] Geographic transitions are too fast: the camera should travel along the drawn trail, so it reads as a journey.
+- [x] Geographic transitions are too fast: the camera should travel along the drawn trail, so it reads as a journey.
 - [ ] Text: drop the paraphrased summaries. Almost all text should be the Book of Mormon's own words, with a few key verses in the side panel, and each step shows the chapters it covers (e.g. "1 Nephi 1:1–19" or "1 Nephi 1–3").
 
 Scene fixes done 2026-12-19 (11 of 12; the portal look is its own task). Figures take `flip: true` to face the other way; rivers and shores are now one smooth `stream`/`sea` piece along a `path` (see authoring.md).

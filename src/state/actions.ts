@@ -2,9 +2,10 @@
 // the camera in one move, storyboard §3), the tour, and opening a teaching.
 import type { ContentIndex, Step } from '../data/content';
 import type { LatLon } from '../globe/geo';
-import { distanceKm, STAGE_SCALE } from '../globe/geo';
+import { distanceKm, latLonToVec3, STAGE_SCALE, vec3ToLatLon } from '../globe/geo';
 import { useStore, type CameraTarget } from './store';
-import { orderedIds, tourNeighbour } from './timeline';
+import { orderedIds, stepTime, tourNeighbour } from './timeline';
+import { travelCandidates, travelRoute } from './travel';
 
 /** A point `[east, north]` metres from an anchor, as the diorama draws it (STAGE_SCALE larger). */
 function offsetLatLon(at: LatLon, [e, n]: [number, number]): LatLon {
@@ -54,23 +55,56 @@ export function cameraFor(index: ContentIndex, step: Step, beat = 0): CameraTarg
 /** A view that shows all the points. */
 export function frame(points: LatLon[]): CameraTarget {
   if (!points.length) return { at: { lat: 20, lon: 0 }, distanceKm: 14000 };
-  const lat = points.reduce((a, p) => a + p.lat, 0) / points.length;
-  const lon = points.reduce((a, p) => a + p.lon, 0) / points.length;
-  const at = { lat, lon };
+  // Average on the sphere, so a route across the date line (Lehi's crossing) centres on the Pacific.
+  const sum = points.reduce((v, p) => v.add(latLonToVec3(p, 1)), latLonToVec3({ lat: 0, lon: 0 }, 0));
+  const at = vec3ToLatLon(sum);
   const span = Math.max(...points.map((p) => distanceKm(at, p)));
   return { at, distanceKm: Math.min(16000, Math.max(300, span * 2.6)), tilt: 15, heading: 0 };
 }
 
 const lightingOf = (step: Step, beat: number) => (step.kind === 'moment' ? (step.beats[beat]?.lighting ?? step.lighting) : undefined);
 
+const resolverOf = (index: ContentIndex) => (at: string | LatLon) => (typeof at === 'string' ? index.locations.find((l) => l.id === at)?.position : at);
+
+/** Where a step happens, for travel: its camera's point, or for a step that frames a whole journey, where it ends. */
+function placeOf(index: ContentIndex, step: Step, beat: number): LatLon | undefined {
+  if (step.kind === 'moment' && step.journey && !beatStage(step, beat)) {
+    const j = index.journeys.find((x) => x.id === step.journey);
+    if (j) return resolverOf(index)(j.waypoints[j.waypoints.length - 1].at);
+  }
+  return cameraFor(index, step, beat).at;
+}
+
+/**
+ * The camera move from one step to another: along the journey that links their places when there is one
+ * (the move then reads as travelling, with time running along), else a plain flight.
+ */
+export function cameraBetween(index: ContentIndex, from: { step: Step; beat: number } | undefined, step: Step, beat: number): CameraTarget {
+  const target = cameraFor(index, step, beat);
+  if (!from) return target;
+  const a = placeOf(index, from.step, from.beat), b = placeOf(index, step, beat);
+  if (!a || !b || distanceKm(a, b) < 1) return target;
+  const journeyOf = (s: Step) => (s.kind === 'moment' ? s.journey : undefined);
+  const candidates = travelCandidates(
+    index.journeys,
+    { id: from.step.id, journey: journeyOf(from.step), year: from.step.year },
+    { id: step.id, journey: journeyOf(step), year: step.year, until: step.until },
+  );
+  const route = travelRoute(a, b, candidates, resolverOf(index));
+  if (!route) return target;
+  return { ...target, route: { points: route.points, times: route.times, holdTime: Math.max(route.times[route.times.length - 1], stepTime(step)) } };
+}
+
 export function goToStep(index: ContentIndex, id: string, opts: { fly?: boolean; beat?: number } = {}) {
   const step = index.steps.find((s) => s.id === id);
   if (!step) return;
   const beat = step.kind === 'moment' ? Math.max(0, Math.min(opts.beat ?? 0, step.beats.length - 1)) : 0;
   const s = useStore.getState();
+  const prev = index.steps.find((x) => x.id === s.stepId);
+  const from = prev ? { step: prev, beat: s.beat } : undefined;
   s.setStep(step.id, step.year, lightingOf(step, beat), beat);
   s.select(null);
-  if (opts.fly !== false) s.flyTo(cameraFor(index, step, beat));
+  if (opts.fly !== false) s.flyTo(cameraBetween(index, from, step, beat));
 }
 
 /** Moves to another beat of the current step. The camera moves only if the beat asks for it or changes stage. */
@@ -82,7 +116,7 @@ export function goToBeat(index: ContentIndex, beat: number) {
   s.setBeat(beat, lightingOf(step, beat));
   s.select(null);
   const b = step.beats[beat];
-  if (b.camera || beatStage(step, beat) !== beatStage(step, from) || step.beats[from]?.camera) s.flyTo(cameraFor(index, step, beat));
+  if (b.camera || beatStage(step, beat) !== beatStage(step, from) || step.beats[from]?.camera) s.flyTo(cameraBetween(index, { step, beat: from }, step, beat));
 }
 
 export function tourStep(index: ContentIndex, dir: 1 | -1) {

@@ -22,13 +22,15 @@ export function useVisibleJourneys(): JourneyAt[] {
   const index = use(loadIndex());
   const year = useStore((s) => s.year);
   const stepId = useStore((s) => s.stepId);
+  const travel = useStore((s) => s.travel?.time);
   return useMemo(() => {
     const step = stepId ? index.steps.find((s) => s.id === stepId) : undefined;
-    const T = stepTime(step ?? { year });
+    // While the camera travels a journey, time runs with it (src/state/travel.ts).
+    const T = travel ?? stepTime(step ?? { year });
     const pos = new Map(index.locations.map((l) => [l.id, l.position]));
     const resolve = (at: string | LatLon) => (typeof at === 'string' ? pos.get(at) : at);
     return index.journeys.map((j) => journeyAt(j, T, resolve)).filter((x): x is JourneyAt => x !== null);
-  }, [index, year, stepId]);
+  }, [index, year, stepId, travel]);
 }
 
 export function Journeys() {

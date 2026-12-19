@@ -6,7 +6,7 @@ _Last updated 2026-12-19. Read this first when starting a session, and update it
 Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-session.md); its decisions are in [decisions.md](decisions.md) under "Phase 2 planning".
 
 - Milestones 1 (engine) and 2 (N3 rebuild, approved) are done.
-- **Milestone 3 (N1, N2, N5, N9, N11) is built and reviewed; the user's fix list is in [milestone-3-feedback.md](milestone-3-feedback.md)**. The 11 scene fixes are done; still to do: cloudy portals, journey transitions along the trail, and scripture-first text. Approval waits on those.
+- **Milestone 3 (N1, N2, N5, N9, N11) is built and reviewed; the user's fix list is in [milestone-3-feedback.md](milestone-3-feedback.md)**. The 11 scene fixes are done; journey transitions now travel along the trail (decisions.md). Still to do: cloudy portals and scripture-first text. Approval waits on those.
 - The painted land (trails, slopes, colour) is still awaiting the user's look.
 
 ## Next

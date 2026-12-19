@@ -27,6 +27,8 @@ export function Scrubber() {
   const current = stepId ? index.steps.findIndex((s) => s.id === stepId) : -1;
   const shown = drag ?? current;
   const visitIndex = index.steps.findIndex((s) => s.year === 34 && s.era === 'christ');
+  // While the camera travels a journey, the year counts along with it.
+  const travelYear = useStore((s) => (s.travel?.moving ? Math.floor(s.travel.time) || 1 : null));
 
   const posToIndex = (clientX: number) => {
     const r = bar.current!.getBoundingClientRect();
@@ -101,7 +103,7 @@ export function Scrubber() {
       {shown >= 0 && (
         <div className="thumb" style={{ left: `${(layout.x(shown) + layout.slot / 2) * 100}%` }}>
           <span className="year-label" data-testid="year-label">
-            {formatYear(index.steps[shown].year, index.steps[shown].approx)}
+            {travelYear !== null && drag === null ? formatYear(travelYear) : formatYear(index.steps[shown].year, index.steps[shown].approx)}
           </span>
         </div>
       )}
@@ -119,13 +121,14 @@ export function TourControls() {
   const { playing, order, mode, stepId, beat } = useStore();
   const { setPlaying, setOrder, setMode } = useStore.getState();
 
-  // Play: advance after the beat's (or the step's) dwell time.
+  // Play: advance after the beat's (or the step's) dwell time, counted from the end of any journey travel.
+  const travelling = useStore((s) => !!s.travel?.moving);
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || travelling) return;
     const step = stepId ? index.steps.find((s) => s.id === stepId) : undefined;
     const t = setTimeout(() => tourStep(index, 1), (step ? beatDwell(step, beat) : 0.5) * 1000);
     return () => clearTimeout(t);
-  }, [playing, stepId, beat, index]);
+  }, [playing, travelling, stepId, beat, index]);
 
   return (
     <div className="tour">
