@@ -12,12 +12,15 @@ states:
     refs: [ 1ne.17.5-8 ]
 # The camp by the seashore (1 Ne 17:5-6): the sea Irreantum along the south, the tents back from the beach, and
 # the "much fruit and also wild honey" in the fruit trees (painted with a hive) and palms behind. The level pad
-# stops short of the drawn coast, so `sea` pieces (30 m of shore, 430 m drawn at scale 3.6) curve round its south
-# side with their shoreline about 470 m out and their water running on past the pad's edge.
+# stops short of the drawn coast, so one `sea` path curves round its south
+# side, its shoreline about 470 m out and its water running on past the pad's edge.
 elements:
-  - { id: sea-sw, type: kit, piece: sea, scale: 3.6, offset: [-330, -380], rotation: 40 }
-  - { id: sea-s, type: kit, piece: sea, scale: 3.6, offset: [0, -470] }
-  - { id: sea-se, type: kit, piece: sea, scale: 3.6, offset: [330, -380], rotation: -40 }
+  - id: sea-irreantum
+    type: kit
+    piece: sea
+    offset: [0, -470]
+    width: 2600
+    path: [[-1800, -40], [-1200, -70], [-720, -130], [-560, -250], [-330, -380], [-150, -450], [0, -470], [150, -450], [330, -380], [560, -250], [720, -130], [1200, -70], [1800, -40]]
   - id: tent-of-lehi-bountiful
     type: scenery
     art: tent-lehi

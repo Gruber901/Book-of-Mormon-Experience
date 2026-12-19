@@ -52,7 +52,7 @@ beats:
     lighting: day
     camera: { at: [-80, -20], distance: 320, tilt: 60 }
     elements:
-      - { id: lehi, type: cutout, character: lehi, pose: exhort, offset: [-14, -6] }
+      - { id: lehi, type: cutout, character: lehi, pose: exhort, flip: true, offset: [-14, -6] }
       - { id: laman, type: cutout, character: laman, pose: arms-crossed, offset: [-52, -20] }
       - { id: lemuel, type: cutout, character: lemuel, pose: listen, offset: [-80, -8] }
       - { id: sariah, type: cutout, character: sariah, pose: mourn, offset: [30, 22] }

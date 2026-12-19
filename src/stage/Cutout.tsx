@@ -175,9 +175,11 @@ export type CutoutProps = {
   lying?: boolean;
   banner?: string;
   onBannerClick?: () => void;
+  /** Mirrored left to right. */
+  flip?: boolean;
 };
 
-export function Cutout({ character, look, art, lying, banner, onBannerClick }: CutoutProps) {
+export function Cutout({ character, look, art, lying, banner, onBannerClick, flip }: CutoutProps) {
   const { name, group } = character;
   const divine = group === 'divine';
   const fallback = useMemo(() => figureTexture({ ...character, look: look ?? character.look }), [character, look]);
@@ -218,7 +220,7 @@ export function Cutout({ character, look, art, lying, banner, onBannerClick }: C
             <spriteMaterial map={glowTexture()} transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
           </sprite>
         )}
-        <mesh position={[0, rotZ ? w / 2 : ch / 2, 0]} rotation={[0, 0, rotZ]} {...name_.handlers}>
+        <mesh position={[0, rotZ ? w / 2 : ch / 2, 0]} rotation={[0, 0, rotZ]} scale={[flip ? -1 : 1, 1, 1]} {...name_.handlers}>
           <planeGeometry args={[w, ch]} />
           <meshBasicMaterial map={painted ?? fallback} transparent alphaTest={0.05} side={DoubleSide} toneMapped={false} />
         </mesh>
@@ -234,7 +236,7 @@ export function Cutout({ character, look, art, lying, banner, onBannerClick }: C
  * A painted flat standing in the diorama: an object standee (billboarded, on a small base) or a set-piece
  * (fixed, facing its element's rotation, like a pop-up page). Width in metres before the piece scale.
  */
-export function PaintedFlat({ art, width, billboard, base, lie = false }: { art: ArtImage; width: number; billboard: boolean; base: boolean; lie?: boolean }) {
+export function PaintedFlat({ art, width, billboard, base, lie = false, flip = false }: { art: ArtImage; width: number; billboard: boolean; base: boolean; lie?: boolean; flip?: boolean }) {
   const tex = useArtTexture(art);
   const card = useRef<Group>(null);
   useFrame(({ camera }) => {
@@ -258,7 +260,7 @@ export function PaintedFlat({ art, width, billboard, base, lie = false }: { art:
     <group>
       {base && <GroundShadow width={w * 0.9} depth={w * 0.35} />}
       <group ref={card}>
-        <mesh position={[0, h / 2, 0]}>
+        <mesh position={[0, h / 2, 0]} scale={[flip ? -1 : 1, 1, 1]}>
           <planeGeometry args={[w, h]} />
           <meshBasicMaterial map={tex} transparent alphaTest={0.05} side={DoubleSide} toneMapped={false} />
         </mesh>

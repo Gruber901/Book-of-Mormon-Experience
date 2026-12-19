@@ -184,6 +184,8 @@ const ElementBase = {
   /** Degrees, clockwise from north. */
   rotation: z.number().default(0),
   scale: z.number().positive().default(1),
+  /** Mirrors a painted figure or flat left to right, so it faces the other way. */
+  flip: z.boolean().default(false),
   /** Only shown while the year is in this range (armies arrive, walls go up). */
   range: TimeRange.optional(),
   /** Only shown while the stage is in one of these appearance states. */
@@ -200,6 +202,10 @@ const KitElement = z.strictObject({
   color: HexColor.optional(),
   /** A named variation the piece understands (a `beast` is `ox`, `goat`, `horse`...). */
   variant: z.string().optional(),
+  /** `stream` and `sea` only: drawn smoothly along these stage offsets instead of as one segment (a `sea`'s water lies to the right going along). */
+  path: z.array(Offset).min(2).optional(),
+  /** Metres: a path `stream`'s water width (default 30) or a path `sea`'s reach out from the shore (default 400). */
+  width: z.number().positive().optional(),
 });
 /** A character standee. */
 const CutoutElement = z.strictObject({

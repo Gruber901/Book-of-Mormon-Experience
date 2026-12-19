@@ -15,11 +15,14 @@ states:
     note: Lamanite settlement
 # The landing (1 Ne 18:23-25): the west seashore, with the sea along the stage's west side; tents back from the
 # beach and the forest edge to the east, where the beasts are found. The location sits just inside the drawn
-# coast, so `sea` pieces (430 m drawn at scale 3.6, water to their outer side) curve round the pad's west edge.
+# coast, so one `sea` path (water to its outer side) curves round the pad's west edge.
 elements:
-  - { id: sea-nw, type: kit, piece: sea, scale: 3.6, offset: [-400, 300], rotation: 130 }
-  - { id: sea-w, type: kit, piece: sea, scale: 3.6, offset: [-490, 0], rotation: 90 }
-  - { id: sea-sw, type: kit, piece: sea, scale: 3.6, offset: [-400, -300], rotation: 50 }
+  - id: sea-west
+    type: kit
+    piece: sea
+    offset: [-490, 0]
+    width: 2600
+    path: [[-170, 1800], [-210, 1200], [-250, 700], [-330, 480], [-400, 300], [-470, 130], [-490, 0], [-470, -130], [-400, -300], [-330, -480], [-250, -700], [-210, -1200], [-170, -1800]]
   - id: tent-of-lehi-landing
     type: scenery
     art: tent-lehi

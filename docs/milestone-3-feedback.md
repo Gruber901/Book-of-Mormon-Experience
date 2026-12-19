@@ -15,14 +15,36 @@ _Written 2026-12-19. Built in `d5a84dd`; the user hasn't reviewed it yet. Read [
 - N11 beat 4 is the Christ beat: Nephi reads to his family at dusk, with the caption from 1 Ne 19:10. Nothing of the Passion is shown.
 - Ship and frame are at scale 2.2–2.5, about four figures long.
 
+## The user's feedback (2026-12-19)
+Tested from 600 BC through the reading order. Not approved yet; fix these, then show again.
+
+**Scenes** (beat numbers are 1-based)
+- [x] `n1-lehis-vision` 1: flip Lehi so he faces the pillar of fire.
+- [ ] `n1-lehis-vision` 2: replace the golden portal ring with a cloudy opening that blends smoothly out of the scene (all portals).
+- [x] `n1-lehis-vision` 3: flip the mocking people so they face Lehi.
+- [x] `n2-into-the-wilderness` 3: river wider and more curvy.
+- [x] `n2-into-the-wilderness` 4: the river behind the two boys is chopped into pieces; make it one connected river.
+- [x] `n5-tree-of-life` 2: flip Lehi so he faces the boys.
+- [x] `n9-the-ship` 1: one seamless ocean (now three choppy blocks); default view must show the tents and trees.
+- [x] `n9-the-ship` 2: default zoom too close.
+- [x] `n9-the-ship` 3: Nephi bigger.
+- [x] `n9-the-ship` 4: seamless ocean.
+- [x] `n11-the-promised-land` 1: seamless ocean.
+- [x] `n11-the-promised-land` 2: the garden stands upright; lay it flat on the ground.
+
+**General**
+- [ ] Geographic transitions are too fast: the camera should travel along the drawn trail, so it reads as a journey.
+- [ ] Text: drop the paraphrased summaries. Almost all text should be the Book of Mormon's own words, with a few key verses in the side panel, and each step shows the chapters it covers (e.g. "1 Nephi 1:1–19" or "1 Nephi 1–3").
+
+Scene fixes done 2026-12-19 (11 of 12; the portal look is its own task). Figures take `flip: true` to face the other way; rivers and shores are now one smooth `stream`/`sea` piece along a `path` (see authoring.md).
+
 ## How to change things fast
 - Placement is in `content/stages/*.yaml` (lasting things) and `content/moments/lehi-nephi/n*.yaml` (beats). Run `npm run build:content` after every yaml edit, or the app shows stale data.
 - Figures are 7 m before scaling; a `scenery` element's `width` is in the same units (tent 34, altar 6, beast 5–11).
 - `rotation` is degrees clockwise from north. A `sea` piece's water lies to its south at 0, so outward-facing pieces take rotation = −90 − θ, where θ is the outward angle from east. A `stream` runs north–south at 0.
 - Camera `heading` is the direction looked: 180 looks south, 270 west. Set `at` 30–60 m to the screen's left of the subject, which the info panel covers.
-- Painted figures point the way they're drawn (Nephi's `speak` points to screen-right and his `stretch-hand` to screen-left; the brothers' `mock` points right). To aim a gesture, move the person instead.
+- Painted figures point the way they're drawn (Nephi's `speak` points to screen-right and his `stretch-hand` to screen-left; the brothers' `mock` points right). To aim a gesture, move the person or set `flip: true`.
 
 ## Gotchas
 - The Browser pane draws a blank canvas (no WebGL), so check scenes with `tools/screenshots.ts` (see status.md) and review several at once with `tools/contact-sheet.ts`.
 - New World lat/lon in a URL must go through `enlargeNewWorld` (`src/globe/enlarge.ts`), or the camera lands kilometres off.
-- A wide view of Bountiful shows a thin sandy band between the `sea` pieces and the globe's sea; it hasn't been fixed.

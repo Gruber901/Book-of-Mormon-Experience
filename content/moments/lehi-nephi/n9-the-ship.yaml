@@ -12,8 +12,8 @@ props: [ nephis-ship ]
 summary: After eight years in the wilderness the family reaches a land they call Bountiful by the sea. The Lord shows Nephi how to build a ship; when his brothers mock and seek to throw him into the sea, the Lord shakes them through Nephi, and together they finish a ship of exceeding fine workmanship.
 refs: [ 1ne.17, 1ne.18.1-4 ]
 # Four beats (milestone 3): the seashore, the forge and the mocking, the Lord shaking the brothers before the
-# ship's frame, and the finished ship. Beats 1 and 4 look south over the beach to the sea (heading 180, so the
-# camera's `at` sits east of the subject to clear the info panel); beats 2 and 3 look north to the work.
+# ship's frame, and the finished ship. Beat 1 looks north from over the sea to the family, tents and trees;
+# beat 4 looks south to the ship (heading 180, so `at` sits east of the subject); beats 2 and 3 look north to the work.
 beats:
   - id: the-seashore
     title: By the seashore
@@ -21,7 +21,7 @@ beats:
     refs: [ 1ne.17.1-6 ]
     caption: "\"we were exceedingly rejoiced when we came to the seashore\" (1 Ne 17:6)"
     lighting: day
-    camera: { at: [50, -330], distance: 380, tilt: 50, heading: 180 }
+    camera: { at: [-70, -250], distance: 780, tilt: 64 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: rejoice, offset: [-30, -350] }
       - { id: sariah, type: cutout, character: sariah, pose: rejoice, offset: [-2, -338] }
@@ -36,7 +36,7 @@ beats:
     refs: [ 1ne.17.7-19 ]
     caption: "\"Our brother is a fool, for he thinketh that he can build a ship\" (1 Ne 17:17)"
     lighting: day
-    camera: { at: [-230, -90], distance: 320, tilt: 58 }
+    camera: { at: [-230, -90], distance: 460, tilt: 55 }
     elements:
       - id: forge
         type: scenery
@@ -72,7 +72,7 @@ beats:
       - { id: ore-outcrop, type: scenery, art: ore-copper, width: 22, offset: [-290, 10] }
       - { id: timber, type: scenery, art: timber-stack, width: 13, offset: [150, -70] }
       - { id: ship-frame, type: kit, piece: ship-frame, scale: 2.2, offset: [20, -120] }
-      - { id: nephi, type: cutout, character: nephi, pose: stretch-hand, offset: [70, -232] }
+      - { id: nephi, type: cutout, character: nephi, pose: stretch-hand, scale: 1.6, offset: [70, -232] }
       - { id: laman, type: cutout, character: laman, pose: shaken, offset: [0, -246] }
       - { id: lemuel, type: cutout, character: lemuel, pose: shaken, offset: [-34, -232] }
   - id: exceedingly-fine

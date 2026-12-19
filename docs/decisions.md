@@ -154,3 +154,7 @@ User feedback on the Valley of Lemuel: the land was nearly two colours, its slop
 - **Sea at a stage is drawn with `sea` kit pieces.** A level pad never quite meets the globe's sea, so three `sea` pieces curve round the pad's sea side (south at Bountiful, west at the landing), their water running past the pad's edge.
 - **Beats that face the sea turn the camera** (`heading: 180` at Bountiful, `270` at the landing) so the sea and the ship lie beyond the family instead of behind the camera.
 - **N11's Christ beat stays plain**: Nephi reads and testifies to his family at dusk, with the caption from 1 Ne 19:10 ("yieldeth himself... as a man, into the hands of wicked men, to be lifted up"). The text names the scourging and the cross; the scene shows none of it.
+
+## Milestone 3 feedback: scene fixes (2026-12-19)
+- **`flip`** on any element mirrors a painted figure or flat, so figures face who they speak to without new art.
+- **Rivers and shores follow a `path`.** Chained `stream` and `sea` segments looked choppy; a `path` draws one smooth Catmull-Rom band instead (the valley of Lemuel, Bountiful and the land of first inheritance). The river Laman is 34 m wide and joins the camp mat's painted stream at both edges. A sea's open water is filled out radially from the stage's centre past the stage pad (2600 m), in a colour that, lit, matches the globe's shallows, so the stage sea runs into the globe's sea without a seam.

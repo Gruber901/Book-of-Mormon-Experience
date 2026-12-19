@@ -14,7 +14,7 @@ states:
 # the east, running south toward the Red Sea (2:8). Painted set-pieces (docs/art/prompts-batch-2.md). Tents are
 # sized so the figures could walk in under the front edge; the altar stands about waist high. The river comes in
 # from the west, crosses the camp's north side as the mat's own painted stream, and leaves its east edge to run
-# south as kit `stream` pieces.
+# south; both kit stretches are smooth `stream` paths.
 elements:
   - { id: camp-ground, type: scenery, art: camp-ground, lie: true, width: 125, offset: [-10, 40] }
   - id: tent-of-lehi
@@ -39,26 +39,20 @@ elements:
       title: The altar of stones
       text: Lehi built an altar of stones by the river when they first camped in the valley, and gave thanks unto the Lord. When his sons return with the plates, the family offers sacrifice and burnt offerings here.
       refs: [ 1ne.2.7, 1ne.5.9 ]
-  - { id: river-1, type: kit, piece: stream, offset: [237, -340], rotation: -9 }
-  - { id: river-2, type: kit, piece: stream, offset: [231, -300], rotation: -6 }
-  - { id: river-3, type: kit, piece: stream, offset: [228, -260], rotation: -3 }
-  - { id: river-4, type: kit, piece: stream, offset: [227, -220], rotation: 0 }
-  - { id: river-5, type: kit, piece: stream, offset: [228, -180], rotation: 3 }
-  - { id: river-6, type: kit, piece: stream, offset: [231, -140], rotation: 6 }
-  - { id: river-7, type: kit, piece: stream, offset: [237, -100], rotation: 9 }
-  - { id: river-8, type: kit, piece: stream, offset: [243, -60], rotation: 10 }
-  - { id: river-9, type: kit, piece: stream, offset: [251, -20], rotation: 11 }
-  - { id: river-10, type: kit, piece: stream, offset: [259, 20], rotation: 11 }
-  - { id: river-11, type: kit, piece: stream, offset: [267, 60], rotation: 10 }
-  - { id: river-12, type: kit, piece: stream, offset: [252, 90], rotation: -50 }
-  # Upstream: the mat's own painted stream carries the river across the camp's north side; these pieces feed
-  # it from the west, where it leaves the mat's west edge.
-  - { id: river-up-1, type: kit, piece: stream, offset: [-270, 114], rotation: 88 }
-  - { id: river-up-2, type: kit, piece: stream, offset: [-324, 116], rotation: 82 }
-  - { id: river-up-3, type: kit, piece: stream, offset: [-362, 124], rotation: 76 }
-  - { id: river-up-4, type: kit, piece: stream, offset: [-399, 136], rotation: 70 }
-  - { id: river-up-5, type: kit, piece: stream, offset: [-435, 151], rotation: 64 }
-  - { id: palm-river-1, type: kit, piece: palm, offset: [300, -150] }
+  # The river Laman leaves the mat's east edge and winds south toward the Red Sea; upstream it comes in from the west.
+  - id: river-laman
+    type: kit
+    piece: stream
+    offset: [290, -130]
+    width: 34
+    path: [[190, 94], [225, 66], [262, 38], [295, -5], [278, -65], [292, -130], [325, -195], [305, -265], [275, -335], [290, -420], [320, -520]]
+  - id: river-upstream
+    type: kit
+    piece: stream
+    offset: [-400, 150]
+    width: 34
+    path: [[-190, 124], [-225, 104], [-270, 102], [-320, 118], [-370, 138], [-420, 150], [-470, 140], [-525, 165], [-595, 215]]
+  - { id: palm-river-1, type: kit, piece: palm, offset: [355, -110] }
   - { id: palm-river-2, type: kit, piece: palm, offset: [215, 60] }
   - { id: palm-river-3, type: kit, piece: palm, offset: [305, 190] }
   - { id: rock-1, type: kit, piece: rock, offset: [-330, 200], scale: 2 }

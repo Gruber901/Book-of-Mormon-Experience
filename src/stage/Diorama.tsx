@@ -139,6 +139,7 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
           art={figureArt(art, el.character, el.pose)}
           lying={pose?.lying}
           banner={banner}
+          flip={el.flip}
           onBannerClick={teaching ? () => select({ kind: 'teaching', id: teaching.id, title: teaching.title, text: teaching.summary, refs: teaching.keyVerses.length ? teaching.keyVerses : teaching.refs }) : undefined}
         />
       );
@@ -147,7 +148,7 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
     case 'object': {
       const o = index.objects.find((x) => x.id === el.object);
       const img = objectArt(art, el.object, el.variant);
-      body = img ? <PaintedFlat art={img} width={OBJECT_M} billboard base /> : <ObjectStandee name={o?.name ?? el.object} kind={o?.kind ?? 'artifact'} />;
+      body = img ? <PaintedFlat art={img} width={OBJECT_M} billboard base flip={el.flip} /> : <ObjectStandee name={o?.name ?? el.object} kind={o?.kind ?? 'artifact'} />;
       break;
     }
     case 'scenery': {
@@ -157,9 +158,9 @@ function ElementView({ el, index }: { el: ElementT; index: ContentIndex }) {
       const variant = isKitPiece(el.art) ? undefined : el.art.split('-').slice(1).join('-');
       body = img ? (
         // `width` is the painting's own size; `scale` only enlarges the kit piece shown until it arrives.
-        <PaintedFlat art={img} width={el.width / el.scale} billboard={false} base={false} lie={el.lie} />
+        <PaintedFlat art={img} width={el.width / el.scale} billboard={false} base={false} lie={el.lie} flip={el.flip} />
       ) : !el.lie && isKitPiece(piece) ? (
-        <KitPiece el={{ id: el.id, type: 'kit', piece, variant, offset: el.offset, rotation: el.rotation, scale: el.scale }} />
+        <KitPiece el={{ id: el.id, type: 'kit', piece, variant, offset: el.offset, rotation: el.rotation, scale: el.scale, flip: false }} />
       ) : null;
       break;
     }
@@ -256,9 +257,9 @@ function StandeeCrowd({ el }: { el: Extract<ElementT, { type: 'crowd' }> }) {
         return (
           <group key={p.id} position={[p.x, 0, p.z]}>
             {img ? (
-              <PaintedFlat art={img} width={(FIGURE_M * img.w) / img.h} billboard base />
+              <PaintedFlat art={img} width={(FIGURE_M * img.w) / img.h} billboard base flip={el.flip} />
             ) : (
-              <Cutout character={{ id: p.id, name, group: el.people === 'israelite' || el.people === 'nephite' || el.people === 'lamanite' || el.people === 'jaredite' ? el.people : 'other', roles: [], look: p.look }} look={p.look} />
+              <Cutout character={{ id: p.id, name, group: el.people === 'israelite' || el.people === 'nephite' || el.people === 'lamanite' || el.people === 'jaredite' ? el.people : 'other', roles: [], look: p.look }} look={p.look} flip={el.flip} />
             )}
           </group>
         );

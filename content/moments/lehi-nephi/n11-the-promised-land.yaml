@@ -51,6 +51,7 @@ beats:
         type: scenery
         art: field-sprouts
         width: 28
+        lie: true
         offset: [130, -90]
         rotation: 90
         hotspot:

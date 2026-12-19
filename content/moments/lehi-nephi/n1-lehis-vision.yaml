@@ -39,7 +39,7 @@ beats:
           title: The pillar of fire
           text: As Lehi prays, a pillar of fire comes and dwells upon a rock before him, and he sees and hears much.
           refs: [ 1ne.1.5-6 ]
-      - { id: lehi, type: cutout, character: lehi, pose: quake, offset: [-468, -398] }
+      - { id: lehi, type: cutout, character: lehi, pose: quake, flip: true, offset: [-468, -398] }
   - id: the-vision
     title: Carried away in a vision
     text: Lehi returns to his own house and casts himself upon his bed, overcome with the Spirit. He sees the heavens open and God sitting upon His throne, and One descending out of the midst of heaven, with twelve others following; the first gives him a book to read.
@@ -66,4 +66,4 @@ beats:
     camera: { at: [-90, 80], distance: 300, tilt: 55 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: speak, offset: [-80, 100] }
-      - { id: mockers, type: crowd, people: israelite, count: 7, spread: 36, pose: mock, art: townsperson, label: The people of Jerusalem, offset: [-12, 92] }
+      - { id: mockers, type: crowd, people: israelite, count: 7, spread: 36, pose: mock, art: townsperson, flip: true, label: The people of Jerusalem, offset: [-12, 92] }

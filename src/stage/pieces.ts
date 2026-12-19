@@ -8,7 +8,66 @@ import type { KitPiece } from '../data/kit-pieces';
 import { PALETTE } from '../style/palette';
 
 type V3 = [number, number, number];
-export type PieceOpts = { color?: string; seed: number; variant?: string };
+export type PieceOpts = { color?: string; seed: number; variant?: string; path?: [number, number][]; width?: number };
+
+/** A smooth curve (Catmull-Rom) through `path` ([east, north] metres), as [x, z] points about `step` m apart. */
+function smoothPath(path: [number, number][], step = 6): [number, number][] {
+  const p = path.map(([e, n]) => [e, -n] as [number, number]);
+  const out: [number, number][] = [];
+  for (let i = 0; i + 1 < p.length; i++) {
+    const [p0, p1, p2, p3] = [p[Math.max(i - 1, 0)], p[i], p[i + 1], p[Math.min(i + 2, p.length - 1)]];
+    const k = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / step));
+    for (let j = 0; j < k; j++) {
+      const t = j / k, t2 = t * t, t3 = t2 * t;
+      const f = (a: number, b: number, c: number, d: number) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  out.push(p[p.length - 1]);
+  return out;
+}
+
+/** A band beside a curve, from `a` to `b` metres to its right (negative is left), at height `y`. */
+function band(b: Builder, pts: [number, number][], a: number, c: number, y: number, color: string, pattern: Pattern) {
+  let s = 0;
+  const side = pts.map((q, i) => {
+    const [x0, z0] = pts[Math.max(i - 1, 0)], [x1, z1] = pts[Math.min(i + 1, pts.length - 1)];
+    const l = Math.hypot(x1 - x0, z1 - z0) || 1;
+    return [-(z1 - z0) / l, (x1 - x0) / l];
+  });
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+    const at = (k: number, o: number) => [pts[k][0] + side[k][0] * o, y, pts[k][1] + side[k][1] * o] as [number, number, number];
+    b.poly([at(i, a), at(i, c), at(i + 1, c), at(i + 1, a)], color, pattern, [[s, a], [s, c], [s + d, c], [s + d, a]]);
+    s += d;
+  }
+}
+
+/** A river along `path`, `width` metres of water between earthen banks, with reeds. */
+function riverAlong(b: Builder, o: PieceOpts) {
+  const pts = smoothPath(o.path!), w = (o.width ?? 30) / 2, r = rng(o.seed);
+  band(b, pts, -w - 7, w + 7, 0.2, '#b39a6a', PAT.earth);
+  band(b, pts, -w, w, 0.3, o.color ?? '#5fb3b3', PAT.water);
+  for (let i = 0; i < pts.length; i += 2)
+    for (const sx of [-1, 1]) {
+      if (r() < 0.4) continue;
+      const [x, z] = pts[i], [x1, z1] = pts[Math.min(i + 1, pts.length - 1)], l = Math.hypot(x1 - x, z1 - z) || 1;
+      const off = sx * (w + 1 + r() * 4);
+      b.cylinder(0.2, 0.04, 3 + r() * 2.5, 4, [x - ((z1 - z) / l) * off, 0.2, z + ((x1 - x) / l) * off], '#6f8a3a', PAT.plain);
+    }
+}
+
+/** The sea along a shoreline `path`, the water to its right (walk the shore with the sea on your right hand), reaching `width` metres from the stage's centre. */
+function shoreAlong(b: Builder, o: PieceOpts) {
+  const pts = smoothPath(o.path!), w = o.width ?? 400;
+  band(b, pts, -35, 0, 0.25, '#d6c08e', PAT.earth);
+  band(b, pts, 0, 10, 0.4, '#f3f8f2', PAT.plain);
+  band(b, pts, 10, 150, 0.35, '#8fd6cc', PAT.water);
+  // Open water out to `w` m from the stage's centre, filled radially so wide curves never fold; lit, this matches the globe's shallows.
+  const inner = pts.map((q, i) => { const [x1, z1] = pts[Math.min(i + 1, pts.length - 1)], [x0, z0] = pts[Math.max(i - 1, 0)], l = Math.hypot(x1 - x0, z1 - z0) || 1; return [q[0] - ((z1 - z0) / l) * 150, q[1] + ((x1 - x0) / l) * 150]; });
+  const at = (q: number[], r = 1) => [q[0] * r, 0.3, q[1] * r] as [number, number, number], far = (q: number[]) => at(q, w / (Math.hypot(q[0], q[1]) || 1));
+  for (let i = 0; i + 1 < inner.length; i++) b.poly([at(inner[i]), far(inner[i]), far(inner[i + 1]), at(inner[i + 1])], o.color ?? '#99e1c8', PAT.plain, [[0, 0], [0, 0], [0, 0], [0, 0]]);
+}
 
 /** A small seeded random stream. */
 export function rng(seed: number) {
@@ -526,6 +585,7 @@ function houseOpen(b: Builder, o: PieceOpts) {
 
 /** A stretch of river, 40 m, running north and south (rotate it): water between earthen banks, with reeds. */
 function stream(b: Builder, o: PieceOpts) {
+  if (o.path) return riverAlong(b, o);
   const r = rng(o.seed);
   // A little longer than 40 m so consecutive pieces overlap where a river bends.
   const L = 11, w = 3.6;
@@ -542,6 +602,7 @@ function stream(b: Builder, o: PieceOpts) {
 
 /** The sea's edge along 30 m of shore (120 m drawn): wet sand, a line of foam, the shallows and the deeper water, which lie to the piece's south (+z). */
 function sea(b: Builder, o: PieceOpts) {
+  if (o.path) return shoreAlong(b, o);
   const L = 30;
   b.box([L, 0.05, 2.4], [0, 0.02, -1.2], '#d6c08e', PAT.earth, { ink: false });
   b.box([L, 0.07, 0.7], [0, 0.03, 0.35], '#f3f8f2', PAT.plain, { ink: false });
