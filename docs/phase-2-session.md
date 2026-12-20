@@ -227,6 +227,7 @@ The second frame at N5 opens a world of seven framed vignettes, as decided above
 - **A night sky for dioramas:** `lighting: night` darkens the sky and the light around the stage, not only the grade. It should be storybook night, deep blue, not black.
 - **Animated pieces**, shader-only or uniform-driven: the pillar of fire (N1), the Liahona's spindles (N6), the ship rocking (N10).
 - **Stage tags declutter** by priority, like globe labels.
+- **Mini map (revisit later, not yet designed):** a small inset map of the world in a corner of the screen that marks where the current scene is, so the viewer keeps their bearings inside a diorama or portal.
 
 ## Milestone 8: Lehi's family tree and "Follow the Plates"
 
