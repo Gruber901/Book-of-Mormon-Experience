@@ -1,6 +1,6 @@
 # Status and next steps
 
-_Last updated 2026-12-19. Read this first when starting a session, and update it when you finish. Keep it to the current state and next steps; finished work goes to [history.md](history.md)._
+_Last updated 2026-12-20. Read this first when starting a session, and update it when you finish. Keep it to the current state and next steps; finished work goes to [history.md](history.md)._
 
 ## Where things stand
 Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-session.md); its decisions are in [decisions.md](decisions.md) under "Phase 2 planning".
@@ -9,12 +9,12 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 - **Milestone 3 (N1, N2, N5, N9, N11) is built and reviewed; the user's fix list is in [milestone-3-feedback.md](milestone-3-feedback.md)**. All of it is done: the 11 scene fixes, cloudy vision portals, journey transitions along the trail, and scripture-first text (the panel prints each beat's key verses and the step's chapters; paraphrase gone from those five steps). Waiting on the user's approval.
 - The painted land (trails, slopes, colour) is still awaiting the user's look.
 - **Scenes now appear one by one** (setting, then objects, then figures, 0.25 s apart), and N9's ship frame and ship build plank by plank.
-- **The second milestone-3 review (12 items) is fixed** (section 2 of [milestone-3-feedback.md](milestone-3-feedback.md)), including the rule that a big stage is first seen whole while it builds. Not committed yet; waiting on the user's look.
+- **The second milestone-3 review (12 items) is fixed** (section 2 of [milestone-3-feedback.md](milestone-3-feedback.md)), including the rule that a big stage is first seen whole while it builds. Committed; waiting on the user's look.
 - **Public site:** https://book-of-mormon-explorer.alexgruber496.workers.dev (Cloudflare Workers). It rebuilds on every push to main and is unlisted (noindex).
 
 ## Next
 1. The user tests milestone 3 on the second laptop and approves it.
-2. Milestone 4: the Tree of Life portal. **The engine is built (2026-12-19) on a placeholder island; not committed, waiting on the user's look.** Click N5's cloud (or Next on N5's first scene) to pass through a white veil into the dream's seven scenes; its symbols glow on hover and open cards in the record's words; Next past the last scene (or "Leave the dream") returns to N5's second scene. `?portal=tree-of-life&beat=n` opens it directly. Nephi's cloud shows a "later release" card. Laid out (2026-12-20) after the user's reference: path up to the tree, the gulf and river down the right side, the building in the air across it. Contact sheet: `docs/screenshots/m4-dream-sheet.png`. **Batch 4 art is cut (2026-12-20)** into `public/art/` (scenery `dream-tree`, `dream-building`, `dream-spring`, `pilgrim-rod|lost|fruit|ashamed-N`; man-in-white `stand|lead|beckon`; new poses `walk-dark`, `partake`, `lost`, `hold-rod`, `turn-away`, `look-back`). **Wired in (2026-12-20):** the tree, building and spring are the paintings (billboarded, `Painted` in `src/portal/DreamWorld.tsx`); the family, Laman and Lemuel and Lehi use the new poses; the crowds are painted pilgrims (`art: pilgrim-rod|lost|fruit|ashamed`). Sheet refreshed. **Next:** the user's look, then commit milestone 4.
+2. **Milestone 4, the Tree of Life dream, is built with its art and committed (9406bbe, 2026-12-20); next is the user's feedback.** The notes for that session are in [milestone-4-handoff.md](milestone-4-handoff.md). `?portal=tree-of-life&beat=n` opens a scene directly; contact sheet `docs/screenshots/m4-dream-sheet.png`.
 3. Milestone 5: N4, N6, N7, N8, N10.
 4. Milestone 6: Nephi's vision.
 5. Milestone 7: lighting, motion and tags.
@@ -26,7 +26,6 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 
 ## Known gaps and rough edges
 - **The dream** paints the tree, building, spring and pilgrims (batch 4); the river, rod, path and mist stay code shapes. Play inside it dwells N5's 5 s a scene.
-- **Man in white art** is in `art-src/incoming/Luminous trio with gentle faces.png`, not cut yet (only the third pose has a beard). Faces are fine for him and angels; only Christ has none.
 - **Night** dioramas light their windows, but there is no darker sky or moonlight yet (milestone 7). Stage tag declutter is in milestone 7 too.
 - **Looks:** characters without an authored look get one from group and roles. Author looks as each diorama is built.
 - **Poses:** Nephi has no own `walk` or `listen` painting (they borrow `carry-tools` and `ponder`).
