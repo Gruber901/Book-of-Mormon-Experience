@@ -104,7 +104,22 @@ export function goToStep(index: ContentIndex, id: string, opts: { fly?: boolean;
   const from = prev ? { step: prev, beat: s.beat } : undefined;
   s.setStep(step.id, step.year, lightingOf(step, beat), beat);
   s.select(null);
-  if (opts.fly !== false) s.flyTo(cameraBetween(index, from, step, beat));
+  if (opts.fly !== false) s.flyTo(withOverview(index, from, step, beat, cameraBetween(index, from, step, beat)));
+}
+
+/**
+ * Arriving on a big stage whose scene is framed much closer than the stage's own view: first show the whole
+ * stage being built from its own camera, then fly in to the scene (user feedback, milestone 3 review).
+ */
+function withOverview(index: ContentIndex, from: { step: Step; beat: number } | undefined, step: Step, beat: number, target: CameraTarget): CameraTarget {
+  const id = beatStage(step, beat);
+  const stage = index.stages.find((x) => x.id === id);
+  const b = step.kind === 'moment' ? step.beats[beat] : undefined;
+  if (!stage || step.kind !== 'moment' || step.tier !== 'diorama' || !b?.camera || (from && beatStage(from.step, from.beat) === id)) return target;
+  const c = stage.camera, wide = Math.max(c.distance, stage.radius * 1.5);
+  if ((b.camera.distance ?? c.distance) * 1.5 > wide) return target;
+  const { route, ...scene } = target;
+  return { at: stage.anchor, distanceKm: (wide * STAGE_SCALE * LANDING_ZOOM) / 1000, tilt: c.tilt, heading: c.heading, route, then: { stage: stage.id, target: scene } };
 }
 
 /** Moves to another beat of the current step. The camera moves only if the beat asks for it or changes stage. */

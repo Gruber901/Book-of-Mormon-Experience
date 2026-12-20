@@ -7,5 +7,9 @@ approx: true
 stage: mountain-camp
 cast: [ nephi, lehi ]
 props: [ liahona ]
-summary: When Nephi breaks his steel bow, the family is without food and even Lehi murmurs. Nephi makes a bow of wood and asks his father where to hunt; Lehi humbles himself, the Liahona's writing shows the way, and Nephi brings back food to the camp.
 refs: [ 1ne.16.17-32 ]
+beats:
+  - id: the-broken-bow
+    title: The broken bow
+    refs: [ 1ne.16.17-32 ]
+    keyVerses: [ 1ne.16.23, 1ne.16.29 ]

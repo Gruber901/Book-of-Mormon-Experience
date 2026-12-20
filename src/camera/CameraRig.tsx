@@ -10,6 +10,8 @@ import { useStore } from '../state/store';
 import { loadSurface } from '../globe/surface';
 import { distanceKm } from '../globe/geo';
 import { openTile } from '../stage/openTile';
+import { revealDone } from '../stage/Diorama';
+import type { CameraTarget } from '../state/store';
 
 /** The view as of the last frame. Read it in useFrame; never mutate it. */
 export const liveView: View & { groundKm: number; tier: ReturnType<typeof tierOf> } = {
@@ -38,18 +40,17 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
     if (ownsTime(f)) useStore.getState().setTravel({ time: f!.holdTime!, moving: false });
   };
   const ground = useRef<number | null>(null);
+  // The flight to take once the camera has watched a stage's scene appear, and how long it has waited.
+  const next = useRef<{ stage: string; target: CameraTarget; waited: number } | null>(null);
+  const toView = (t: CameraTarget): View => ({ focus: t.at, distanceKm: t.distanceKm, tilt: t.tilt ?? view.current.tilt, heading: t.heading ?? 0 });
 
   // Start a flight whenever the store asks for one.
   const target = useStore((s) => s.cameraTarget);
   useEffect(() => {
     if (!target) return;
     if (ownsTime(fly.current)) stop(); // a beat's camera move ends the journey on the same step
-    const to: View = {
-      focus: target.at,
-      distanceKm: target.distanceKm,
-      tilt: target.tilt ?? view.current.tilt,
-      heading: target.heading ?? 0,
-    };
+    next.current = target.then ? { ...target.then, waited: 0 } : null;
+    const to = toView(target);
     if (target.instant) {
       view.current = to;
       fly.current = null;
@@ -71,6 +72,7 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
       el.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       mode = e.button === 2 || e.shiftKey ? 'turn' : 'pan';
+      next.current = null;
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
         pinch = Math.hypot(a.x - b.x, a.y - b.y);
@@ -113,6 +115,7 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
     const zoomBy = (k: number) => {
       const v = view.current;
       v.distanceKm = Math.min(MAX_DISTANCE_KM, Math.max(MIN_DISTANCE_KM, v.distanceKm * k));
+      next.current = null;
       stop();
     };
     const wheel = (e: WheelEvent) => {
@@ -148,6 +151,14 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
         if (!cur || cur.time !== time || cur.moving !== moving) useStore.getState().setTravel({ time, moving });
       }
       if (fl.t >= 1) stop();
+    } else if (next.current) {
+      // Hold on the overview until the scene has appeared (at most 8 s), then fly in to the first scene.
+      const n = next.current;
+      n.waited += dt;
+      if ((openTile.id === n.stage && revealDone() && n.waited > 1) || n.waited > 8) {
+        next.current = null;
+        fly.current = { f: flight(view.current, toView(n.target)), t: 0 };
+      }
     }
     const v = view.current;
     // Follow the terrain under the focus, smoothed so hills don't jolt the camera.

@@ -52,7 +52,9 @@ function node(t: TileKey, surface: Surface): Node {
   // A tight bounding sphere around the ground: centered at the land's height there, wide enough for the
   // corners and for hills of about the tile's own scale (big tiles allow for whole mountain ranges).
   const ll = vec3ToLatLon(b.center);
-  const ground = Math.max(0, surface.natural(b.center, ll, false, Math.max(2, cellKmAt(t.level) * 4)));
+  // `height`, not `natural`: on a stage pad the ground is flattened, and a sphere at the natural height
+  // culled pad tiles that were in view (milestone 3 review, the hole behind the river in N2).
+  const ground = Math.max(0, surface.height(b.center, ll, false, Math.max(2, cellKmAt(t.level) * 4)));
   const span = b.angle * EARTH_RADIUS;
   const radius = span * 1.05 + Math.min(36, 1 + span * 0.15);
   return { t, key: keyOf(t), center: b.center.clone().multiplyScalar(EARTH_RADIUS + ground), radius, angle: b.angle, maxLevel: storyMaxLevel(b.center, ll, b.angle, surface) };

@@ -30,7 +30,7 @@ beats:
     keyVerses: [ 1ne.18.23 ]
     caption: "\"we did arrive at the promised land; and we went forth upon the land, and did pitch our tents\" (1 Ne 18:23)"
     lighting: day
-    camera: { at: [-430, -60], distance: 420, tilt: 40, heading: 270 }
+    camera: { at: [-420, 70], distance: 920, tilt: 52 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: offer, offset: [-400, 0] }
       - { id: sariah, type: cutout, character: sariah, pose: rejoice, offset: [-385, 28] }
@@ -64,18 +64,18 @@ beats:
       - id: beast-ox
         type: scenery
         art: beast-ox
-        width: 11
+        width: 20
         offset: [330, -10]
         rotation: 90
         hotspot:
           title: Beasts in the forests
           text: The family finds beasts of every kind in the forests, the cow and the ox, the ass and the horse, the goat and the wild goat, for the use of men.
           refs: [ 1ne.18.25 ]
-      - { id: beast-cow, type: scenery, art: beast-cow, width: 10, offset: [310, 70], rotation: 90 }
-      - { id: beast-ass, type: scenery, art: beast-ass, width: 7, offset: [300, -90], rotation: 90 }
-      - { id: beast-horse, type: scenery, art: beast-horse, width: 10, offset: [345, -160], rotation: 90 }
-      - { id: beast-goat, type: scenery, art: beast-goat, width: 5, offset: [290, -220], rotation: 90 }
-      - { id: beast-wild-goat, type: scenery, art: beast-wild-goat, width: 6, offset: [330, -280], rotation: 90 }
+      - { id: beast-cow, type: scenery, art: beast-cow, width: 18, offset: [310, 70], rotation: 90 }
+      - { id: beast-ass, type: scenery, art: beast-ass, width: 13, offset: [300, -90], rotation: 90 }
+      - { id: beast-horse, type: scenery, art: beast-horse, width: 18, offset: [345, -160], rotation: 90 }
+      - { id: beast-goat, type: scenery, art: beast-goat, width: 9, offset: [290, -220], rotation: 90 }
+      - { id: beast-wild-goat, type: scenery, art: beast-wild-goat, width: 11, offset: [330, -280], rotation: 90 }
       - id: ore-gold
         type: scenery
         art: ore-gold
@@ -113,7 +113,7 @@ beats:
     lighting: dusk
     camera: { at: [-40, 50], distance: 390, tilt: 56 }
     elements:
-      - { id: nephi, type: cutout, character: nephi, pose: speak, offset: [-80, 66] }
+      - { id: nephi, type: cutout, character: nephi, pose: speak, flip: true, offset: [-80, 66] }
       - { id: plates-of-nephi, type: object, object: plates-of-nephi, offset: [-100, 56] }
       - { id: lehi, type: cutout, character: lehi, pose: stand, offset: [-30, 44] }
       - { id: sariah, type: cutout, character: sariah, pose: listen, offset: [0, 58] }

@@ -40,6 +40,18 @@ Text done 2026-12-19 for N1, N2, N5, N9 and N11: each beat prints 1–3 key vers
 
 Scene fixes done 2026-12-19. The portal look followed the same day: every portal is now a soft cloud parting on light (`src/stage/VisionCloud.tsx`). Figures take `flip: true` to face the other way; rivers and shores are now one smooth `stream`/`sea` piece along a `path` (see authoring.md).
 
+## Second review (2026-12-19), all done
+- [x] N1 s1: arriving on a big stage, the camera first shows the whole stage building, then flies to the scene (`withOverview` in `src/state/actions.ts`, `then` on `CameraTarget`; general rule).
+- [x] N2 s3: the hole behind the river. Terrain tiles on a stage pad were culled at the natural ground height, not the flattened one (`node()` in `src/globe/TerrainTiles.tsx`).
+- [x] N3 s1: camera lower (tilt 60).
+- [x] N3 s5: shadows and mats no longer show before their figure pops (`PopUp` hides the group until its turn).
+- [x] Portal clouds smaller (`PortalFrame` radius 2.8 × piece scale, was 4).
+- [x] N5 s4: Nephi moved clear of the portal.
+- [x] N7, N8: no written summary; one beat each with key verses (1 Ne 16:23, 29; 16:34, 39).
+- [x] N9 s1: the banner rises a fixed height in pixels above the speaker, clear of the people around.
+- [x] N9 s4: the ship's floor is laid with the keel, so no hole shows while the planks go on.
+- [x] N11 s1: wide view looking north (ship left, family centre, tents right). s2: animals 1.8× bigger. s4: Nephi faces his family.
+
 ## How to change things fast
 - Placement is in `content/stages/*.yaml` (lasting things) and `content/moments/lehi-nephi/n*.yaml` (beats). Run `npm run build:content` after every yaml edit, or the app shows stale data.
 - Figures are 7 m before scaling; a `scenery` element's `width` is in the same units (tent 34, altar 6, beast 5–11).

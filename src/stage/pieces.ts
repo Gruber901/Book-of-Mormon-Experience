@@ -463,14 +463,16 @@ function hull(b: Builder, len: number, beam: number, depth: number, color: strin
   const m = (p: V3): V3 => [p[0], p[1], -p[2]];
   const bow: V3 = [-len / 2, 0, 0];
   const step = (after: number, f: () => void) => (build ? b.part(after, bow, 0, f) : f());
-  step(0, () => {
-    for (let i = 0; i < n; i++) b.quad(m(keel[i]), m(keel[i + 1]), keel[i + 1], keel[i], '#6e4a30', PAT.wood, false);
-  });
   // Between keel and deck the side bellies out a little.
   const side = (i: number, f: number): V3 => {
     const [k, d] = [keel[i], deck[i]];
     return [k[0] + (d[0] - k[0]) * f, k[1] + (d[1] - k[1]) * f, k[2] + (d[2] - k[2]) * f + Math.sin(Math.PI * f) * d[2] * 0.15];
   };
+  step(0, () => {
+    for (let i = 0; i < n; i++) b.quad(m(keel[i]), m(keel[i + 1]), keel[i + 1], keel[i], '#6e4a30', PAT.wood, false);
+    // The floor inside, with the keel: the sea never shows through the bottom while the planks go on.
+    for (let i = 0; i < n; i++) b.quad(m(side(i, 0.3)), m(side(i + 1, 0.3)), side(i + 1, 0.3), side(i, 0.3), '#5e3e28', PAT.wood, false);
+  });
   for (let s = 0; s < STRAKES; s++)
     step(0.25 + s * 0.3, () => {
       const c = s % 2 ? color : '#9a6c48';

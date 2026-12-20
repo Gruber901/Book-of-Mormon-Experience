@@ -205,7 +205,7 @@ for (const { item, file } of moments) {
     const base = beatStage ? new Set(beatStage.elements.map((e) => e.id)) : new Set(taken);
     checkElements(b.elements, file, `beats.${i}.elements`, base);
   });
-  if (item.beats.length && item.tier !== 'diorama') warnings.push(`${rel(file)}: has beats but is tier "card", so their scenes are not shown`);
+  if (item.beats.some((b) => b.elements.length) && item.tier !== 'diorama') warnings.push(`${rel(file)}: has beats but is tier "card", so their scenes are not shown`);
 }
 
 for (const { item, file } of cards) {

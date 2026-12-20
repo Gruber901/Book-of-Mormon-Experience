@@ -17,6 +17,8 @@ export type CameraTarget = {
   instant?: boolean;
   /** Travel along this stretch of a journey on the way (src/state/travel.ts); `holdTime` is the story time once there. */
   route?: { points: LatLon[]; times: number[]; holdTime: number };
+  /** Once there, wait for this stage's scene to finish appearing, then fly on to `target` (a big stage's overview first). */
+  then?: { stage: string; target: CameraTarget };
 };
 
 /** Story time while the camera travels a journey: it overrides the step's time for drawing journeys. */

@@ -189,7 +189,12 @@ export function Cutout({ character, look, art, lying, banner, onBannerClick, fli
     t.center.set(0.5, 1); // hangs below the base
     return t;
   }, [name]);
-  const bannerTag = useMemo(() => (banner ? tagSprite(banner, { px: 12, bold: true, banner: true }) : null), [banner]);
+  const bannerTag = useMemo(() => {
+    if (!banner) return null;
+    const t = tagSprite(banner, { px: 12, bold: true, banner: true });
+    t.center.set(0.5, -2.4); // lifted a fixed height in pixels, so at any zoom it clears the people around
+    return t;
+  }, [banner]);
   useEffect(() => () => label.material.map?.dispose(), [label]);
   useEffect(() => () => bannerTag?.material.map?.dispose(), [bannerTag]);
   const card = useRef<Group>(null);

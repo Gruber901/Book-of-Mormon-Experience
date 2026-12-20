@@ -79,6 +79,8 @@ const RANK: Record<ElementT['type'], number> = { caption: -1, kit: 0, scenery: 0
 /** When everything scheduled on the open stage has finished appearing, on the pop-up clock; the last schedule. */
 let revealEnd = 0;
 let last: { key: string; at: Map<string, number> } | null = null;
+/** True once the open stage's scene has started and its last item has (nearly) finished appearing. */
+export const revealDone = () => KIT_UNIFORMS.uPop.value > 0 && KIT_UNIFORMS.uPop.value >= revealEnd - SCENE_S + 1.5;
 
 /**
  * Each element's start on the stage's pop-up clock (KIT_UNIFORMS.uPop). Elements already showing stay
@@ -108,9 +110,10 @@ function PopUp({ at, children }: { at: number; children: ReactNode }) {
     const x = Math.min(1, Math.max(0, (KIT_UNIFORMS.uPop.value - at) / POP_S));
     const back = 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); // ease-out-back
     g.current.scale.set(1, Math.max(0.001, back), 1);
+    g.current.visible = x > 0; // flat parts (shadows, mats) would show before the rest
   });
   return (
-    <group ref={g} scale={[1, 0.001, 1]}>
+    <group ref={g} scale={[1, 0.001, 1]} visible={false}>
       {children}
     </group>
   );
@@ -332,7 +335,7 @@ function Caption({ text }: { text: string }) {
 /** A vision portal's opening: a soft cloud that parts on light (src/stage/VisionCloud.tsx), titled above. */
 function PortalFrame({ title }: { title: string }) {
   const tag = useMemo(() => tagSprite(title, { px: 12, bold: true, banner: true }), [title]);
-  const r = 4 * PIECE_SCALE;
+  const r = 2.8 * PIECE_SCALE; // smaller clouds (milestone 3 review)
   return (
     <VisionCloud radius={r}>
       <Tag sprite={tag} position={[0, r * 3.9, 0]} />

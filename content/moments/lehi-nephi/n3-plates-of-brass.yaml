@@ -50,7 +50,7 @@ beats:
     refs: [ 1ne.3.9-14 ]
     caption: "\"And it came to pass that the lot fell upon Laman\" (1 Ne 3:11)"
     lighting: day
-    camera: { at: [132, -66], distance: 420 }
+    camera: { at: [132, -66], distance: 420, tilt: 60 }
     elements:
       - id: plates-of-brass
         type: object

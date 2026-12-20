@@ -75,6 +75,6 @@ beats:
     keyVerses: [ 1ne.10.17, 1ne.11.1, 1ne.11.21-22 ]
     caption: "\"as I sat pondering in mine heart I was caught away in the Spirit of the Lord\" (1 Ne 11:1)"
     lighting: dusk
-    camera: { at: [20, -110], distance: 300, tilt: 58 }
+    camera: { at: [50, -110], distance: 300, tilt: 58 }
     elements:
-      - { id: nephi, type: cutout, character: nephi, pose: ponder, offset: [96, -100] }
+      - { id: nephi, type: cutout, character: nephi, pose: ponder, offset: [130, -96] }
