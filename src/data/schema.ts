@@ -227,6 +227,8 @@ const CrowdElement = z.strictObject({
   count: z.number().int().min(1).max(400),
   /** Meters; figures are spread over a disc of this radius. */
   spread: z.number().positive().default(20),
+  /** [east, north] metres: string the figures along a line from the offset to here (spread is then the sideways scatter). */
+  along: Offset.optional(),
   label: z.string().optional(),
   /** Up to 16 figures stand as code-painted standees in this pose (src/data/poses.ts); larger crowds are pawns. */
   pose: z.string().optional(),

@@ -211,3 +211,9 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 - **Dream set-pieces turn to the camera.** The painted tree, building and spring are billboards, since the dream's scenes look at them from every side. The tree's glow draws first so it shines around the painting, not over it. A hovered painting brightens instead of glowing.
 - **Pilgrims by group.** The pilgrim sheet is cut as `pilgrim-rod|lost|fruit|ashamed-N`, so each crowd (`art: pilgrim-rod`) takes only its own people. The partaking crowd is 4, since it has one painting.
 - **Two characters on one figure sheet:** a cell `<character>:<pose>` overrides the sheet's character (`brothers-dream`).
+
+## Milestone 4 feedback (2026-12-20)
+- **The dream's river is grey-brown, not blue,** to match the spring painting and 1 Ne 12:16's "filthy" water.
+- **Dream cameras sit near eye level** (tilt 52–62), so the figures are seen face-on; a sky dome and cloud puffs fill the horizon this now shows.
+- **Crowds can be strung along a line** (`along`), so the people on the path hold the rod one after another instead of standing in a clump.
+- **The forbidden paths are real dirt paths** that branch off the main path and fade into the mist, so they read as ways people wander off.

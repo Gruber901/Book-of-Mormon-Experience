@@ -267,6 +267,14 @@ function spiral(count: number, spread: number) {
   });
 }
 
+/** Positions strung evenly along [east, north] metres from the origin, scattered sideways up to `spread`. */
+function line(count: number, spread: number, [e, n]: readonly [number, number]) {
+  return Array.from({ length: count }, (_, i) => {
+    const t = (i + 0.5) / count, side = Math.sin(i * 2.39996) * spread;
+    return [e * t + side, -n * t] as const;
+  });
+}
+
 /**
  * A small crowd of one-off people (the Jews mocking Lehi, 1 Ne 1:19): painted townspeople (`art`), taken in
  * turn, or code-painted standees with varied looks, all in the crowd's pose.
@@ -279,13 +287,14 @@ function StandeeCrowd({ el }: { el: Extract<ElementT, { type: 'crowd' }> }) {
     if (el.art) for (let k = 1; art.scenery[`${el.art}-${k}`]; k++) painted.push(`${el.art}-${k}`);
     const builds = ['man', 'woman', 'man', 'elder', 'woman', 'youth'] as const;
     const heads = ['turban', 'band', 'bare', 'turban'] as const;
-    return spiral(el.count, el.spread).map(([x, z], i) => {
+    const spots = el.along ? line(el.count, el.spread, el.along) : spiral(el.count, el.spread);
+    return spots.map(([x, z], i) => {
       const id = `${el.id}-${i + 1}`;
       const build = builds[(i + el.id.length) % builds.length];
       const look: LookT = { build, pose: pose?.code ?? 'stand', head: build === 'woman' ? 'scarf' : heads[i % heads.length], mood: 'stern' };
       return { id, x, z, painted: painted.length ? painted[i % painted.length] : undefined, look };
     });
-  }, [el.id, el.count, el.spread, el.art, art, pose]);
+  }, [el.id, el.count, el.spread, el.along, el.art, art, pose]);
   const name = el.label ?? 'People';
   return (
     <group>

@@ -241,7 +241,23 @@ export function Cutout({ character, look, art, lying, banner, onBannerClick, fli
  * A painted flat standing in the diorama: an object standee (billboarded, on a small base) or a set-piece
  * (fixed, facing its element's rotation, like a pop-up page). Width in metres before the piece scale.
  */
-export function PaintedFlat({ art, width, billboard, base, lie = false, flip = false }: { art: ArtImage; width: number; billboard: boolean; base: boolean; lie?: boolean; flip?: boolean }) {
+/** An alpha map that fades a painting's bottom fifth away, so it melts into what it stands in. */
+let fadeTex: CanvasTexture | undefined;
+function fadeTexture() {
+  if (fadeTex) return fadeTex;
+  const c = document.createElement('canvas');
+  c.width = 1;
+  c.height = 64;
+  const g = c.getContext('2d')!;
+  const grad = g.createLinearGradient(0, 0, 0, 64);
+  grad.addColorStop(0.78, '#fff');
+  grad.addColorStop(1, '#000');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 1, 64);
+  return (fadeTex = new CanvasTexture(c));
+}
+
+export function PaintedFlat({ art, width, billboard, base, lie = false, flip = false, fade = false }: { art: ArtImage; width: number; billboard: boolean; base: boolean; lie?: boolean; flip?: boolean; fade?: boolean }) {
   const tex = useArtTexture(art);
   const card = useRef<Group>(null);
   useFrame(({ camera }) => {
@@ -267,7 +283,7 @@ export function PaintedFlat({ art, width, billboard, base, lie = false, flip = f
       <group ref={card}>
         <mesh position={[0, h / 2, 0]} scale={[flip ? -1 : 1, 1, 1]}>
           <planeGeometry args={[w, h]} />
-          <meshBasicMaterial map={tex} transparent alphaTest={0.05} side={DoubleSide} toneMapped={false} />
+          <meshBasicMaterial map={tex} alphaMap={fade ? fadeTexture() : null} transparent alphaTest={0.05} side={DoubleSide} toneMapped={false} />
         </mesh>
       </group>
     </group>

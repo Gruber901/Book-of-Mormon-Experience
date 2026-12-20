@@ -18,9 +18,10 @@ symbols:
   - { label: The fountain of living waters, from: the-love-of-god, refs: [ 1ne.11.25 ] }
 # The dream's island (metres, [east, north]), seen from the south: the path runs from the near edge straight
 # up to the tree at the back; the rod lies beside it on the bank of a gulf cut down the right side, the river
-# deep in the gulf with its head by the tree (1 Ne 8:13-19, 12:18); the building stands in the air across the
-# gulf; the mist lies over the near half of the path. The wide scenes look up the path from low down.
-stage: { radius: 380, camera: { distance: 900, tilt: 40 } }
+# deep in the gulf, its head and spring just behind the tree, near it (1 Ne 8:13-19, 12:18); the building
+# stands in the air across the gulf; the mist lies over the near half of the path. Cameras sit low, near eye
+# level, so the people are seen face-on.
+stage: { radius: 380, camera: { distance: 900, tilt: 58 } }
 beats:
   - id: a-dark-and-dreary-waste
     title: A dark and dreary waste
@@ -28,7 +29,7 @@ beats:
     keyVerses: [ 1ne.8.5-8 ]
     caption: "\"I saw a man, and he was dressed in a white robe; and he came and stood before me\" (1 Ne 8:5)"
     lighting: night
-    camera: { at: [10, -260], distance: 200, tilt: 40 }
+    camera: { at: [10, -258], distance: 200, tilt: 62 }
     elements:
       - { id: man-in-white, type: cutout, character: man-in-white, offset: [26, -246] }
       - { id: lehi, type: cutout, character: lehi, pose: walk-dark, offset: [-4, -262] }
@@ -38,7 +39,7 @@ beats:
     keyVerses: [ 1ne.8.10-12 ]
     caption: "\"it filled my soul with exceedingly great joy\" (1 Ne 8:12)"
     lighting: day
-    camera: { at: [-6, 180], distance: 300, tilt: 36 }
+    camera: { at: [-6, 185], distance: 300, tilt: 58 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: partake, offset: [-26, 184] }
   - id: come-unto-me
@@ -47,12 +48,13 @@ beats:
     keyVerses: [ 1ne.8.13-18 ]
     caption: "\"I beckoned unto them; and I also did say unto them with a loud voice that they should come unto me\" (1 Ne 8:15)"
     lighting: day
-    camera: { at: [10, 150], distance: 420, tilt: 36 }
+    camera: { at: [10, 190], distance: 420, tilt: 56 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: beckon, flip: true, offset: [-26, 184] }
-      - { id: sariah, type: cutout, character: sariah, pose: partake, offset: [56, 204] }
-      - { id: sam, type: cutout, character: sam, pose: partake, offset: [72, 212] }
-      - { id: nephi, type: cutout, character: nephi, pose: partake, offset: [88, 202] }
+      # At the head of the river, near the spring (1 Ne 8:14).
+      - { id: sariah, type: cutout, character: sariah, pose: partake, offset: [52, 260] }
+      - { id: sam, type: cutout, character: sam, pose: partake, offset: [66, 272] }
+      - { id: nephi, type: cutout, character: nephi, pose: partake, offset: [48, 284] }
       - { id: laman, type: cutout, character: laman, pose: turn-away, offset: [-70, 100] }
       - { id: lemuel, type: cutout, character: lemuel, pose: turn-away, offset: [-92, 90] }
   - id: the-rod-and-the-path
@@ -61,35 +63,40 @@ beats:
     keyVerses: [ 1ne.8.19-20, 1ne.8.23-24 ]
     caption: "\"clinging to the rod of iron, even until they did come forth and partake of the fruit of the tree\" (1 Ne 8:24)"
     lighting: dusk
-    camera: { at: [20, -110], distance: 760, tilt: 26 }
+    camera: { at: [20, -110], distance: 760, tilt: 52 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: stand, offset: [-26, 184] }
-      - { id: pressing-forward, type: crowd, people: multitude, count: 14, spread: 26, art: pilgrim-rod, label: Pressing forward, offset: [30, -290] }
-      - { id: holding-the-rod, type: crowd, people: multitude, count: 12, spread: 18, art: pilgrim-rod, label: Clinging to the rod, offset: [36, -140] }
-      - { id: lost-in-the-mist, type: crowd, people: multitude, count: 10, spread: 34, art: pilgrim-lost, label: Lost in the mist, offset: [-110, -130] }
+      # Strung up the path beside the rod.
+      - { id: pressing-forward, type: crowd, people: multitude, count: 7, spread: 6, along: [-8, 150], art: pilgrim-rod, label: Pressing forward, offset: [30, -330] }
+      - { id: holding-the-rod, type: crowd, people: multitude, count: 7, spread: 5, along: [-12, 170], art: pilgrim-rod, label: Clinging to the rod, offset: [24, -170] }
+      - { id: lost-in-the-mist, type: crowd, people: multitude, count: 8, spread: 60, art: pilgrim-lost, label: Lost in the mist, offset: [-120, -150] }
   - id: the-building
     title: The great and spacious building
     refs: [ 1ne.8.25-28 ]
     keyVerses: [ 1ne.8.25-28 ]
     caption: "\"they were in the attitude of mocking and pointing their fingers towards those who had come at and were partaking of the fruit\" (1 Ne 8:27)"
     lighting: dusk
-    camera: { at: [90, 100], distance: 640, tilt: 28 }
+    camera: { at: [90, 100], distance: 640, tilt: 52 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: stand, offset: [-26, 184] }
-      - { id: ashamed, type: crowd, people: multitude, count: 6, spread: 16, art: pilgrim-ashamed, label: Ashamed, offset: [10, 170] }
-      - { id: falling-away, type: crowd, people: multitude, count: 6, spread: 22, art: pilgrim-lost, flip: true, label: Into forbidden paths, offset: [-130, 140] }
+      - { id: ashamed, type: crowd, people: multitude, count: 5, spread: 26, art: pilgrim-ashamed, label: Ashamed, offset: [0, 160] }
+      - { id: falling-away, type: crowd, people: multitude, count: 6, spread: 40, art: pilgrim-lost, flip: true, label: Into forbidden paths, offset: [-140, 120] }
   - id: holding-fast
     title: Holding fast, and a father's fear
     refs: [ 1ne.8.30-38 ]
     keyVerses: [ 1ne.8.30, 1ne.8.33, 1ne.8.35-37 ]
     caption: "\"continually holding fast to the rod of iron, until they came forth and fell down and partook of the fruit of the tree\" (1 Ne 8:30)"
     lighting: day
-    camera: { at: [30, -20], distance: 820, tilt: 28 }
+    camera: { at: [30, -20], distance: 820, tilt: 52 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: mourn, offset: [-26, 184] }
-      - { id: partaking, type: crowd, people: multitude, count: 4, spread: 14, art: pilgrim-fruit, label: Partaking of the fruit, offset: [14, 186] }
-      - { id: holding-the-rod, type: crowd, people: multitude, count: 14, spread: 20, art: pilgrim-rod, label: Holding fast to the rod, offset: [36, -60] }
-      - { id: toward-the-building, type: crowd, people: multitude, count: 14, spread: 30, art: pilgrim-lost, label: Feeling their way to the building, offset: [190, -20] }
+      # The family who partook (8:16) and one pilgrim who came forth to the fruit (8:30), each face once.
+      - { id: sariah, type: cutout, character: sariah, pose: partake, offset: [10, 180] }
+      - { id: sam, type: cutout, character: sam, pose: partake, offset: [24, 168] }
+      - { id: nephi, type: cutout, character: nephi, pose: partake, offset: [-46, 176] }
+      - { id: partaking, type: crowd, people: multitude, count: 1, spread: 1, art: pilgrim-fruit, label: Partaking of the fruit, offset: [-62, 192] }
+      - { id: holding-the-rod, type: crowd, people: multitude, count: 9, spread: 5, along: [-24, 340], art: pilgrim-rod, label: Holding fast to the rod, offset: [30, -230] }
+      - { id: toward-the-building, type: crowd, people: multitude, count: 10, spread: 50, art: pilgrim-lost, label: Feeling their way to the building, offset: [200, -40] }
       - { id: laman, type: cutout, character: laman, pose: look-back, offset: [-70, 100] }
       - { id: lemuel, type: cutout, character: lemuel, pose: look-back, offset: [-92, 90] }
   - id: the-love-of-god
@@ -98,9 +105,9 @@ beats:
     keyVerses: [ 1ne.11.21-23, 1ne.11.25 ]
     caption: "\"it is the love of God, which sheddeth itself abroad in the hearts of the children of men\" (1 Ne 11:22)"
     lighting: glory
-    camera: { at: [-6, 180], distance: 340, tilt: 34 }
+    camera: { at: [-6, 185], distance: 340, tilt: 58 }
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: rejoice, offset: [-26, 184] }
-      - { id: sariah, type: cutout, character: sariah, pose: partake, offset: [14, 182] }
-      - { id: sam, type: cutout, character: sam, pose: partake, offset: [28, 172] }
+      - { id: sariah, type: cutout, character: sariah, pose: partake, offset: [10, 180] }
+      - { id: sam, type: cutout, character: sam, pose: partake, offset: [24, 168] }
       - { id: nephi, type: cutout, character: nephi, pose: partake, offset: [-46, 176] }

@@ -14,7 +14,7 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 
 ## Next
 1. The user tests milestone 3 on the second laptop and approves it.
-2. **Milestone 4, the Tree of Life dream, is built with its art and committed (9406bbe, 2026-12-20); next is the user's feedback.** The notes for that session are in [milestone-4-handoff.md](milestone-4-handoff.md). `?portal=tree-of-life&beat=n` opens a scene directly; contact sheet `docs/screenshots/m4-dream-sheet.png`.
+2. **Milestone 4, the Tree of Life dream, is built with its art and committed (9406bbe, 2026-12-20). The user's 12 feedback items are built (uncommitted, 2026-12-20): eye-level cameras, a detailed gulf from behind the tree, a textured field with hills, sky and cloud mist. Waiting on the user's look.** The notes for that session are in [milestone-4-handoff.md](milestone-4-handoff.md). `?portal=tree-of-life&beat=n` opens a scene directly; contact sheet `docs/screenshots/m4-dream-sheet.png`.
 3. Milestone 5: N4, N6, N7, N8, N10.
 4. Milestone 6: Nephi's vision.
 5. Milestone 7: lighting, motion and tags.
