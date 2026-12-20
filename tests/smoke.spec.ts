@@ -22,8 +22,8 @@ test('the app loads', async ({ page }) => {
 test("590 BC shows Lehi's trail", async ({ page }) => {
   await page.goto('/');
   await ready(page);
-  // Step through the tour with the keyboard until the timeline reads 590 BC.
-  for (let i = 0; i < 30; i++) {
+  // Step through the tour with the keyboard until the timeline reads 590 BC (through the dream on N5).
+  for (let i = 0; i < 60; i++) {
     const label = await page.evaluate(() => document.querySelector('[data-testid=year-label]')?.textContent ?? null);
     if (label?.includes('590 BC')) break;
     await page.keyboard.press('ArrowRight');

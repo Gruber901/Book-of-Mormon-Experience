@@ -83,6 +83,13 @@ export const POSES = {
   humble: { code: 'clasped', alt: ['kneel-wonder', 'pray', 'hide'] }, // 1 Ne 18:4
   'carry-timber': { code: 'stand', alt: ['walk', 'carry'] },
   plant: { code: 'clasped', alt: ['hide', 'pray'] }, // 1 Ne 18:24
+  // Batch 4: Lehi's dream (1 Ne 8).
+  'walk-dark': { code: 'clasped', alt: ['pray', 'walk'] }, // "I traveled for the space of many hours in darkness" (8:8)
+  partake: { code: 'open-arms', alt: ['rejoice'] }, // "I did go forth and partake of the fruit" (8:11)
+  lost: { code: 'clasped', alt: ['creep', 'astonished'] }, // "they knew not whither they should go" (8:21)
+  'hold-rod': { code: 'stand', alt: ['walk'] }, // "clinging to the rod of iron" (8:24)
+  'turn-away': { code: 'arms-crossed', alt: ['arms-crossed', 'murmur'] }, // "they would not come" (8:18)
+  'look-back': { code: 'stand', alt: ['walk', 'flee'] },
   // Nephi in Laban's garments (1 Ne 4:19–21).
   'garments-command': { code: 'raised', holds: 'sword', dress: 'laban' },
   'garments-beckon': { code: 'open-arms', holds: 'sword', dress: 'laban' },

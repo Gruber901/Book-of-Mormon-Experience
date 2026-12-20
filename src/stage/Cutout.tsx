@@ -149,7 +149,7 @@ export function useNameOnHover() {
 
 /** A soft light behind heavenly beings' painted art (the code-painted standee paints its own). */
 let glowTex: CanvasTexture | null = null;
-function glowTexture() {
+export function glowTexture() {
   if (glowTex) return glowTex;
   const c = document.createElement('canvas');
   c.width = c.height = 128;
@@ -220,7 +220,7 @@ export function Cutout({ character, look, art, lying, banner, onBannerClick, fli
     <group>
       <GroundShadow width={Math.max(w, ch * 0.5) * 0.9} depth={h * 0.3} />
       <group ref={card} position={[0, 0, 0]}>
-        {divine && painted && (
+        {divine && (
           <sprite position={[0, ch * 0.5, -0.5]} scale={[h * 1.3, h * 1.3, 1]}>
             <spriteMaterial map={glowTexture()} transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
           </sprite>

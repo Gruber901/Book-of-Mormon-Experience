@@ -119,7 +119,7 @@ _Written 2026-12-17 for Phase 2 ([../phase-2-session.md](../phase-2-session.md))
 
 ## 10. The angel of the Lord: `angel.png`
 
-> A pose sheet of ONE figure: an angel of the Lord, a clearly human figure in pure white robes, drawn with NO facial features at all (the face is a smooth soft white oval, no eyes, nose or mouth), simple short hair, bare feet, no wings, no halo. Pure white and very pale cream only, with soft ink outlines. Gentle and reverent. Do NOT draw any glow or light rays (they are added later). Three poses only, in ONE row of 3:
+> A pose sheet of ONE figure: an angel of the Lord, a clearly human figure in pure white robes, with a light, simple, kind face (small dot eyes, a hint of a nose and mouth), simple short hair, bare feet, no wings, no halo. Pure white and very pale cream only, with soft ink outlines. Gentle and reverent. Do NOT draw any glow or light rays (they are added later). Three poses only, in ONE row of 3:
 > 1. Standing, one hand raised, speaking with authority.
 > 2. Standing, one arm stretched out, pointing toward a city.
 > 3. Standing calmly, arms gently at his sides.

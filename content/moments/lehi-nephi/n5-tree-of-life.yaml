@@ -10,12 +10,13 @@ cast: [ lehi, nephi, sariah, sam, laman, lemuel ]
 refs: [ 1ne.8, 1ne.9, 1ne.10, 1ne.11, 1ne.12, 1ne.13, 1ne.14, 1ne.15 ]
 # Four beats (milestone 3) at the tents: the dream told, the tender father, the prophecy of the Messiah, and
 # Nephi pondering. The two vision frames stand for every beat; each opens as a world of its own (milestones 4
-# and 6), and until then shows its title.
+# and 6), and until then shows a card. The dream's cloud stands in view of the first beat, where Lehi tells
+# it: clicking it (or Next) goes into the dream.
 elements:
   - id: frame-tree-of-life
     type: portal
     portal: tree-of-life
-    offset: [-120, -95]
+    offset: [40, -55]
     hotspot:
       title: Lehi's dream of the tree of life
       text: In a dark and dreary waste Lehi prays, and sees a tree whose fruit is white and most sweet, a rod of iron along a river, a strait and narrow path, a mist of darkness, and a great and spacious building full of people mocking those who eat the fruit.

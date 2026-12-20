@@ -2,7 +2,7 @@
 // a front view in a soft storybook style (big head, simple face, robe, tunic or mantle, sash, sandals),
 // inked outlines, and a white sticker border. Everything comes from the character's `look`, with gaps
 // filled from its group and roles, so every person in the record can have a standee before painted art
-// exists. Christ and heavenly beings follow the depiction rule: white, radiating light, no facial detail.
+// exists. Christ and heavenly beings follow the depiction rule: white, radiating light. Only Christ has no facial detail.
 import { CanvasTexture, SRGBColorSpace } from 'three';
 import type { CharacterT, LookT } from '../data/schema';
 import { PALETTE, PEOPLE_COLORS } from '../style/palette';
@@ -521,11 +521,10 @@ function paintPerson(g: CanvasRenderingContext2D, l: Full) {
 }
 
 /**
- * Christ and heavenly beings: a clearly human figure in white with no facial detail, radiating light
+ * Christ and heavenly beings: a clearly human figure in white, radiating light. Christ has no facial detail
  * (CLAUDE.md, style bible). Arms a little open, as one who invites.
  */
 function paintDivine(g: CanvasRenderingContext2D, id: string) {
-  void id;
   const cx = FIG_W / 2;
   const white = '#fffdf6', soft = '#f3ead6', line = 'rgba(176, 140, 80, 0.75)';
   const stroke = (fill: string) => {
@@ -554,7 +553,7 @@ function paintDivine(g: CanvasRenderingContext2D, id: string) {
     g.arc(cx + s * 90, 282, 10, 0, Math.PI * 2);
     stroke(soft);
   }
-  // The head: a soft shape of light, with no features.
+  // The head: a soft shape of light.
   g.beginPath();
   g.ellipse(cx, 92, 36, 40, 0, 0, Math.PI * 2);
   stroke('#fff8e6');
@@ -565,4 +564,14 @@ function paintDivine(g: CanvasRenderingContext2D, id: string) {
   g.bezierCurveTo(cx + 34, 110, cx - 34, 110, cx - 26, 150);
   g.bezierCurveTo(cx - 30, 160, cx - 46, 150, cx - 38, 104);
   stroke(soft);
+  if (id === 'jesus-christ') return;
+  // Angels and other messengers have a light, simple face.
+  g.beginPath();
+  g.ellipse(cx, 100, 24, 28, 0, 0, Math.PI * 2);
+  stroke('#fff8e6');
+  g.fillStyle = g.strokeStyle = 'rgba(120, 90, 50, 0.7)';
+  for (const s of [-1, 1]) g.fillRect(cx + s * 9 - 2, 95, 4, 5);
+  g.beginPath();
+  g.arc(cx, 106, 9, 0.25 * Math.PI, 0.75 * Math.PI);
+  g.stroke();
 }

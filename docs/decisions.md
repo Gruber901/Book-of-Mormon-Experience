@@ -105,7 +105,7 @@ The user and Claude planned Phase 2 in an interview. The full plan is [phase-2-s
 - **Jerusalem is 1.5× wider with about half the houses**, and Laban's house is a walled compound with a treasury as the landmark. The compound gets no tag of its own; only Laban's figure is tagged (user decision). Reason: the city read as crowded and small, and the story spots need room.
 - **Figures are bigger and in action poses** (user decision).
 - **The Laban beat shows Nephi standing over the fallen, drunken Laban with the sheathed sword, bowed and hesitant** (1 Ne 4:7–17), then cuts to the treasury. The act is never shown. Reason: the passage's weight is Nephi's reluctance and why the record mattered, and showing that keeps violence implied.
-- **The Tree of Life is a 3D ground island with painted pop-ups** for the tree, the building in the air, the fountain and the figures. Orbit is limited to the front half, and the dream plays as beats following 1 Ne 8. The man in white (1 Ne 8:5) is drawn by the divine rule, since the text doesn't name him.
+- **The Tree of Life is a 3D ground island with painted pop-ups** for the tree, the building in the air, the fountain and the figures. Orbit is limited to the front half, and the dream plays as beats following 1 Ne 8. The man in white (1 Ne 8:5) is drawn in white with a soft glow.
 - **Nephi's vision is in Phase 2**, as seven framed vignettes with Christ always the figure of light (user decision). The cross is **a distant hill at dusk with three small crosses and soft light on the centre one**, with no body or wounds visible, captioned with 1 Ne 11:33 (user decision). Mary is a normal mortal figure; the child is a small bundle of light with no face.
 - **The N3 rebuild is a gate**: Claude stops for the user's approval of the new look before building other dioramas. Reason: every other scene copies N3.
 - **Priority**: engine work, N3, then N1/N2/N5/N9/N11, then the Tree of Life are the core of Phase 2 (user decision). The other dioramas, Nephi's vision, night sky and animation, and the family tree and Follow the Plates follow, and move to Phase 3 if they don't fit.
@@ -119,7 +119,7 @@ The user and Claude planned Phase 2 in an interview. The full plan is [phase-2-s
 - **A teaching's banner shows on the moment's first beat only.** Reason: it followed its speaker through every scene.
 - **Poses are a fixed list (`src/data/poses.ts`) shared by the painted sheets and the code-painted fallback.** A missing painting falls back to the character's standing painting before any code-painted figure, so the two styles don't mix on one character.
 - **The art cutter runs in the installed Chrome** (`tools/cut-art.ts` through Playwright): canvas decoding, green keying, sticker detection by flood fill, WebP encoding. Reason: no image library to add, and it reads any format Nano Banana gives. The originals are kept in `art-src/originals/` (committed, about 2 MB each) so the art can be re-cut.
-- **Angels have faces** (user decision, 2026-12-17, after seeing the painted angel): human figures in white with a simple, kind face, a soft glow and no wings. The no-face rule stays for Christ, and for the man in white of 1 Ne 8:5, whom the text doesn't name.
+- **Angels have faces** (user decision, 2026-12-17, after seeing the painted angel): human figures in white with a simple, kind face, a soft glow and no wings. The no-face rule stays for Christ. Light face detail is also fine for the man in white of 1 Ne 8:5 (user decision, 2026-12-20).
 - **Stage memory is bounded**: stage bundles in an LRU of 8; painted and code-painted figure textures in LRUs of 64 that dispose what they drop; a diorama frees its merged geometry and tags when it closes or rebuilds.
 
 ## Phase 2, milestone 2: Jerusalem rebuilt (2026-12-17)
@@ -178,6 +178,20 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 - **It is made in code**, so it needs no art and stays within the palette. It takes `children`, so the Tree of Life portal (milestone 4) can put its door or a glimpse of its world inside the same opening.
 - **N1 beat 2's opening moved beside Lehi's house** (offset [-205, -40], camera pulled back a little) and hangs well above the ground, so it reads as the heavens opening over him rather than something standing in the street.
 
+## Milestone 4 build: how the dream runs (2026-12-19)
+- **One `beat` in the store.** While `portal` is set, `beat` and `lighting` are the portal's; the step stays N5, so the timeline, URL and Play need no second set of state.
+- **The dream stands at `DREAM_AT` (50° S, 140° W), open ocean**, and the globe is not drawn while inside, so nothing of the earth shows through the dream.
+- **Diorama reused.** The dream is a `Diorama` with a stand-in bundle and a forced scene, so cutouts, crowds, pop-up and lighting all come free; the island's shapes are its children.
+- **A white veil** hides every swap (enter, leave, deep link): a short fly into the cloud, then 0.4 s of white. Reduced motion skips the fly.
+- **N5's dream cloud moved into scene 1's view** (`[40, -55]`), beside the family as Lehi tells the dream, so it can be found and clicked.
+- **No teaching banners inside a vision**, and the dark waste is unlit so the man in white's light reads as light, not a burnt patch.
+- **The dream's layout follows a reference picture the user chose (2026-12-20)**, its arrangement only; nothing from the picture is copied into the repo or the prompts. Seen from the near end, the path runs straight up to a glowing tree; the rod lies beside it on the bank of a deep gulf cut down the right side, with the river at its bottom ("a great and a terrible gulf", 1 Ne 12:18), its head by the tree; the building stands in the air across the gulf (1 Ne 8:26); the mist lies over the near half of the path. The wide scenes look up the path from low down (tilt about 28).
+
+## Milestone 4 plan: the Tree of Life (2026-12-19)
+- **The dream is a separate scene with its own seven beats**, entered from N5 by clicking the cloud or by Next on beat 1, and left by a button or by Next past the last beat, landing on N5 beat 2 (user decisions). The full list is in [phase-2-session.md](phase-2-session.md) under "Settled in the M4 grill".
+- **Symbol cards quote scripture word for word**, not paraphrase; the tree's card quotes 1 Ne 11:21–23, which ties the tree to "the Lamb of God… the Son of the Eternal Father." The cross is left for Nephi's vision (user decision).
+- **The art comes before the dream's look**: the prompt batch goes out first, and the portal engine is built on a placeholder island meanwhile (user decision).
+
 ## Public hosting (2026-12-19)
 - **Cloudflare Workers at `book-of-mormon-explorer.alexgruber496.workers.dev`**, built by Cloudflare from `main` on every push (`npm run build`, then `npx wrangler deploy`, which finds `dist` itself; Node from `.node-version`). The Workers flow replaced the Pages one in the dashboard; the workers.dev subdomain is kept as is. It was chosen over Netlify for its unlimited free bandwidth, since every visit loads about 10 MB of textures and data. It serves at the root, so the app's `/data/...` fetches need no base path.
 - **Unlisted until the 1 Nephi release is approved:** `public/robots.txt` disallows all and `index.html` carries `noindex`. Work in progress ships as-is (dev tools already drop out of production builds).
@@ -192,3 +206,8 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 - **No written summaries for card steps.** N7 and N8 show key verses, like the dioramas, not a paraphrased summary (user: no AI-written chapter summaries).
 - **Stage banners rise a fixed pixel height** above the speaker, so they clear neighbours at any zoom.
 
+
+## Milestone 4 art (2026-12-20)
+- **Dream set-pieces turn to the camera.** The painted tree, building and spring are billboards, since the dream's scenes look at them from every side. The tree's glow draws first so it shines around the painting, not over it. A hovered painting brightens instead of glowing.
+- **Pilgrims by group.** The pilgrim sheet is cut as `pilgrim-rod|lost|fruit|ashamed-N`, so each crowd (`art: pilgrim-rod`) takes only its own people. The partaking crowd is 4, since it has one painting.
+- **Two characters on one figure sheet:** a cell `<character>:<pose>` overrides the sheet's character (`brothers-dream`).

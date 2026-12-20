@@ -27,7 +27,7 @@ for (const f of files) {
   }
 }
 // Beat captions come from the beat's own verses.
-for (const f of files.filter((f) => /moments/.test(f))) {
+for (const f of files.filter((f) => /moments|portals/.test(f))) {
   const doc = parse(readFileSync(f, 'utf8')) as { beats?: { id: string; refs?: string[]; caption?: string }[] };
   for (const b of doc.beats ?? []) {
     if (!b.caption || !b.refs) continue;

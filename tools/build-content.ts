@@ -229,7 +229,19 @@ for (const { item, file } of teachings) {
   if (item.keyVerses.length > 6) warnings.push(`${rel(file)}: ${item.keyVerses.length} key verses; the storyboard asks for 3–5`);
 }
 
-for (const { item, file } of portals) need('moment', item.frameMoment, file, 'frameMoment');
+for (const { item, file } of portals) {
+  need('moment', item.frameMoment, file, 'frameMoment');
+  const frame = moments.find((m) => m.item.id === item.frameMoment)?.item;
+  if (item.enterAfter && frame && !frame.beats.some((b) => b.id === item.enterAfter)) errors.push(`${rel(file)}: enterAfter: ${item.frameMoment} has no beat "${item.enterAfter}"`);
+  if (item.beats.length && !item.stage) errors.push(`${rel(file)}: a portal with beats needs a stage`);
+  item.beats.forEach((b, i) => {
+    if (b.stage) errors.push(`${rel(file)}: beats.${i}: a portal's beats play in its own world (no stage)`);
+    checkElements(b.elements, file, `beats.${i}.elements`);
+  });
+  item.symbols.forEach((s, i) => {
+    if (s.from && !item.beats.some((b) => b.id === s.from)) errors.push(`${rel(file)}: symbols.${i}.from: no beat "${s.from}"`);
+  });
+}
 
 // ---------------------------------------------------------------- scripture refs resolve to real verses
 const counts: ChapterVerseCounts | null = existsSync(COUNTS_FILE) ? JSON.parse(readFileSync(COUNTS_FILE, 'utf8')) : null;
@@ -264,7 +276,7 @@ else {
       return new Set<string>(); // already reported above
     }
   };
-  for (const { item, file } of moments) {
+  for (const { item, file } of [...moments, ...portals]) {
     const stepKeys = keys(item.refs);
     item.beats.forEach((b, i) => {
       const beatKeys = keys(b.refs);

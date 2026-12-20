@@ -75,6 +75,21 @@
         "src": "figures/nephi-carry-tools.webp",
         "w": 321,
         "h": 470
+      },
+      "lost": {
+        "src": "figures/nephi-lost.webp",
+        "w": 254,
+        "h": 640
+      },
+      "hold-rod": {
+        "src": "figures/nephi-hold-rod.webp",
+        "w": 423,
+        "h": 640
+      },
+      "partake": {
+        "src": "figures/nephi-partake.webp",
+        "w": 272,
+        "h": 640
       }
     },
     "laman": {
@@ -137,6 +152,16 @@
         "src": "figures/laman-plant.webp",
         "w": 403,
         "h": 400
+      },
+      "turn-away": {
+        "src": "figures/laman-turn-away.webp",
+        "w": 366,
+        "h": 640
+      },
+      "look-back": {
+        "src": "figures/laman-look-back.webp",
+        "w": 391,
+        "h": 640
       }
     },
     "lemuel": {
@@ -199,6 +224,16 @@
         "src": "figures/lemuel-listen.webp",
         "w": 230,
         "h": 471
+      },
+      "turn-away": {
+        "src": "figures/lemuel-turn-away.webp",
+        "w": 296,
+        "h": 640
+      },
+      "look-back": {
+        "src": "figures/lemuel-look-back.webp",
+        "w": 403,
+        "h": 636
       }
     },
     "sam": {
@@ -245,6 +280,21 @@
       "rejoice": {
         "src": "figures/sam-rejoice.webp",
         "w": 441,
+        "h": 640
+      },
+      "lost": {
+        "src": "figures/sam-lost.webp",
+        "w": 253,
+        "h": 640
+      },
+      "hold-rod": {
+        "src": "figures/sam-hold-rod.webp",
+        "w": 396,
+        "h": 640
+      },
+      "partake": {
+        "src": "figures/sam-partake.webp",
+        "w": 268,
         "h": 640
       }
     },
@@ -362,6 +412,26 @@
         "src": "figures/lehi-tell.webp",
         "w": 363,
         "h": 443
+      },
+      "walk-dark": {
+        "src": "figures/lehi-walk-dark.webp",
+        "w": 239,
+        "h": 435
+      },
+      "partake": {
+        "src": "figures/lehi-partake.webp",
+        "w": 217,
+        "h": 438
+      },
+      "beckon": {
+        "src": "figures/lehi-beckon.webp",
+        "w": 320,
+        "h": 453
+      },
+      "mourn": {
+        "src": "figures/lehi-mourn.webp",
+        "w": 215,
+        "h": 455
       }
     },
     "sariah": {
@@ -409,6 +479,21 @@
         "src": "figures/sariah-plant.webp",
         "w": 564,
         "h": 630
+      },
+      "lost": {
+        "src": "figures/sariah-lost.webp",
+        "w": 334,
+        "h": 640
+      },
+      "hold-rod": {
+        "src": "figures/sariah-hold-rod.webp",
+        "w": 401,
+        "h": 640
+      },
+      "partake": {
+        "src": "figures/sariah-partake.webp",
+        "w": 257,
+        "h": 640
       }
     },
     "angel-of-the-lord": {
@@ -425,6 +510,23 @@
       "stand": {
         "src": "figures/angel-of-the-lord-stand.webp",
         "w": 260,
+        "h": 640
+      }
+    },
+    "man-in-white": {
+      "stand": {
+        "src": "figures/man-in-white-stand.webp",
+        "w": 264,
+        "h": 640
+      },
+      "lead": {
+        "src": "figures/man-in-white-lead.webp",
+        "w": 283,
+        "h": 640
+      },
+      "beckon": {
+        "src": "figures/man-in-white-beckon.webp",
+        "w": 230,
         "h": 640
       }
     }
@@ -601,6 +703,61 @@
       "src": "scenery/tree-fruit.webp",
       "w": 489,
       "h": 453
+    },
+    "dream-tree": {
+      "src": "scenery/dream-tree.webp",
+      "w": 581,
+      "h": 724
+    },
+    "dream-building": {
+      "src": "scenery/dream-building.webp",
+      "w": 620,
+      "h": 782
+    },
+    "dream-spring": {
+      "src": "scenery/dream-spring.webp",
+      "w": 515,
+      "h": 632
+    },
+    "pilgrim-rod-1": {
+      "src": "scenery/pilgrim-rod-1.webp",
+      "w": 301,
+      "h": 452
+    },
+    "pilgrim-rod-2": {
+      "src": "scenery/pilgrim-rod-2.webp",
+      "w": 282,
+      "h": 448
+    },
+    "pilgrim-rod-3": {
+      "src": "scenery/pilgrim-rod-3.webp",
+      "w": 317,
+      "h": 442
+    },
+    "pilgrim-lost-1": {
+      "src": "scenery/pilgrim-lost-1.webp",
+      "w": 337,
+      "h": 447
+    },
+    "pilgrim-lost-2": {
+      "src": "scenery/pilgrim-lost-2.webp",
+      "w": 251,
+      "h": 458
+    },
+    "pilgrim-fruit-1": {
+      "src": "scenery/pilgrim-fruit-1.webp",
+      "w": 273,
+      "h": 386
+    },
+    "pilgrim-ashamed-1": {
+      "src": "scenery/pilgrim-ashamed-1.webp",
+      "w": 188,
+      "h": 458
+    },
+    "pilgrim-ashamed-2": {
+      "src": "scenery/pilgrim-ashamed-2.webp",
+      "w": 273,
+      "h": 456
     }
   }
 }

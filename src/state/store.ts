@@ -53,6 +53,10 @@ type State = {
   /** The stage currently open as a diorama. */
   openStage: string | null;
   travel: Travel;
+  /** The vision world open in place of the globe (src/state/portal.ts); `beat` is then its beat. */
+  portal: string | null;
+  /** The white fade while passing into or out of a vision. */
+  veil: boolean;
 
   setStep(id: string | null, year?: number, lighting?: MomentLighting, beat?: number): void;
   setBeat(beat: number, lighting?: MomentLighting): void;
@@ -69,6 +73,8 @@ type State = {
   setPlacementHit(hit: PlacementHit): void;
   setOpenStage(id: string | null): void;
   setTravel(travel: Travel): void;
+  setPortal(portal: string | null): void;
+  setVeil(veil: boolean): void;
 };
 
 const savedQuality = (typeof localStorage !== 'undefined' && (localStorage.getItem('quality') as Quality | null)) || 'high';
@@ -90,6 +96,8 @@ export const useStore = create<State>((set) => ({
   placementHit: null,
   openStage: null,
   travel: null,
+  portal: null,
+  veil: false,
 
   setStep: (stepId, year, lighting, beat = 0) => set((s) => ({ stepId, year: year ?? s.year, lighting, beat, travel: null })),
   setBeat: (beat, lighting) => set({ beat, lighting }),
@@ -108,5 +116,7 @@ export const useStore = create<State>((set) => ({
   setPlacement: (placement) => set({ placement, placementHit: null }),
   setPlacementHit: (placementHit) => set({ placementHit }),
   setOpenStage: (openStage) => set({ openStage }),
+  setPortal: (portal) => set({ portal }),
+  setVeil: (veil) => set({ veil }),
   setTravel: (travel) => set({ travel }),
 }));

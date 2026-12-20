@@ -7,6 +7,7 @@ import type { BeatSummary } from '../data/content';
 import { formatYear } from '../data/time';
 import { useStore } from '../state/store';
 import { goToBeat } from '../state/actions';
+import { goToPortalBeat, leavePortal, portalOf } from '../state/portal';
 import { RefList, Span, Verses } from './Verses';
 
 const OPENED_KEY = 'teachings-opened';
@@ -114,8 +115,47 @@ function Selection() {
   );
 }
 
+/** An open vision's card in place of the moment's: its scenes, the beat's verses, and its symbols. */
+function PortalCard({ index, id, beatNo }: { index: ContentIndex; id: string; beatNo: number }) {
+  const p = portalOf(index, id);
+  const select = useStore((s) => s.select);
+  if (!p) return null;
+  const from = (f?: string) => (f ? p.beats.findIndex((b) => b.id === f) : 0);
+  const symbols = p.symbols.filter((x) => from(x.from) <= beatNo);
+  return (
+    <section className="moment" data-testid="portal-card">
+      <p className="kicker">A vision · {p.summary}</p>
+      <h2>{p.title}</h2>
+      <div className="beat" data-testid="beat-card">
+        <div className="beats" role="group" aria-label="Scenes">
+          {p.beats.map((b, i) => (
+            <button key={b.id} className={`dot${i === beatNo ? ' on' : ''}`} title={b.title} aria-label={`Scene ${i + 1}: ${b.title}`} aria-pressed={i === beatNo} onClick={() => goToPortalBeat(index, i)} />
+          ))}
+          <span>
+            Scene {beatNo + 1} of {p.beats.length}
+          </span>
+        </div>
+        <BeatText beat={p.beats[beatNo]} />
+      </div>
+      {symbols.length > 0 && (
+        <p className="meta symbols">
+          {symbols.map((x) => (
+            <button key={x.label} className="link" onClick={() => select({ kind: 'hotspot', id: `symbol-${x.id ?? x.label}`, title: x.label, text: x.meaning ?? '', refs: x.refs })}>
+              {x.label}
+            </button>
+          ))}
+        </p>
+      )}
+      <div className="levels">
+        <button onClick={() => leavePortal(index)}>Leave the dream</button>
+      </div>
+    </section>
+  );
+}
+
 export function InfoPanel() {
   const index = use(loadIndex());
+  const portal = useStore((s) => s.portal);
   const stepId = useStore((s) => s.stepId);
   const beatNo = useStore((s) => s.beat);
   const [reading, setReading] = useState<string | null>(null);
@@ -126,14 +166,15 @@ export function InfoPanel() {
   return (
     <aside className="panel" data-testid="info-panel">
       <Selection />
-      {!step && (
+      {portal && <PortalCard index={index} id={portal} beatNo={beatNo} />}
+      {!step && !portal && (
         <section className="welcome">
           <h2>The Book of Mormon</h2>
           <p>Another Testament of Jesus Christ, told as a journey across the lands of the record.</p>
           <p className="hint">Press Next to begin, or drag the timeline.</p>
         </section>
       )}
-      {step && (
+      {step && !portal && (
         <section className="moment" key={step.id} data-testid="moment-card">
           <p className="kicker">
             <span className="era-chip" style={{ background: era?.color }} />
@@ -173,7 +214,7 @@ export function InfoPanel() {
           )}
         </section>
       )}
-      {teachings.map((t) => (
+      {!portal && teachings.map((t) => (
         <TeachingCard key={t.id} teaching={t} index={index} />
       ))}
     </aside>

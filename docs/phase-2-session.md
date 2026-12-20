@@ -58,7 +58,7 @@ Laban lies drunk in the street (4:7), and Nephi stands over him holding the **sh
 ### The Tree of Life portal
 - A **3D ground island** (the path, the rod of iron, the river of filthy water) with **large painted pop-ups** for the tree, the great and spacious building "in the air" (1 Ne 8:26), the fountain and the figures. Orbit is limited to the front half, so the painted pieces never show their thin edges.
 - The dream plays as **beats** following 1 Ne 8: the dark and dreary waste, the tree and its fruit, Lehi beckoning his family, the multitudes on the path, the mist, the building's mocking. The symbol cards are clickable at every beat.
-- "A man... dressed in a white robe" (1 Ne 8:5) is drawn by the divine rule: white, no facial detail, soft light. The text doesn't say who he is.
+- "A man... dressed in a white robe" (1 Ne 8:5) is drawn as a heavenly messenger: white, a light simple face, soft light. The text doesn't say who he is.
 
 ### Nephi's vision (in this phase, after the Tree of Life)
 Seven framed storybook vignettes in sequence. Christ is always a clearly human figure in white with no facial detail, radiating light:
@@ -97,7 +97,7 @@ If time runs short, Nephi's vision moves to Phase 3 rather than being rushed. Un
 2. **Never author from memory: read the verses** (`public/data/scripture/1ne.json`). Quotations must match word for word; the content build checks them.
 3. **The storyboard wins**; "decided" items are final. The stories are data: per-moment facts (beats, poses, held items) go in `content/`, never in `src/`.
 4. **Depiction:**
-   - Christ is a clearly human figure in white with no facial detail, radiating light. This includes the Lord in Nephi's vision, and the man in white in 1 Ne 8:5 (the text doesn't say who he is).
+   - Christ is a clearly human figure in white with no facial detail, radiating light. This includes the Lord in Nephi's vision. The man in white in 1 Ne 8:5 has a light, simple face, like an angel.
    - Angels, such as the angel at the cave (1 Ne 3:29–31), are human figures in white with a simple, kind face, a soft glow and no wings (user decision, 2026-12-17).
    - Violence is implied, not shown: Laban, Nephi bound, the brothers' anger, the cross.
 5. **Look like the boards.** Check every scene against `docs/art/` in a screenshot before moving on:
@@ -195,6 +195,18 @@ Done when: these five and N3 are finished dioramas with beats, the screenshots l
 3. **Beats** through the dream, following 1 Ne 8.
 4. **Symbols are clickable**, and each shows its meaning quoted from the text's own interpretation, with refs. The tree's card makes the testimony plain: the love of God (1 Ne 11:22), shown in the condescension of God (1 Ne 11:16–33).
 5. A Playwright test: open N5, click the frame, see a symbol card, exit back to N5.
+
+### Settled in the M4 grill (2026-12-19)
+- **Order:** start M4 now; M3 notes from the laptop test are fixed alongside. Write the prompt batch first (`docs/art/prompts-batch-<n>.md`: a scenery sheet with the tree, the building in the air and the fountain; a pose sheet for the man in white (stand, lead, beckon); dream poses for the family (Lehi eating and beckoning, Sariah/Sam/Nephi grasping the rod, eating, rejoicing); a pilgrims sheet (holding the rod, lost in mist, ashamed and falling away, mocking)). Build the portal engine now on a bare placeholder island; the dream's final look waits for the art.
+- **World:** a separate scene. The globe is swapped out for the island in its own misty space.
+- **Entry:** click the N5 cloud (a faint glimpse of the tree inside it, with an "Enter the dream" tag) **or** press Next on N5 beat 1 (`i-have-dreamed-a-dream`). The transition is a ~1 s fly into the cloud's white heart and the island fading up out of it; leaving reverses it. With reduced motion it is a cross-fade.
+- **Beats:** the dream has its own beats in the panel, with a "Leave the dream" button always shown. Next on the last beat returns to N5 at the beat after the entry beat. The URL carries `?portal=tree-of-life&beat=n`. The seven beats: 1 the dark waste and the man in white (8:4–8); 2 the tree and its fruit (8:9–12); 3 Lehi beckons: Sariah, Sam and Nephi come, Laman and Lemuel won't (8:13–18); 4 rod, path, multitudes, mist (8:19–24); 5 the building mocks, the ashamed fall away (8:25–28); 6 those who held fast versus those lost, and Lehi's fear for his sons (8:30–38); 7 back at the tree with its meaning (11:21–22, 25).
+- **Layout (default camera):** the field (8:9, 20) is seen from the front. The path runs from front-left to the tree at the back centre. The river runs front to back on the right, with its head (the fountain) near the tree. The rod runs along the bank beside the path. The building floats high, back right, across the river (8:26). The mist lies over the middle of the path, with strange roads branching into it.
+- **Light:** beat 1 is a dim waste lit only by the man in white. From beat 2 the tree lights the field; in beats 4–5 the mist dims the middle; beat 7 is the brightest.
+- **Mist:** a rolling band that nearly hides the figures in it, while the rod keeps a faint glow through it (8:24, 30).
+- **Crowds:** code crowds of about 40 on the path and roads and about 30 at the building's windows, until the pilgrims sheet arrives.
+- **Symbols:** clickable while on stage in the current beat (they glow on hover and show a tag). Cards quote the interpretation verses word for word (checked by the build) with refs, in place of the paraphrase. The tree's card quotes 1 Ne 11:21–23.
+- **Other openings** (N1's throne vision, N5's Nephi's vision): clicking shows a card with the title, refs, summary and "This vision opens in a later release."
 
 ## Milestone 5: N4, N6, N7, N8, N10
 

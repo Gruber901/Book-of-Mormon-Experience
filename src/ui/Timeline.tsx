@@ -6,6 +6,7 @@ import { formatYear } from '../data/time';
 import { useStore } from '../state/store';
 import { goToStep, tourStep } from '../state/actions';
 import { beatDwell, scrubberLayout } from '../state/timeline';
+import { portalOf } from '../state/portal';
 import { ScrollIcon } from './InfoPanel';
 
 function Star() {
@@ -163,11 +164,12 @@ export function BeatCaption() {
   const index = use(loadIndex());
   const stepId = useStore((s) => s.stepId);
   const beat = useStore((s) => s.beat);
+  const portal = useStore((s) => s.portal);
   const step = stepId ? index.steps.find((s) => s.id === stepId) : undefined;
-  const caption = step?.kind === 'moment' ? step.beats[beat]?.caption : undefined;
+  const caption = portal ? portalOf(index, portal)?.beats[beat]?.caption : step?.kind === 'moment' ? step.beats[beat]?.caption : undefined;
   if (!caption) return null;
   return (
-    <div className="beat-caption" role="status" data-testid="beat-caption" key={`${stepId}:${beat}`}>
+    <div className="beat-caption" role="status" data-testid="beat-caption" key={`${portal ?? stepId}:${beat}`}>
       {caption}
     </div>
   );

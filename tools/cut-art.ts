@@ -165,8 +165,9 @@ for (const file of files) {
       return { src: `${dir}/${name}.webp`, w: o.w, h: o.h };
     };
     if (sheet.kind === 'figure') {
-      const pose = sheet.cells[i];
-      (manifest.figures[sheet.character] ??= {})[pose] = write('figures', `${sheet.character}-${pose}`);
+      // A cell `<character>:<pose>` overrides the sheet's character (two brothers on one sheet).
+      const [ch, pose] = sheet.cells[i].includes(':') ? sheet.cells[i].split(':') : [sheet.character, sheet.cells[i]];
+      (manifest.figures[ch] ??= {})[pose] = write('figures', `${ch}-${pose}`);
     } else if (sheet.kind === 'object') {
       const { object, variant } = sheet.cells[i];
       (manifest.objects[object] ??= {})[variant] = write('objects', `${object}-${variant}`);

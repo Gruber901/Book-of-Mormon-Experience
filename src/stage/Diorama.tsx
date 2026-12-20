@@ -23,6 +23,7 @@ import { Cutout, PaintedFlat, Tag, tagSprite, useNameOnHover, FIGURE_M } from '.
 import { PALETTE, PEOPLE_COLORS } from '../style/palette';
 import { VisionCloud } from './VisionCloud';
 import { formatRef } from '../data/refs';
+import { enterPortal, portalClouds } from '../state/portal';
 
 /** Scene objects by element id, for placement mode and tests (window.__app.elementScreen). */
 export const elementObjects = new Map<string, Object3D>();
@@ -139,7 +140,13 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
     g.current.position.lerp(target.current, Math.min(1, dt * 2.5));
     g.current.rotation.y += (rot - g.current.rotation.y) * Math.min(1, dt * 4);
   });
-  const onHotspot = el.hotspot
+  const onHotspot = el.type === 'portal'
+    ? (e: { stopPropagation(): void; delta: number }) => {
+        if (e.delta > 4) return;
+        e.stopPropagation();
+        enterPortal(index, el.portal);
+      }
+    : el.hotspot
     ? (e: { stopPropagation(): void; delta: number }) => {
         if (e.delta > 4) return;
         e.stopPropagation();
@@ -156,9 +163,9 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
     case 'cutout': {
       const c = index.characters.find((x) => x.id === el.character);
       // A teaching's banner shows over its speaker in the moment's first beat only, so it doesn't follow the
-      // speaker through every scene.
-      const { stepId, beat } = useStore.getState();
-      const teaching = beat === 0 ? index.teachings.find((t) => t.speakers.includes(el.character) && t.moment === stepId) : undefined;
+      // speaker through every scene (and never inside a vision, which has no teachings of its own).
+      const { stepId, beat, portal } = useStore.getState();
+      const teaching = beat === 0 && !portal ? index.teachings.find((t) => t.speakers.includes(el.character) && t.moment === stepId) : undefined;
       const banner = el.banner ?? (teaching ? `${teaching.title} · ${formatRef(teaching.refs[0])}` : undefined);
       const pose = poseDef(el.pose);
       body = (
@@ -206,7 +213,7 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
       break;
     case 'portal': {
       const p = index.portals.find((x) => x.id === el.portal);
-      body = <PortalFrame title={p?.title ?? el.portal} />;
+      body = <PortalFrame title={p?.title ?? el.portal} open={!!p?.beats.length} />;
       break;
     }
   }
@@ -218,10 +225,11 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
         g.current = x;
         if (x) elementObjects.set(el.id, x);
         else elementObjects.delete(el.id);
+        if (el.type === 'portal') x ? portalClouds.set(el.portal, x) : portalClouds.delete(el.portal);
       }}
       onClick={onHotspot}
-      onPointerOver={el.hotspot ? () => (document.body.style.cursor = 'pointer') : undefined}
-      onPointerOut={el.hotspot ? () => (document.body.style.cursor = '') : undefined}
+      onPointerOver={onHotspot ? () => (document.body.style.cursor = 'pointer') : undefined}
+      onPointerOut={onHotspot ? () => (document.body.style.cursor = '') : undefined}
     >
       {body}
     </group>
@@ -333,12 +341,21 @@ function Caption({ text }: { text: string }) {
 }
 
 /** A vision portal's opening: a soft cloud that parts on light (src/stage/VisionCloud.tsx), titled above. */
-function PortalFrame({ title }: { title: string }) {
+function PortalFrame({ title, open }: { title: string; open: boolean }) {
   const tag = useMemo(() => tagSprite(title, { px: 12, bold: true, banner: true }), [title]);
+  const enter = useMemo(() => (open ? tagSprite('Enter the dream ›', { px: 11 }) : null), [open]);
   const r = 2.8 * PIECE_SCALE; // smaller clouds (milestone 3 review)
   return (
     <VisionCloud radius={r}>
       <Tag sprite={tag} position={[0, r * 3.9, 0]} />
+      {enter && <Tag sprite={enter} position={[0, r * 3.3, 0]} />}
+      {/* A faint glimpse of the tree inside a vision that opens. */}
+      {open && (
+        <mesh position={[0, r * 1.3, 0]}>
+          <sphereGeometry args={[r * 0.45, 16, 12]} />
+          <meshBasicMaterial color={PALETTE.softWhite} transparent opacity={0.55} depthWrite={false} toneMapped={false} />
+        </mesh>
+      )}
     </VisionCloud>
   );
 }
@@ -404,14 +421,15 @@ function addGround(b: Builder, elements: ElementT[], color: string, seed: number
   }
 }
 
-export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; anchorHeightKm: number }) {
+/** `scene` overrides which moment and beat show (a vision world's own beats); `children` stand in the stage frame. */
+export function Diorama({ bundle, anchorHeightKm, scene: forced, children }: { bundle: StageBundle; anchorHeightKm: number; scene?: ActiveScene; children?: ReactNode }) {
   const index = use(loadIndex());
   const year = useStore((s) => s.year);
   const stepId = useStore((s) => s.stepId);
   const beatNo = useStore((s) => s.beat);
   const { stage } = bundle;
   const appearance = stageStateAt(stage, year)?.appearance;
-  const { momentId, beat } = activeScene(index, bundle, stepId, beatNo, year);
+  const { momentId, beat } = forced ?? activeScene(index, bundle, stepId, beatNo, year);
   const scene = momentId ? bundle.moments[momentId] : undefined;
   // The stage's and the moment's elements stay for the whole moment; a beat's sit on top and change.
   const settled = [...stage.elements, ...(scene?.elements ?? [])].filter((el) => visible(el, year, appearance));
@@ -490,6 +508,7 @@ export function Diorama({ bundle, anchorHeightKm }: { bundle: StageBundle; ancho
           </PopUp>
         ),
       )}
+      {children}
     </group>
   );
 }

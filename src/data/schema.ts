@@ -431,8 +431,26 @@ export const VisionPortal = z.strictObject({
   /** The portal world the loader builds (src/portal/worlds). */
   world: z.string(),
   summary: z.string().default(''),
-  symbols: z.array(z.strictObject({ label: z.string(), meaning: z.string(), refs: z.array(Ref).min(1) })).default([]),
+  /**
+   * The world's symbols. A symbol card prints its refs in full (the record's own words); `meaning` is a
+   * paraphrase for portals not yet built. `id` names the scenery piece the world draws for it, and `from` the
+   * beat it first stands in.
+   */
+  symbols: z
+    .array(z.strictObject({ id: Id.optional(), label: z.string(), meaning: z.string().optional(), from: Id.optional(), refs: z.array(Ref).min(1) }))
+    .default([]),
   refs: z.array(Ref).min(1),
+  /** Next on this beat of the frame moment (its id) goes into the world; leaving returns to the beat after it. */
+  enterAfter: Id.optional(),
+  /** The world's stage, in metres like any stage's. */
+  stage: z
+    .strictObject({
+      radius: z.number().positive(),
+      camera: z.strictObject({ distance: z.number().positive(), tilt: z.number().min(5).max(89), heading: z.number().default(0) }),
+    })
+    .optional(),
+  /** The world's own beats. A portal without beats is not open yet: its cloud shows a card instead. */
+  beats: z.array(Beat).default([]),
 });
 
 export type EraT = z.infer<typeof Era>;

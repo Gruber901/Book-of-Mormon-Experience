@@ -27,7 +27,7 @@ Read [docs/status.md](docs/status.md) first, and update it when you finish. Open
 - **Ids** are lowercase-kebab-case and unique across locations, characters and objects. Steps are `<step>-<slug>`, e.g. `n3-plates-of-brass`.
 - **Never author from memory**: read the verses. Quotations must match the text word for word (the build checks them).
 - **Licensing**: scripture text is Gutenberg #17 (public domain). No Church art, logos or modern Church-edition text. Assets must be CC0 or made by us.
-- **Depiction**: Christ is a clearly human figure in white with no facial detail, radiating light. Violence is implied, not shown.
+- **Depiction**: Christ is a clearly human figure in white with no facial detail, radiating light; angels and other messengers have a light, simple face. Violence is implied, not shown.
 - **Coordinates**: 1 unit = 1 km on the globe; stage offsets are `[east, north]` metres (`src/globe/geo.ts`). Colors come only from `src/style/palette.ts`.
 - **Record notable decisions** in `docs/decisions.md`.
 

@@ -9,7 +9,7 @@ The art serves the testimony of Jesus Christ. Light, warmth and beauty belong to
 
 ## Depicting Christ and heavenly beings
 - **Christ** is a clearly human figure in white, with **no facial detail**, radiating light. He is always the brightest thing in the scene. Use the `divine` people tint (`#fff6dc`) for His glow and the glory lighting preset. Never a realistic face, never a copy of any painting.
-- **Angels** are clearly human figures in white with a **simple, kind face** like every other figure, a softer glow, bare feet and no wings (the text never gives them wings; at 3 Ne 17:24 they descend "as it were in the midst of fire"). The no-face rule is for Christ alone (user decision, 2026-12-17, after seeing the painted angel for 1 Ne 3:29).
+- **Angels** are clearly human figures in white with a **simple, kind face** like every other figure, a softer glow, bare feet and no wings (the text never gives them wings; at 3 Ne 17:24 they descend "as it were in the midst of fire"). Other heavenly messengers, such as the man in white (1 Ne 8:5), are drawn the same way. The no-face rule is for Christ alone (user decision, 2026-12-17, after seeing the painted angel for 1 Ne 3:29).
 - **The Father's voice** (3 Ne 11:3–7) is shown only as light from above and the caption of the words. No figure.
 - **The Spirit** is never personified.
 - No Church art, logos or modern Church-edition text, and no imitation of particular artists (Friberg, Rane and others).

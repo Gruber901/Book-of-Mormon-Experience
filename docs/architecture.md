@@ -95,7 +95,7 @@ Add the name to `KIT_PIECES` (`src/data/kit-pieces.ts`); TypeScript then require
 Add it to `Appearance` in the schema, give it an icon in `src/world/icons.ts`, and use it in stage `states` and element `states` filters.
 
 ### A new portal world
-Portals are data (`content/portals/`) with a frame moment. The portal element (`type: portal`) draws a cloudy opening today (`VisionCloud` in `src/stage/VisionCloud.tsx`, which takes `children` for a door into the world); a portal world is a new mode (`mode: 'portal'` in the store) that swaps the scene for the vision's own stage. Build it as a separate component tree under `src/portal/` and switch on the mode in `App`.
+Portals are data (`content/portals/`) with a frame moment. The portal element (`type: portal`) draws a cloud (`VisionCloud`). A portal with `beats` and a `stage` opens as a world: `src/state/portal.ts` (`enterPortal`, `leavePortal`, `portalTourStep`, which `tourStep` asks first) sets `portal` in the store, and while it is set `beat` is the portal's beat. Every swap runs under a white veil (`veil`, drawn by `Veil` in `App`). `App`'s `World` then renders `src/portal/DreamWorld.tsx` instead of the globe: the same `Diorama`, fed a stand-in bundle (`portalBundle`, anchored in the open ocean at `DREAM_AT`) and a forced scene, with the world's own shapes as children. Symbols register in `elementObjects` as `symbol-<id>`. A new vision world is another component like `DreamWorld`, chosen by portal id.
 
 ### A new lighting preset or era mood
 Add the preset to the moment `lighting` enum and a case in `lookFor`. Add a mood to `MOODS` in the palette and the `Era` schema.

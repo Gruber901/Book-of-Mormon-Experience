@@ -377,7 +377,7 @@ Every other moment uses the **card fallback** until its art exists: a marker at 
 
 ## 9. Defaults I chose (push back on any of these)
 
-1. **Christ, God and angels** (decided): readable human figures with no facial detail, radiating light. Christ is in white robes, and his posture carries the meaning. Angels use the same treatment with less glow.
+1. **Christ, God and angels** (decided): readable human figures radiating light. Christ and God have no facial detail; Christ is in white robes, and his posture carries the meaning. Angels have a light, simple face and less glow.
 2. **Violence is implied, not shown.** Aftermath, fallen banners, a drawn sword, a burning city at a distance; no bodies or killing poses (Laban, Nehor, Amalickiah, Moroni 9).
 3. **Cumorah framing.** The Book of Mormon's Cumorah (M5) sits in the imagined land northward. The coda's hill in New York is described as "where Moroni deposited the plates" (X3). The story transitions between them without equating them.
 4. **Jaredite dates** are approximate. On the scrubber they come first; the final battle is put at ~590 BC so it overlaps Lehi's landing.

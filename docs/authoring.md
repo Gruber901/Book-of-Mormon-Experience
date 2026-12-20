@@ -104,6 +104,13 @@ beats:
 
 **Poses** come from `src/data/poses.ts` and match the painted pose sheets (`art-src/sheets.yaml` lists each character's). The content build warns when a character has paintings but not the pose you asked for. Open a beat directly with `/?step=<moment-id>&beat=<n>` (1-based).
 
+## Open a vision as a world
+A portal (`content/portals/<id>.yaml`) becomes a world of its own when it has `beats` and a `stage`; without them its cloud shows a "later release" card. See `tree-of-life.yaml`.
+- `enterAfter: <beat id>`: the frame moment's beat whose Next goes in. Leaving returns to the beat after it (Previous from the first scene returns to it).
+- `stage: { radius, camera: { distance, tilt, heading } }`: the world's size and opening view. Beats are written like a moment's (`title`, `refs`, `keyVerses`, `caption` quoted word for word, `lighting`, `camera.at`, `elements`), but never take a `stage`.
+- `symbols`: `{ id, label, meaning, from: <beat id>, refs }`. A symbol with an `id` the world draws (in `src/portal/DreamWorld.tsx`) appears from its `from` beat, glows on hover and opens a card; every symbol is listed as a link on the scene card. Quote the interpretation from the verses in `refs` (for the tree, 1 Ne 11:21–23).
+- Link straight in with `?portal=<id>&beat=<n>`.
+
 ## Ask for painted art
 People, key objects and set-pieces are painted by the user (ChatGPT; Nano Banana before 2026-12-17) from prompt files Claude writes:
 1. Write `docs/art/prompts-batch-<n>.md` for the next scenes only, following batch 1: the shared style block (flat #00FF00 background, white sticker border, no base, no text), one pose sheet per character, the poses in a fixed order.

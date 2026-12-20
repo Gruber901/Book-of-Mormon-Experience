@@ -6,9 +6,10 @@ import { distanceKm, latLonToVec3, STAGE_SCALE, vec3ToLatLon } from '../globe/ge
 import { useStore, type CameraTarget } from './store';
 import { orderedIds, stepTime, tourNeighbour } from './timeline';
 import { travelCandidates, travelRoute } from './travel';
+import { portalTourStep } from './portal';
 
 /** A point `[east, north]` metres from an anchor, as the diorama draws it (STAGE_SCALE larger). */
-function offsetLatLon(at: LatLon, [e, n]: [number, number]): LatLon {
+export function offsetLatLon(at: LatLon, [e, n]: [number, number]): LatLon {
   const m = STAGE_SCALE / 111_200;
   return { lat: at.lat + n * m, lon: at.lon + (e * m) / Math.max(0.1, Math.cos((at.lat * Math.PI) / 180)) };
 }
@@ -135,6 +136,7 @@ export function goToBeat(index: ContentIndex, beat: number) {
 }
 
 export function tourStep(index: ContentIndex, dir: 1 | -1) {
+  if (portalTourStep(index, dir)) return;
   const { order, stepId, beat } = useStore.getState();
   const ids = orderedIds(order, index.steps, index.readingOrder);
   const next = tourNeighbour(ids, index.steps, stepId, beat, dir);
