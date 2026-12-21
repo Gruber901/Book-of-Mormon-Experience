@@ -2,7 +2,7 @@
 // elements and the current (or most recent) moment's elements on it. It is drawn STAGE_SCALE times larger
 // than life so a city reads as a place on the map. Everything inside uses the stage's local frame
 // (x east, y up, z south, metres; src/globe/geo.ts stageMatrix), so elements need no globe math.
-import { use, useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { use, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { DirectionalLight, Group, HemisphereLight, Matrix4, Object3D, Vector3 } from 'three';
 import { loadIndex, type ContentIndex, type StageBundle } from '../data/content';
@@ -120,11 +120,36 @@ function PopUp({ at, children }: { at: number; children: ReactNode }) {
   );
 }
 
+/**
+ * Which side of the screen the element a figure `faces` is on, kept up as the camera moves, so its painting
+ * turns toward it from any angle (docs/vision.md: figures look at who they act with). A small dead zone keeps
+ * a target straight ahead from flickering the figure back and forth.
+ */
+function useTargetSide(faces: string | undefined, self: RefObject<Group | null>) {
+  const [side, setSide] = useState<'left' | 'right'>();
+  const a = useMemo(() => new Vector3(), []);
+  const b = useMemo(() => new Vector3(), []);
+  useFrame(({ camera }) => {
+    const t = faces ? elementObjects.get(faces) : undefined;
+    if (!t || !self.current) return;
+    const d = t.getWorldPosition(b).project(camera).x - self.current.getWorldPosition(a).project(camera).x;
+    if (Math.abs(d) > 0.01 && (d > 0 ? 'right' : 'left') !== side) setSide(d > 0 ? 'right' : 'left');
+  });
+  return side;
+}
+
+/** Mirrored or not: toward the target when both its side and the painting's own facing are known, else `flip`. */
+const turned = (side: 'left' | 'right' | undefined, looks: 'left' | 'right' | undefined, flip: boolean) =>
+  side && looks ? (side === 'right') !== (looks === 'right') : flip;
+
 function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?: number }) {
   const select = useStore((s) => s.select);
   const art = useArtManifest();
   // Between beats a figure walks to its new place instead of jumping.
   const g = useRef<Group>(null);
+  const side = useTargetSide(el.type === 'cutout' || el.type === 'crowd' ? el.faces : undefined, g);
+  // Which way the figure looks on screen, for the layout test (undefined: not a painted figure).
+  let looksRight: boolean | undefined;
   const target = useRef(new Vector3());
   target.current.set(el.offset[0], 0, -el.offset[1]);
   const placed = useRef(false);
@@ -137,7 +162,9 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
       placed.current = true;
       return;
     }
-    g.current.position.lerp(target.current, Math.min(1, dt * 2.5));
+    // Eases in, but no faster than 150 m/s, so a long walk (Lehi to the tree) reads as travel, about 3 s.
+    const step = g.current.position.distanceTo(target.current) * Math.min(1, dt * 2.5);
+    g.current.position.lerp(target.current, step > 150 * dt ? (150 * dt) / g.current.position.distanceTo(target.current) : Math.min(1, dt * 2.5));
     g.current.rotation.y += (rot - g.current.rotation.y) * Math.min(1, dt * 4);
   });
   const onHotspot = el.type === 'portal'
@@ -168,14 +195,17 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
       const teaching = beat === 0 && !portal ? index.teachings.find((t) => t.speakers.includes(el.character) && t.moment === stepId) : undefined;
       const banner = el.banner ?? (teaching ? `${teaching.title} · ${formatRef(teaching.refs[0])}` : undefined);
       const pose = poseDef(el.pose);
+      const img = figureArt(art, el.character, el.pose);
+      const flip = turned(side, img?.looks, el.flip);
+      if (img?.looks) looksRight = (img.looks === 'right') !== flip;
       body = (
         <Cutout
           character={c ?? { id: el.character, name: el.character, group: 'other', roles: [] }}
           look={poseLook(index, c?.look, pose, el.holds)}
-          art={figureArt(art, el.character, el.pose)}
+          art={img}
           lying={pose?.lying}
           banner={banner}
-          flip={el.flip}
+          flip={flip}
           onBannerClick={teaching ? () => select({ kind: 'teaching', id: teaching.id, title: teaching.title, text: teaching.summary, refs: teaching.keyVerses.length ? teaching.keyVerses : teaching.refs }) : undefined}
         />
       );
@@ -203,7 +233,7 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
     case 'crowd':
       body =
         el.count <= STANDEE_CROWD && (el.pose || el.art) ? (
-          <StandeeCrowd el={el} />
+          <StandeeCrowd el={el} side={side} />
         ) : (
           <Crowd count={el.count} spread={el.spread} color={PEOPLE_COLORS[el.people] ?? PEOPLE_COLORS.other} label={el.label} />
         );
@@ -220,6 +250,7 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
   return (
     <group
       name={`element-${el.id}`}
+      userData={{ type: el.type, faces: 'faces' in el ? el.faces : undefined, looksRight }}
       scale={el.scale}
       ref={(x) => {
         g.current = x;
@@ -279,7 +310,7 @@ function line(count: number, spread: number, [e, n]: readonly [number, number]) 
  * A small crowd of one-off people (the Jews mocking Lehi, 1 Ne 1:19): painted townspeople (`art`), taken in
  * turn, or code-painted standees with varied looks, all in the crowd's pose.
  */
-function StandeeCrowd({ el }: { el: Extract<ElementT, { type: 'crowd' }> }) {
+function StandeeCrowd({ el, side }: { el: Extract<ElementT, { type: 'crowd' }>; side?: 'left' | 'right' }) {
   const art = useArtManifest();
   const pose = poseDef(el.pose);
   const people = useMemo(() => {
@@ -300,10 +331,11 @@ function StandeeCrowd({ el }: { el: Extract<ElementT, { type: 'crowd' }> }) {
     <group>
       {people.map((p) => {
         const img = p.painted ? art.scenery[p.painted] : undefined;
+        const flip = turned(side, img?.looks, el.flip);
         return (
-          <group key={p.id} position={[p.x, 0, p.z]}>
+          <group key={p.id} position={[p.x, 0, p.z]} userData={{ looksRight: img?.looks ? (img.looks === 'right') !== flip : undefined }}>
             {img ? (
-              <PaintedFlat art={img} width={(FIGURE_M * img.w) / img.h} billboard base flip={el.flip} />
+              <PaintedFlat art={img} width={(FIGURE_M * img.w) / img.h} billboard base flip={flip} />
             ) : (
               <Cutout character={{ id: p.id, name, group: el.people === 'israelite' || el.people === 'nephite' || el.people === 'lamanite' || el.people === 'jaredite' ? el.people : 'other', roles: [], look: p.look }} look={p.look} flip={el.flip} />
             )}

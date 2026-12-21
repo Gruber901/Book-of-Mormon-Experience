@@ -8,6 +8,7 @@ stage: mountain-camp
 cast: [ nephi, lehi ]
 props: [ liahona ]
 refs: [ 1ne.16.17-32 ]
+popup: { art: bow-broken, verse: 1ne.16.18 }
 beats:
   - id: the-broken-bow
     title: The broken bow

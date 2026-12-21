@@ -22,13 +22,13 @@ elements:
     art: tent-lehi
     width: 34
     scale: 4.2
-    offset: [-10, 95]
+    offset: [-10, 70]
     hotspot:
       title: The tent of Lehi
       text: Lehi pitched his tent in a valley by the side of a river of water, and dwelt in a tent. Here he tells his dream, prophesies of the Messiah, and finds the ball of curious workmanship at the tent door.
       refs: [ 1ne.2.6, 1ne.2.15, 1ne.10.16, 1ne.16.10 ]
-  - { id: tent-2, type: scenery, art: tent-family, width: 30, scale: 3.8, offset: [-185, 75], rotation: -14 }
-  - { id: tent-3, type: scenery, art: tent-small, width: 27, scale: 3.6, offset: [165, 80], rotation: 16 }
+  - { id: tent-2, type: scenery, art: tent-family, width: 30, scale: 3.8, offset: [-150, 45], rotation: -14 }
+  - { id: tent-3, type: scenery, art: tent-small, width: 27, scale: 3.6, offset: [135, 50], rotation: 16 }
   - id: altar-of-stones
     type: scenery
     art: altar-of-stones

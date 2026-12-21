@@ -217,3 +217,22 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 - **Dream cameras sit near eye level** (tilt 52–62), so the figures are seen face-on; a sky dome and cloud puffs fill the horizon this now shows.
 - **Crowds can be strung along a line** (`along`), so the people on the path hold the rod one after another instead of standing in a clump.
 - **The forbidden paths are real dirt paths** that branch off the main path and fade into the mist, so they read as ways people wander off.
+
+## Milestone 4 feedback, round 2 (2026-12-20)
+- **"The Wilderness", not "The Wilderness Road":** the label must come from the text (1 Ne 2:4, "departed into the wilderness").
+- **A vision portal stands only in the beat that tells it** (N5: the Tree of Life cloud in beat 1, Nephi's vision in beat 4), so finished or future dreams take no space.
+- **Figures walk no faster than 150 m/s,** so a long move (Lehi to the tree) reads as travel, about 3 s. **A camera hop within a stage is no faster either,** so the camera keeps the walker in view.
+- **Speaker banners sit just beside the speaker's head,** off to the right, for all stages (N3's "I will go and do" covered Nephi's face).
+- **Small steps can be a pop-up card instead of a scene:** a moment's `popup: { art, verse }` shows `public/art/objects/<art>.webp` with one verse over the place, then fades (N6 the Liahona, N7 the broken bow).
+- **Panel sizes are the user's:** the side panel and timeline resize by dragging their edge and collapse with a chevron; sizes are kept in localStorage.
+
+## Mini map (2026-12-20)
+- A whole-world map, bottom right, on by default and toggleable, marks the current step's place everywhere; in a vision it marks where the dreamer is. Built from the globe data so it always matches the terrain. Clicking flies out to the globe (leaving a vision first). Moved from M7 to right after M4 so M5's scenes are built with it. Details: phase-2-session.md, "Milestone 4b".
+
+## The vision as checks (2026-12-20)
+- **[docs/vision.md](vision.md) is the definition of done:** eight rules drawn from all earlier feedback, a per-scene checklist and a feedback ledger. `/scene-review` runs it before the user sees a scene.
+- **`faces` replaces hand-set `flip` for figures:** the painting's facing (`looks` in the manifest) and the target's side of the screen decide the mirror each frame, so a figure keeps looking at its target from any camera angle. `flip` stays as the fallback for paintings without `looks`.
+- **The build checks words, not just quotations:** crowd labels and bare captions must occur in the text (errors); paraphrased prose in built scenes is counted in one warning line, to shrink over time, not blocked, since N3 and the stages still carry it.
+- **Layout is a test, not a judgement:** `tests/layout.spec.ts` checks every beat for figures out of frame, too small (< 40 px; props < 24 px at 1280×800), standing on each other, faces under a panel or a name, portals over figures, and figures looking away from their `faces` target. Faces are tested as a point (the middle of the figure's top tenth), since paintings have clear margins.
+- **The vision keeps learning:** `/vision-update` reads the user's messages since the ledger's last row (`tools/feedback.ts`), sharpens or adds rules, and turns feedback given in two rounds into a check. `/handoff` runs it when a session had feedback.
+- **Water fills its channel (vision rule 3):** a river fills its gorge bank to bank, a few metres below the rim, never a thin stream deep down; `/scene-review` checks it by eye.

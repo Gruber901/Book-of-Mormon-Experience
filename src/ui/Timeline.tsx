@@ -1,6 +1,6 @@
 // The bottom bar: the scrubber (true chronology, one equal slot per step, storyboard §3) and the tour
 // controls (Previous, Play, Next; reading or chronological order), plus the flashback banner.
-import { use, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, use, useEffect, useMemo, useRef, useState } from 'react';
 import { loadIndex } from '../data/content';
 import { formatYear } from '../data/time';
 import { useStore } from '../state/store';
@@ -8,6 +8,7 @@ import { goToStep, tourStep } from '../state/actions';
 import { beatDwell, scrubberLayout } from '../state/timeline';
 import { portalOf } from '../state/portal';
 import { ScrollIcon } from './InfoPanel';
+import { Verses } from './Verses';
 
 function Star() {
   return (
@@ -172,6 +173,27 @@ export function BeatCaption() {
     <div className="beat-caption" role="status" data-testid="beat-caption" key={`${portal ?? stepId}:${beat}`}>
       {caption}
     </div>
+  );
+}
+
+/** A step told without a scene: its painted card rises over the place with one verse, then fades. */
+export function StoryPopup() {
+  const index = use(loadIndex());
+  const stepId = useStore((s) => s.stepId);
+  const portal = useStore((s) => s.portal);
+  const [missing, setMissing] = useState('');
+  const step = stepId ? index.steps.find((s) => s.id === stepId) : undefined;
+  const popup = !portal && step?.kind === 'moment' ? step.popup : undefined;
+  if (!popup) return null;
+  return (
+    <figure className="story-popup" data-testid="story-popup" key={stepId}>
+      {missing === popup.art ? <div className="story-popup-blank">{step!.title}</div> : <img src={`/art/objects/${popup.art}.webp`} alt={step!.title} onError={() => setMissing(popup.art)} />}
+      <figcaption>
+        <Suspense fallback={null}>
+          <Verses refs={[popup.verse]} />
+        </Suspense>
+      </figcaption>
+    </figure>
   );
 }
 

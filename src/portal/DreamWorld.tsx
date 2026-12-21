@@ -86,17 +86,18 @@ const BUILDING: [number, number] = [205, 110];
 const DEPTH = 40;
 /** The gulf's middle from its head to past the south rim: [east, north, half-width, floor height]. */
 const GULF: [number, number, number, number][] = [
-  [24, 262, 6, -3],
-  [40, 228, 13, -9],
-  [52, 186, 19, -22],
-  [57, 140, 24, -36],
-  [66, 40, 30, -DEPTH],
-  [86, -120, 36, -DEPTH],
-  [104, -280, 40, -DEPTH],
-  [114, -440, 44, -DEPTH],
+  [64, 262, 6, -3],
+  [80, 228, 13, -9],
+  [90, 186, 19, -22],
+  [93, 140, 24, -36],
+  [100, 40, 30, -DEPTH],
+  [118, -120, 36, -DEPTH],
+  [134, -280, 40, -DEPTH],
+  [144, -440, 44, -DEPTH],
 ];
-const ROD = { from: [50, -330] as [number, number], to: [17, 185] as [number, number], y: 12 };
-const pathX = (n: number) => 34 - ((n + 340) * 36) / 529;
+const ROD = { from: [80, -330] as [number, number], to: [24, 183] as [number, number], y: 12 };
+const PATH_START: [number, number] = [64, -340];
+const pathX = (n: number) => PATH_START[0] - ((n - PATH_START[1]) * (PATH_START[0] + 2)) / 529;
 /** Gentle swells in the open field, clear of the path, the gulf and where people stand: [east, north, radius, height]. */
 const HILLS: [number, number, number, number][] = [
   [-250, 20, 70, 14],
@@ -111,10 +112,10 @@ const HILLS: [number, number, number, number][] = [
 /** Where each symbol's name shows on hover. */
 const symbolTop: Record<string, [number, number, number]> = {
   tree: [TREE[0], 80, -TREE[1]],
-  river: [79, 10, 60],
-  rod: [33, 22, 60],
+  river: [113, 10, 60],
+  rod: [50, 22, 60],
   mist: [-30, 44, 150],
-  building: [BUILDING[0], 175, -BUILDING[1]],
+  building: [BUILDING[0], 215, -BUILDING[1]],
 };
 
 /** A repeatable 0–1 hash. */
@@ -198,6 +199,20 @@ const strataTex = () =>
       g.stroke();
     }
   }, [60, 24]);
+/** The dark and dreary waste (1 Ne 8:7): dim, blotched ground broken by cracks. */
+const wasteTex = () =>
+  canvasTex('waste', 512, (g, s) => {
+    blotches(g, s, mix(PALETTE.ink, PALETTE.slate, 0.25), [[PALETTE.slate, 0.35], [PALETTE.woolBrown, 0.3], [PALETTE.ink, 0.6]], 220);
+    g.strokeStyle = `${PALETTE.ink}cc`;
+    g.lineWidth = 1.5;
+    for (let i = 0; i < 70; i++) {
+      let x = rnd(i + 1700) * s, y = rnd(i + 1800) * s;
+      g.beginPath();
+      g.moveTo(x, y);
+      for (let k = 0; k < 6; k++) g.lineTo((x += (rnd(i * 11 + k) - 0.5) * 40), (y += (rnd(i * 13 + k) - 0.5) * 40));
+      g.stroke();
+    }
+  });
 const bedTex = () => canvasTex('bed', 256, (g, s) => blotches(g, s, PALETTE.woolBrown, [[PALETTE.ink, 0.5], [PALETTE.ochre, 0.4], [PALETTE.slate, 0.4]], 160));
 /** The river's surface: streaks along it (v runs downstream). */
 const waterTex = () => canvasTex('water', 256, (g, s) => blotches(g, s, WATER, [[PALETTE.softWhite, 0.22], [PALETTE.ink, 0.35], [PALETTE.slate, 0.3]], 220, 0.15));
@@ -305,7 +320,8 @@ function Bed({ dark }: { dark: boolean }) {
 }
 
 function River() {
-  const water = useMemo(() => ribbon(gulfPts.map((p, i) => ({ ...p, y: p.y + 0.4, l: 6 + i * 0.12, r: 6 + i * 0.12 })), 1 / 60), []);
+  // Wall to wall, and high in the gulf (8 m below its rim) so it doesn't read as a deep gorge.
+  const water = useMemo(() => ribbon(gulfPts.map((p) => ({ ...p, y: Math.max(p.y + 0.4, -8), l: p.l + 1, r: p.r + 1 })), 1 / 60), []);
   const tex = useMemo(() => waterTex().clone(), []);
   useFrame((_, dt) => void (tex.offset.y -= dt * 0.08));
   return (
@@ -333,9 +349,15 @@ function Clouds({ puffs, color, opacity, drift = 0 }: { puffs: [number, number, 
 }
 
 /** The mist of darkness: a dark bank of cloud rolling across the near half of the path (1 Ne 8:23). */
-const MIST_PUFFS = Array.from({ length: 50 }, (_, i): [number, number, number, number] => {
-  const s = 60 + rnd(i + 400) * 50;
-  return [-180 + rnd(i + 100) * 320, s * 0.3 + rnd(i + 200) * 14, 60 + rnd(i + 300) * 180, s];
+const MIST_PUFFS = Array.from({ length: 96 }, (_, i): [number, number, number, number] => {
+  // A jittered grid, so the bank is even inside; the puffs' own soft edges keep its rim cloudy.
+  const s = 80 + rnd(i + 400) * 30;
+  return [-180 + (i % 12) * 29 + rnd(i + 100) * 14, s * 0.3 + rnd(i + 200) * 10, 60 + Math.floor(i / 12) * 25 + rnd(i + 300) * 12, s];
+});
+/** Low gloom drifting over the waste while it is dark. */
+const GLOOM_PUFFS = Array.from({ length: 40 }, (_, i): [number, number, number, number] => {
+  const a = rnd(i + 900) * Math.PI * 2, d = 40 + rnd(i + 910) * 320;
+  return [Math.cos(a) * d, 8 + rnd(i + 920) * 20, Math.sin(a) * d, 90 + rnd(i + 930) * 80];
 });
 /** The cloud sea the island floats in, and more under it. */
 const SEA_PUFFS = Array.from({ length: 90 }, (_, i): [number, number, number, number] => {
@@ -380,7 +402,7 @@ function hill([e, n, r, h]: (typeof HILLS)[number]) {
 }
 
 /** Tufts of grass and stones scattered over the open field. */
-function Scatter({ r }: { r: number }) {
+function Scatter({ r, dark }: { r: number; dark?: boolean }) {
   const spots = useMemo(() => {
     const out: [number, number][] = [];
     for (let i = 0; out.length < 320 && i < 4000; i++) {
@@ -410,12 +432,12 @@ function Scatter({ r }: { r: number }) {
   return (
     <>
       <instancedMesh ref={tufts} args={[undefined, undefined, spots.length - nStones]}>
-        <coneGeometry args={[2, 4, 5]} />
-        <meshStandardMaterial color={PALETTE.jungle} flatShading />
+        <coneGeometry args={dark ? [1.2, 6, 4] : [2, 4, 5]} />
+        {dark ? <meshBasicMaterial color={mix(PALETTE.woolBrown, PALETTE.ink, 0.6)} /> : <meshStandardMaterial color={PALETTE.jungle} flatShading />}
       </instancedMesh>
       <instancedMesh ref={stones} args={[undefined, undefined, nStones]}>
         <dodecahedronGeometry args={[2.2, 0]} />
-        <meshStandardMaterial color={PALETTE.slate} flatShading />
+        {dark ? <meshBasicMaterial color={mix(PALETTE.slate, PALETTE.ink, 0.55)} /> : <meshStandardMaterial color={PALETTE.slate} flatShading />}
       </instancedMesh>
     </>
   );
@@ -484,20 +506,17 @@ function Island({ p, beat }: { p: VisionPortalT; beat: number }) {
       {/* The field (a dark and dreary waste until the tree appears), its gulf walls of banded rock. */}
       <mesh geometry={field} rotation={[-Math.PI / 2, 0, 0]} position={[0, -DEPTH, 0]}>
         {/* Unlit while dark, so the man in white's light doesn't burn a hole in it. */}
-        {dark ? <meshBasicMaterial attach="material-0" color={PALETTE.ink} /> : <meshStandardMaterial attach="material-0" map={grassTex()} map-repeat={[1 / 90, 1 / 90]} />}
+        {dark ? <meshBasicMaterial attach="material-0" map={wasteTex()} map-repeat={[1 / 90, 1 / 90]} /> : <meshStandardMaterial attach="material-0" map={grassTex()} map-repeat={[1 / 90, 1 / 90]} />}
         {dark ? <meshBasicMaterial attach="material-1" color={PALETTE.ink} /> : <meshStandardMaterial attach="material-1" map={strataTex()} />}
       </mesh>
       <Bed dark={dark} />
-      {!dark && (
-        <>
-          {hills.map((g, i) => (
-            <mesh key={i} geometry={g}>
-              <meshStandardMaterial map={grassTex()} />
-            </mesh>
-          ))}
-          <Scatter r={r} />
-        </>
-      )}
+      {hills.map((g, i) => (
+        <mesh key={i} geometry={g}>
+          {dark ? <meshBasicMaterial map={wasteTex()} /> : <meshStandardMaterial map={grassTex()} />}
+        </mesh>
+      ))}
+      <Scatter key={String(dark)} r={r} dark={dark} />
+      {dark && <Clouds puffs={GLOOM_PUFFS} color={mix(PALETTE.slate, PALETTE.ink, 0.35)} opacity={0.35} drift={25} />}
       <Symbol p={p} id="tree" beat={beat}>
         {/* Its beauty "far beyond, yea, exceeding of all beauty" (1 Ne 11:8), its fruit white to exceed all whiteness (8:11). */}
         <Painted name="dream-tree" pos={at(...TREE)} width={16} />
@@ -510,20 +529,20 @@ function Island({ p, beat }: { p: VisionPortalT; beat: number }) {
       <Symbol p={p} id="river" beat={beat}>
         {/* Its head near the tree (1 Ne 8:13), its bed falling away into the depths of the gulf. */}
         <River />
-        <Painted name="dream-spring" pos={at(GULF[0][0], GULF[0][1] + 2, GULF[0][3])} width={10} fade />
+        <Painted name="dream-spring" pos={at(GULF[0][0] + 4, GULF[0][1] - 10, GULF[0][3] - 2)} width={10} fade />
       </Symbol>
       {/* The strait and narrow path (1 Ne 8:20). */}
-      {shown('rod') && <Strip from={[34, -340]} to={[TREE[0] + 4, TREE[1] - 16]} width={14} color={PALETTE.sand} />}
+      {shown('rod') && <Strip from={PATH_START} to={[TREE[0] + 4, TREE[1] - 16]} width={14} color={PALETTE.sand} />}
       <Symbol p={p} id="rod" beat={beat}>
         <Rod />
       </Symbol>
       {shown('mist') && <ForbiddenPaths />}
       <Symbol p={p} id="mist" beat={beat}>
-        <Clouds puffs={MIST_PUFFS} color={mix(PALETTE.slate, PALETTE.ink, 0.6)} opacity={0.85} drift={30} />
+        <Clouds puffs={MIST_PUFFS} color={mix(PALETTE.slate, PALETTE.ink, 0.6)} opacity={0.55} drift={14} />
       </Symbol>
       <Symbol p={p} id="building" beat={beat}>
         {/* Across the gulf, standing "as it were in the air, high above the earth" (1 Ne 8:26). */}
-        <Painted name="dream-building" pos={at(...BUILDING, 25)} width={30} />
+        <Painted name="dream-building" pos={at(...BUILDING, 22)} width={38} />
       </Symbol>
     </group>
   );

@@ -113,7 +113,7 @@ beats:
     lighting: dusk
     camera: { at: [-40, 50], distance: 390, tilt: 56 }
     elements:
-      - { id: nephi, type: cutout, character: nephi, pose: speak, flip: true, offset: [-80, 66] }
+      - { id: nephi, type: cutout, character: nephi, pose: speak, faces: lehi, offset: [-80, 66] }
       - { id: plates-of-nephi, type: object, object: plates-of-nephi, offset: [-100, 56] }
       - { id: lehi, type: cutout, character: lehi, pose: stand, offset: [-30, 44] }
       - { id: sariah, type: cutout, character: sariah, pose: listen, offset: [0, 58] }

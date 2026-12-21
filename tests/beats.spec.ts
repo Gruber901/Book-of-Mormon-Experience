@@ -47,14 +47,14 @@ test("N1's throne-vision frame stands in its second beat", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => !!window.__app!.elementScreen('throne-vision')), { timeout: 30_000 }).toBe(false);
 });
 
-test("N5's two vision frames stand in every beat", async ({ page }) => {
+test("N5's vision frames stand only in their beat", async ({ page }) => {
   await page.goto('/?step=n5-tree-of-life');
   await page.waitForFunction(() => window.__sceneReady === true && !!window.__app, null, { timeout: 90_000 });
   await expect.poll(() => page.evaluate(() => window.__app!.state().openStage), { timeout: 60_000 }).toBe('valley-of-lemuel');
-  for (const scene of [1, 4]) {
+  for (const [scene, shown, hidden] of [[1, 'frame-tree-of-life', 'frame-nephis-vision'], [4, 'frame-nephis-vision', 'frame-tree-of-life']] as const) {
     if (scene > 1) await page.getByRole('button', { name: /^Scene 4:/ }).click();
     await expect(page.getByTestId('beat-card')).toContainText(`Scene ${scene} of 4`);
-    for (const id of ['frame-tree-of-life', 'frame-nephis-vision'])
-      await expect.poll(() => page.evaluate((i) => !!window.__app!.elementScreen(i), id), { timeout: 30_000 }).toBe(true);
+    await expect.poll(() => page.evaluate((i) => !!window.__app!.elementScreen(i), shown), { timeout: 30_000 }).toBe(true);
+    await expect.poll(() => page.evaluate((i) => !!window.__app!.elementScreen(i), hidden), { timeout: 30_000 }).toBe(false);
   }
 });

@@ -208,6 +208,20 @@ Done when: these five and N3 are finished dioramas with beats, the screenshots l
 - **Symbols:** clickable while on stage in the current beat (they glow on hover and show a tag). Cards quote the interpretation verses word for word (checked by the build) with refs, in place of the paraphrase. The tree's card quotes 1 Ne 11:21–23.
 - **Other openings** (N1's throne vision, N5's Nephi's vision): clicking shows a card with the title, refs, summary and "This vision opens in a later release."
 
+## Milestone 4b: The mini map (after M4 is approved, before M5)
+
+Settled in the grill of 2026-12-20. A small map of the whole world in a corner, so the viewer keeps their bearings inside a diorama or vision.
+
+- **Picture:** `npm run build:world` (`tools/build-world-map.ts`) also writes `public/world/minimap.png`, a small equirectangular image of the whole globe in the palette's own sea bands and biome colours, so it always matches the terrain. No art batch.
+- **Component:** `src/ui/MiniMap.tsx`, an `<img>` with an absolutely placed dot and name; lat/lon map to percent (`(lon + 180) / 360`, `(90 - lat) / 180`). Mounted next to `<Resizers />` in `App.tsx`.
+- **The dot** marks the current step's place everywhere, on the globe too: the step's stage location, or its location for steps without a stage. Inside a vision it marks where the dreamer is (the portal's `frameMoment` → its stage's location) and the name reads "Valley of Lemuel — in vision". Steps with no place (cards, the coda) show the map with no dot.
+- **Name:** the location's title beside the dot, in the parchment style.
+- **Click:** flies the camera out to region distance over the place (`flyTo`), which closes an open diorama; in a vision it first calls `leavePortal`, then flies out.
+- **Place and size:** bottom right, above the timeline (`bottom: var(--timeline-space)`), 2:1. Resizable by a corner handle like the panel and timeline (`useSaved('ui.miniMapW', 240)` in `src/ui/Resizers.tsx`, `--minimap-w`), clamped to 140–480 px.
+- **Toggle:** a "Map" button with the Names and Quality buttons (top right), on by default and remembered (`ui.miniMap`).
+- **Not in scope:** the coda's morph to the real Americas, other locations' dots, the journey trail, clicking elsewhere to travel.
+- **Test:** one Playwright check in `tests/layout.spec.ts`: the map shows with a dot inside a stage and inside the dream, hides with the toggle, and the click returns to the globe. Contact sheet of the three states.
+
 ## Milestone 5: N4, N6, N7, N8, N10
 
 | Step | What the scene shows |
@@ -227,7 +241,6 @@ The second frame at N5 opens a world of seven framed vignettes, as decided above
 - **A night sky for dioramas:** `lighting: night` darkens the sky and the light around the stage, not only the grade. It should be storybook night, deep blue, not black.
 - **Animated pieces**, shader-only or uniform-driven: the pillar of fire (N1), the Liahona's spindles (N6), the ship rocking (N10).
 - **Stage tags declutter** by priority, like globe labels.
-- **Mini map (revisit later, not yet designed):** a small inset map of the world in a corner of the screen that marks where the current scene is, so the viewer keeps their bearings inside a diorama or portal.
 
 ## Milestone 8: Lehi's family tree and "Follow the Plates"
 

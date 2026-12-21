@@ -53,6 +53,7 @@ export function tagSprite(text: string, opts: { px?: number; bold?: boolean; ban
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
   const s = new Sprite();
+  s.userData.tag = true; // a name or banner, for the layout test
   s.material.map = tex;
   s.material.sizeAttenuation = false;
   s.material.depthTest = false;
@@ -192,7 +193,7 @@ export function Cutout({ character, look, art, lying, banner, onBannerClick, fli
   const bannerTag = useMemo(() => {
     if (!banner) return null;
     const t = tagSprite(banner, { px: 12, bold: true, banner: true });
-    t.center.set(0.5, -2.4); // lifted a fixed height in pixels, so at any zoom it clears the people around
+    t.center.set(0.05, -0.8); // just over the speaker's head and off to the right, so it covers no one's face behind
     return t;
   }, [banner]);
   useEffect(() => () => label.material.map?.dispose(), [label]);

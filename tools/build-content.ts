@@ -5,7 +5,7 @@
 // Fails with a list of every problem (file + field) instead of stopping at the first.
 // Warns (without failing) about chapters no step covers.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { basename, join, relative } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import type { z } from 'zod';
 import { isKitPiece } from '../src/data/kit-pieces';
@@ -172,6 +172,9 @@ function checkElements(elements: S.ElementT[], file: string, field: string, take
     if (el.type === 'object') need('object', el.object, file, `${f}.object`);
     if (el.type === 'portal') need('portal', el.portal, file, `${f}.portal`);
   });
+  elements.forEach((el, i) => {
+    if ((el.type === 'cutout' || el.type === 'crowd') && el.faces && !taken.has(el.faces)) errors.push(`${rel(file)}: ${field}.${i}.faces: no element "${el.faces}" in this scene`);
+  });
   return taken;
 }
 
@@ -296,6 +299,27 @@ for (const { item, file } of moments) {
   });
 }
 
+// ---------------------------------------------------------------- the record speaks (docs/vision.md, rule 1)
+// Names on screen (crowd labels, place tags, bare captions) come from the text; on-screen prose is paraphrase
+// unless it quotes the record (check-quotes.ts holds quotations to the text word for word).
+const VERSES_FILE = join(CONTENT, 'scripture', 'verses.json');
+const words = (s: string) => ` ${s.toLowerCase().replace(/[’']s\b/g, '').replace(/[^a-z]+/g, ' ').trim()} `;
+const book = existsSync(VERSES_FILE) ? words(Object.values(JSON.parse(readFileSync(VERSES_FILE, 'utf8')) as Record<string, string>).join(' ')) : '';
+const quoted = (s: string) => /["“]/.test(s);
+const paraphrased: string[] = [];
+for (const { item, file } of [...stages, ...moments, ...portals]) {
+  const beats = 'beats' in item ? item.beats : [];
+  const els = [...('elements' in item ? item.elements : []), ...beats.flatMap((b) => b.elements)];
+  const names = els.flatMap((el) => (el.type === 'crowd' && el.label ? [el.label] : el.type === 'caption' && !quoted(el.text) ? [el.text] : []));
+  for (const n of new Set(names)) if (book && !book.includes(words(n).replace(/^ the /, ' '))) errors.push(`${rel(file)}: "${n}" is not in the text: name it in the record's words`);
+  // Prose counts only in built scenes (the scripture-first rule's scope); cards and teachings come later.
+  if (!els.length) continue;
+  const prose = [...els.map((el) => el.hotspot?.text), 'summary' in item ? item.summary : '', ...beats.map((b) => b.text)];
+  const n = prose.filter((t) => t && !quoted(t)).length;
+  if (n) paraphrased.push(`${basename(file, '.yaml')} ${n}`);
+}
+if (paraphrased.length) warnings.push(`paraphrase on screen (hotspot text, beat text, summary; give key verses or quote instead): ${paraphrased.join(', ')}`);
+
 // ---------------------------------------------------------------- derived step data
 const allSteps = [...moments.map((m) => m.item), ...cards.map((c) => c.item)];
 const chrono = chronologicalOrder(allSteps);
@@ -380,7 +404,6 @@ for (const { item } of stages) {
 }
 
 // Scripture: one file per book so the info panel loads only what it needs.
-const VERSES_FILE = join(CONTENT, 'scripture', 'verses.json');
 if (existsSync(VERSES_FILE)) {
   const verses: Record<string, string> = JSON.parse(readFileSync(VERSES_FILE, 'utf8'));
   const byBook: Record<string, Record<string, string>> = {};

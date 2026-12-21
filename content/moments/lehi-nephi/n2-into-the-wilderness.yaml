@@ -37,7 +37,7 @@ beats:
     elements:
       - { id: lehi, type: cutout, character: lehi, pose: offer, offset: [100, -42] }
       - { id: sariah, type: cutout, character: sariah, pose: pray, offset: [80, -62] }
-      - { id: nephi, type: cutout, character: nephi, pose: pray, offset: [150, -78] }
+      - { id: nephi, type: cutout, character: nephi, pose: pray, faces: lehi, offset: [150, -78] }
       - { id: sam, type: cutout, character: sam, pose: clasped, offset: [48, -70] }
       - { id: laman, type: cutout, character: laman, pose: arms-crossed, offset: [14, -40] }
       - { id: lemuel, type: cutout, character: lemuel, pose: hands-hips, offset: [-14, -56] }

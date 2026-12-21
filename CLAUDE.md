@@ -4,7 +4,7 @@
 The point of this project is to be a testimony of Jesus Christ, just as the Book of Mormon is. Every scene, summary, and design choice should serve that purpose: help people see Christ in the record and come unto Him.
 
 ## Docs
-Read [docs/status.md](docs/status.md) first, and update it when you finish. Open the others only when the task touches them, one section at a time (`graphify section "<heading>"`): [architecture](docs/architecture.md), [authoring](docs/authoring.md), [storyboard](docs/storyboard.md), [geography](docs/geography.md), [style-bible](docs/style-bible.md), [decisions](docs/decisions.md).
+Read [docs/status.md](docs/status.md) first, and update it when you finish. [docs/vision.md](docs/vision.md) is what done looks like: run `/scene-review` on any scene you build or change before the user sees it, and run `/vision-update` to fold new feedback into it. Open the others only when the task touches them, one section at a time (`graphify section "<heading>"`): [architecture](docs/architecture.md), [authoring](docs/authoring.md), [storyboard](docs/storyboard.md), [geography](docs/geography.md), [style-bible](docs/style-bible.md), [decisions](docs/decisions.md).
 
 ## Keep token use low
 - One task per session: hand off (`/handoff`) instead of carrying on into the next one.

@@ -51,11 +51,22 @@ async function launch(): Promise<Browser> {
 mkdirSync(OUT, { recursive: true });
 const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+const TIMES = process.env.SHOT_TIMES?.split(',').map(Number);
 const shots = process.env.SHOT_QUERY ? { [FILTER ?? 'shot']: process.env.SHOT_QUERY } : SHOTS;
 for (const [name, query] of Object.entries(shots)) {
   if (FILTER && !name.includes(FILTER)) continue;
   await page.goto(`${BASE}/?${query}`);
   await page.waitForFunction(() => (window as { __sceneReady?: boolean }).__sceneReady === true, null, { timeout: 60_000 });
+  // SHOT_TIMES=0,1500,6000: shots that many ms after the scene is ready, to see a build-up as it plays (/scene-review).
+  if (TIMES) {
+    const t0 = Date.now();
+    for (const t of TIMES) {
+      await page.waitForTimeout(Math.max(0, t - (Date.now() - t0)));
+      await page.screenshot({ path: join(OUT, `${name}-${String(t).padStart(5, '0')}.png`) });
+      console.log(join(OUT, `${name}-${String(t).padStart(5, '0')}.png`));
+    }
+    continue;
+  }
   // Wait for the terrain tiles to finish streaming in, then for the look, the morph and the pop-up to settle.
   await page
     .waitForFunction(() => {

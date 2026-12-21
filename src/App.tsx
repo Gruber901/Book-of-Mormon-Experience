@@ -13,7 +13,8 @@ import { StageLoader } from './stage/StageLoader';
 import { PlacementPanel, PlacementPicker } from './dev/Placement';
 import { TestHooks } from './dev/TestHooks';
 import { InfoPanel } from './ui/InfoPanel';
-import { BeatCaption, FlashbackBanner, Scrubber, TourControls, useTourKeys } from './ui/Timeline';
+import { Resizers } from './ui/Resizers';
+import { BeatCaption, FlashbackBanner, StoryPopup, Scrubber, TourControls, useTourKeys } from './ui/Timeline';
 import { loadIndex } from './data/content';
 import { goToStep } from './state/actions';
 import { openPortal, portalOf } from './state/portal';
@@ -101,11 +102,13 @@ function Chrome() {
     <>
       <InfoPanel />
       <BeatCaption />
+      <StoryPopup />
       <FlashbackBanner />
       <div className="timeline">
         <TourControls />
         <Scrubber />
       </div>
+      <Resizers />
     </>
   );
 }

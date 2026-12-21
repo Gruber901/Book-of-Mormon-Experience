@@ -23,7 +23,7 @@ type Sheet =
   | { kind: 'scenery'; scenery: string }
   | { kind: 'scenery'; cells: string[] }
   | { kind: 'ground'; scenery: string };
-type Image = { src: string; w: number; h: number };
+type Image = { src: string; w: number; h: number; looks?: 'left' | 'right' };
 type Manifest = { figures: Record<string, Record<string, Image>>; objects: Record<string, Record<string, Image>>; scenery: Record<string, Image> };
 
 /** Longest side, in pixels, by kind: figures stay sharp at the stage camera without wasting memory. */
@@ -159,21 +159,22 @@ for (const file of files) {
   }
   res.out.forEach((o, i) => {
     const bytes = Buffer.from(o.data.split(',')[1], 'base64');
-    const write = (dir: string, name: string): Image => {
+    // `old`: the entry being replaced, whose hand-set `looks` (the way the figure faces) a re-cut keeps.
+    const write = (dir: string, name: string, old?: Image): Image => {
       mkdirSync(join(OUT, dir), { recursive: true });
       writeFileSync(join(OUT, dir, `${name}.webp`), bytes);
-      return { src: `${dir}/${name}.webp`, w: o.w, h: o.h };
+      return { src: `${dir}/${name}.webp`, w: o.w, h: o.h, ...(old?.looks && { looks: old.looks }) };
     };
     if (sheet.kind === 'figure') {
       // A cell `<character>:<pose>` overrides the sheet's character (two brothers on one sheet).
       const [ch, pose] = sheet.cells[i].includes(':') ? sheet.cells[i].split(':') : [sheet.character, sheet.cells[i]];
-      (manifest.figures[ch] ??= {})[pose] = write('figures', `${ch}-${pose}`);
+      (manifest.figures[ch] ??= {})[pose] = write('figures', `${ch}-${pose}`, manifest.figures[ch]?.[pose]);
     } else if (sheet.kind === 'object') {
       const { object, variant } = sheet.cells[i];
       (manifest.objects[object] ??= {})[variant] = write('objects', `${object}-${variant}`);
     } else {
       const name = 'scenery' in sheet ? sheet.scenery : sheet.cells[i];
-      manifest.scenery[name] = write('scenery', name);
+      manifest.scenery[name] = write('scenery', name, manifest.scenery[name]);
     }
   });
   if (path.startsWith(INCOMING)) {

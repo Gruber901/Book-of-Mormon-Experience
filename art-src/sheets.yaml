@@ -56,3 +56,11 @@ nephi-3: { kind: figure, character: nephi, cells: [lost, hold-rod, partake] }
 brothers-dream: { kind: figure, character: laman, cells: [turn-away, 'lemuel:turn-away', look-back, 'lemuel:look-back'] }
 # Crowd art in turn (`art: pilgrim-rod` uses pilgrim-rod-1, -2, -3).
 pilgrims: { kind: scenery, cells: [pilgrim-rod-1, pilgrim-rod-2, pilgrim-rod-3, pilgrim-lost-1, pilgrim-lost-2, pilgrim-fruit-1, pilgrim-ashamed-1, pilgrim-ashamed-2] }
+
+# Batch 5: back views for the dream, the Liahona and the broken bow (docs/art/prompts-batch-5.md).
+# The back views replace the front-facing pilgrims on the rod and in the mist, and the family holding the rod.
+pilgrims-back: { kind: scenery, cells: [pilgrim-rod-1, pilgrim-rod-2, pilgrim-rod-3, pilgrim-rod-4, pilgrim-rod-5, pilgrim-rod-6] }
+pilgrims-lost-back: { kind: scenery, cells: [pilgrim-lost-1, pilgrim-lost-2, pilgrim-lost-3, pilgrim-lost-4] }
+family-back: { kind: figure, character: sariah, cells: [hold-rod, 'sam:hold-rod', 'nephi:hold-rod'] }
+liahona: { kind: object, cells: [{ object: liahona, variant: default }] }
+bow-broken: { kind: object, cells: [{ object: bow, variant: broken }] }

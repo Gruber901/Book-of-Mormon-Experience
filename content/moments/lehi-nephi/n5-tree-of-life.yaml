@@ -9,26 +9,9 @@ tier: diorama
 cast: [ lehi, nephi, sariah, sam, laman, lemuel ]
 refs: [ 1ne.8, 1ne.9, 1ne.10, 1ne.11, 1ne.12, 1ne.13, 1ne.14, 1ne.15 ]
 # Four beats (milestone 3) at the tents: the dream told, the tender father, the prophecy of the Messiah, and
-# Nephi pondering. The two vision frames stand for every beat; each opens as a world of its own (milestones 4
-# and 6), and until then shows a card. The dream's cloud stands in view of the first beat, where Lehi tells
-# it: clicking it (or Next) goes into the dream.
-elements:
-  - id: frame-tree-of-life
-    type: portal
-    portal: tree-of-life
-    offset: [40, -55]
-    hotspot:
-      title: Lehi's dream of the tree of life
-      text: In a dark and dreary waste Lehi prays, and sees a tree whose fruit is white and most sweet, a rod of iron along a river, a strait and narrow path, a mist of darkness, and a great and spacious building full of people mocking those who eat the fruit.
-      refs: [ 1ne.8.4-34 ]
-  - id: frame-nephis-vision
-    type: portal
-    portal: nephis-vision
-    offset: [70, -120]
-    hotspot:
-      title: Nephi's vision
-      text: Nephi is shown the tree his father saw, and learns that it is the love of God. He sees the virgin bearing the Son of God, the Lamb of God ministering among the people, and the Lamb lifted up upon the cross and slain for the sins of the world.
-      refs: [ 1ne.11.8-33 ]
+# Nephi pondering. Each vision's cloud stands only in the beat that tells it (the dream in the first, up and to
+# the left of Lehi; Nephi's vision in the last) and opens as a world of its own (milestones 4 and 6), until then
+# a card. Clicking the dream's cloud (or Next) goes into the dream.
 beats:
   - id: i-have-dreamed-a-dream
     title: "\"I have dreamed a dream\""
@@ -44,6 +27,14 @@ beats:
       - { id: sam, type: cutout, character: sam, pose: listen, offset: [76, -4] }
       - { id: laman, type: cutout, character: laman, pose: arms-crossed, offset: [-48, -10] }
       - { id: lemuel, type: cutout, character: lemuel, pose: hands-hips, offset: [-74, 2] }
+      - id: frame-tree-of-life
+        type: portal
+        portal: tree-of-life
+        offset: [-85, 125]
+        hotspot:
+          title: Lehi's dream of the tree of life
+          text: In a dark and dreary waste Lehi prays, and sees a tree whose fruit is white and most sweet, a rod of iron along a river, a strait and narrow path, a mist of darkness, and a great and spacious building full of people mocking those who eat the fruit.
+          refs: [ 1ne.8.4-34 ]
   - id: a-tender-parent
     title: The feeling of a tender parent
     refs: [ 1ne.8.35-38 ]
@@ -52,7 +43,7 @@ beats:
     lighting: day
     camera: { at: [-80, -20], distance: 320, tilt: 60 }
     elements:
-      - { id: lehi, type: cutout, character: lehi, pose: exhort, flip: true, offset: [-14, -6] }
+      - { id: lehi, type: cutout, character: lehi, pose: exhort, faces: laman, offset: [-14, -6] }
       - { id: laman, type: cutout, character: laman, pose: arms-crossed, offset: [-52, -20] }
       - { id: lemuel, type: cutout, character: lemuel, pose: listen, offset: [-80, -8] }
       - { id: sariah, type: cutout, character: sariah, pose: mourn, offset: [30, 22] }
@@ -79,3 +70,11 @@ beats:
     camera: { at: [50, -110], distance: 300, tilt: 58 }
     elements:
       - { id: nephi, type: cutout, character: nephi, pose: ponder, offset: [130, -96] }
+      - id: frame-nephis-vision
+        type: portal
+        portal: nephis-vision
+        offset: [70, -120]
+        hotspot:
+          title: Nephi's vision
+          text: Nephi is shown the tree his father saw, and learns that it is the love of God. He sees the virgin bearing the Son of God, the Lamb of God ministering among the people, and the Lamb lifted up upon the cross and slain for the sins of the world.
+          refs: [ 1ne.11.8-33 ]

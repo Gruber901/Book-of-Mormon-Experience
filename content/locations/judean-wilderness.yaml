@@ -1,6 +1,6 @@
 # Position is an artistic interpretation; see docs/geography.md.
 id: judean-wilderness
-name: The Wilderness Road
+name: The Wilderness
 kind: wilderness
 position: { lat: 30.6, lon: 35.3 }
 region: arabia

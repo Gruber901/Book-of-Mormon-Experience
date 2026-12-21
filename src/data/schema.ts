@@ -184,7 +184,7 @@ const ElementBase = {
   /** Degrees, clockwise from north. */
   rotation: z.number().default(0),
   scale: z.number().positive().default(1),
-  /** Mirrors a painted figure or flat left to right, so it faces the other way. */
+  /** Mirrors a painted figure or flat left to right, so it faces the other way (figures: prefer `faces`). */
   flip: z.boolean().default(false),
   /** Only shown while the year is in this range (armies arrive, walls go up). */
   range: TimeRange.optional(),
@@ -218,6 +218,8 @@ const CutoutElement = z.strictObject({
   holds: Look.shape.holds,
   /** Speaker banner shown above the figure (teachings attach automatically). */
   banner: z.string().optional(),
+  /** The element (in the same scene) this figure looks at: its painting turns toward it from any camera angle. */
+  faces: Id.optional(),
 });
 /** Generic figures (crowds, armies), instanced. */
 const CrowdElement = z.strictObject({
@@ -234,6 +236,8 @@ const CrowdElement = z.strictObject({
   pose: z.string().optional(),
   /** Painted one-off people for the standees, used in turn: scenery `<art>-1`, `<art>-2`... (e.g. townsperson). */
   art: Id.optional(),
+  /** The element (in the same scene) these people look at, as a cutout's `faces`. */
+  faces: Id.optional(),
 });
 /** An object standee, e.g. the plates of brass. `variant` picks a painting (e.g. "plates-chest"). */
 const ObjectElement = z.strictObject({ ...ElementBase, type: z.literal('object'), object: Id, variant: z.string().optional() });
@@ -369,6 +373,8 @@ export const Moment = z.strictObject({
   lighting: Lighting.default('day'),
   /** The moment's beats, in order. Without beats, a moment is one scene. */
   beats: z.array(Beat).default([]),
+  /** A small painted card (public/art/objects/<art>.webp) that rises over the place with one verse, for a step told without a scene. */
+  popup: z.strictObject({ art: z.string(), verse: Ref }).optional(),
 });
 
 export const ChronicleCard = z.strictObject({

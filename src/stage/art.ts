@@ -7,7 +7,8 @@ import { useEffect, useState } from 'react';
 import { SRGBColorSpace, TextureLoader, type Texture } from 'three';
 import { Lru } from '../util/lru';
 
-export type ArtImage = { src: string; w: number; h: number };
+/** `looks`: which way the painted figure looks (set by hand in the manifest; a re-cut drops it), so `faces` can turn it. */
+export type ArtImage = { src: string; w: number; h: number; looks?: 'left' | 'right' };
 export type ArtManifest = {
   /** character id → pose → image */
   figures: Record<string, Record<string, ArtImage>>;
