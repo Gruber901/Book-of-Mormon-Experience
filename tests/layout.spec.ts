@@ -16,6 +16,8 @@ const MIN_FIGURE = 40;
 const MIN_OBJECT = 24;
 /** A figure hidden more than this share behind a portal counts as covered. */
 const COVERED = 0.4;
+/** Two set pieces whose boxes share more than this share of the smaller one hide each other. */
+const HIDDEN = 0.35;
 
 const area = (r: Rect) => Math.max(0, r.x1 - r.x0) * Math.max(0, r.y1 - r.y0);
 const meet = (a: Rect, b: Rect): Rect => ({ x0: Math.max(a.x0, b.x0), y0: Math.max(a.y0, b.y0), x1: Math.min(a.x1, b.x1), y1: Math.min(a.y1, b.y1) });
@@ -76,6 +78,12 @@ for (const beat of beats) {
         if (o.tags.some((t) => onFace(f.box, t))) problems.push(`${o.id}'s name covers ${f.id}'s face`);
       }
     }
+    // Rule 4: a set piece hidden behind another (the gold ore behind a tent, N11).
+    const sets = items.filter((e) => e.type === 'scenery');
+    sets.forEach((a, i) => sets.slice(i + 1).forEach((b) => covers(a.box, b.box) > HIDDEN && problems.push(`${a.id} and ${b.id} hide each other`)));
+    // Rule 4: a pop-up card fits on screen (the Liahona card ran off the top).
+    const popup = await page.locator('[data-testid="story-popup"]').boundingBox();
+    if (popup && (popup.y < 0 || popup.y + popup.height > vw.height)) problems.push('the pop-up card runs off screen');
     const tags = items.flatMap((e) => e.tags.map((t) => ({ id: e.id, t })));
     tags.forEach((a, i) => tags.slice(i + 1).forEach((b) => covers(a.t, b.t) > 0.2 && problems.push(`the names of ${a.id} and ${b.id} overlap`)));
     for (const e of items.filter((e) => e.faces)) {

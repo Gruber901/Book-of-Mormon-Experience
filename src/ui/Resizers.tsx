@@ -38,6 +38,25 @@ export function Resizers() {
     root.dataset.timeline = timelineOpen ? 'open' : 'closed';
   }, [panelW, timelineH, panelOpen, timelineOpen]);
 
+  // The panel handle is only as tall as the cards it sits beside (`--panel-content-h`).
+  useEffect(() => {
+    const root = document.documentElement;
+    let panel: Element | null = null;
+    const ro = new ResizeObserver(() => {
+      const last = panel?.lastElementChild as HTMLElement | null;
+      root.style.setProperty('--panel-content-h', last ? `${last.offsetTop + last.offsetHeight}px` : '0px');
+    });
+    const watch = () => {
+      panel = document.querySelector('.panel');
+      ro.disconnect();
+      if (panel) { ro.observe(panel); [...panel.children].forEach((c) => ro.observe(c)); }
+    };
+    watch();
+    const mo = new MutationObserver(watch);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => (ro.disconnect(), mo.disconnect());
+  }, []);
+
   return (
     <>
       {panelOpen && (

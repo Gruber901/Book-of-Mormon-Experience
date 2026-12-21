@@ -53,12 +53,12 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const lerpAngle = (a: number, b: number, t: number) => a + ((((b - a) % 360) + 540) % 360 - 180) * t;
 
 /** A flight from one view to another, rising over long hops so the viewer keeps their bearings. */
-export function flight(from: View, to: View) {
+export function flight(from: View, to: View, walking = false) {
   const arc = distanceKm(from.focus, to.focus);
   // Flights take longer for longer hops and bigger zoom changes, within 0.6..3.2 s. A hop within a stage is
   // no faster than the figures walk (150 m/s, Diorama), so the camera keeps pace with them (Lehi to the tree).
   const zoom = Math.abs(Math.log(to.distanceKm / from.distanceKm));
-  const walk = arc < 5 ? (arc * 1000) / STAGE_SCALE / 150 : 0;
+  const walk = walking && arc < 5 ? (arc * 1000) / STAGE_SCALE / 150 : 0;
   const duration = Math.min(3.2, Math.max(0.6, 0.6 + arc / 2500 + zoom * 0.25, walk));
   const peak = Math.max(from.distanceKm, to.distanceKm, arc * 0.9);
   return {

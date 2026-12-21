@@ -258,14 +258,15 @@ function fadeTexture() {
   return (fadeTex = new CanvasTexture(c));
 }
 
-export function PaintedFlat({ art, width, billboard, base, lie = false, flip = false, fade = false }: { art: ArtImage; width: number; billboard: boolean; base: boolean; lie?: boolean; flip?: boolean; fade?: boolean }) {
+/** `billboard`: true turns fully to the camera; a number turns that share of the way from the set rotation (set pieces). */
+export function PaintedFlat({ art, width, billboard, base, lie = false, flip = false, fade = false }: { art: ArtImage; width: number; billboard: boolean | number; base: boolean; lie?: boolean; flip?: boolean; fade?: boolean }) {
   const tex = useArtTexture(art);
   const card = useRef<Group>(null);
   useFrame(({ camera }) => {
     const g = card.current;
     if (!billboard || !g?.parent) return;
     const local = g.parent.worldToLocal(camera.position.clone());
-    g.rotation.y = Math.atan2(local.x - g.position.x, local.z - g.position.z);
+    g.rotation.y = Math.atan2(local.x - g.position.x, local.z - g.position.z) * (billboard === true ? 1 : billboard);
   });
   const w = width * PIECE_SCALE;
   const h = (w * art.h) / art.w;

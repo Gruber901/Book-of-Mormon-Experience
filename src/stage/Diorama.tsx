@@ -162,9 +162,10 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
       placed.current = true;
       return;
     }
-    // Eases in, but no faster than 150 m/s, so a long walk (Lehi to the tree) reads as travel, about 3 s.
-    const step = g.current.position.distanceTo(target.current) * Math.min(1, dt * 2.5);
-    g.current.position.lerp(target.current, step > 150 * dt ? (150 * dt) / g.current.position.distanceTo(target.current) : Math.min(1, dt * 2.5));
+    // Eases in. Inside a vision world it is also no faster than 150 m/s, so a long walk (Lehi to the tree) reads as travel.
+    const dist = g.current.position.distanceTo(target.current);
+    const k = Math.min(1, dt * 2.5);
+    g.current.position.lerp(target.current, useStore.getState().portal && dist * k > 150 * dt ? (150 * dt) / dist : k);
     g.current.rotation.y += (rot - g.current.rotation.y) * Math.min(1, dt * 4);
   });
   const onHotspot = el.type === 'portal'
@@ -224,7 +225,7 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
       const variant = isKitPiece(el.art) ? undefined : el.art.split('-').slice(1).join('-');
       body = img ? (
         // `width` is the painting's own size; `scale` only enlarges the kit piece shown until it arrives.
-        <PaintedFlat art={img} width={el.width / el.scale} billboard={false} base={false} lie={el.lie} flip={el.flip} />
+        <PaintedFlat art={img} width={el.width / el.scale} billboard={el.lie ? false : 0.6} base={false} lie={el.lie} flip={el.flip} />
       ) : !el.lie && isKitPiece(piece) ? (
         <KitPiece el={{ id: el.id, type: 'kit', piece, variant, offset: el.offset, rotation: el.rotation, scale: el.scale, flip: false }} />
       ) : null;
@@ -250,7 +251,7 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
   return (
     <group
       name={`element-${el.id}`}
-      userData={{ type: el.type, faces: 'faces' in el ? el.faces : undefined, looksRight }}
+      userData={{ type: el.type === 'scenery' && el.lie ? 'mat' : el.type, faces: 'faces' in el ? el.faces : undefined, looksRight }}
       scale={el.scale}
       ref={(x) => {
         g.current = x;

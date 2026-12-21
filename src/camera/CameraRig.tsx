@@ -58,7 +58,7 @@ export function CameraRig({ initial }: { initial?: Partial<View> }) {
       const f = routeFlight(view.current, target.route, to);
       fly.current = { f, t: 0, holdTime: target.route.holdTime, step: useStore.getState().stepId };
       useStore.getState().setTravel({ time: f.timeAt(0), moving: true });
-    } else fly.current = { f: flight(view.current, to), t: 0 };
+    } else fly.current = { f: flight(view.current, to, !!useStore.getState().portal), t: 0 };
   }, [target]);
 
   // Pointer and wheel input.

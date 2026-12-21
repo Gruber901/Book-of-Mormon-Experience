@@ -44,7 +44,7 @@ beats:
     keyVerses: [ 1ne.18.24-25 ]
     caption: "\"we did put all our seeds into the earth, which we had brought from the land of Jerusalem\" (1 Ne 18:24)"
     lighting: day
-    camera: { at: [170, -30], distance: 480, tilt: 52, heading: 90 }
+    camera: { at: [150, 30], distance: 680, tilt: 52, heading: 90 }
     elements:
       - id: field
         type: scenery
@@ -57,10 +57,10 @@ beats:
           title: The seeds from Jerusalem
           text: The family puts all the seeds they brought from the land of Jerusalem into the earth, and they grow exceedingly; they are blessed in abundance.
           refs: [ 1ne.18.24 ]
-      - { id: sariah, type: cutout, character: sariah, pose: plant, offset: [80, -130] }
-      - { id: sam, type: cutout, character: sam, pose: plant, offset: [70, -60] }
-      - { id: laman, type: cutout, character: laman, pose: plant, offset: [96, -20] }
-      - { id: lemuel, type: cutout, character: lemuel, pose: plant, offset: [100, -170] }
+      - { id: sariah, type: cutout, character: sariah, pose: plant, scale: 1.4, offset: [80, -130] }
+      - { id: sam, type: cutout, character: sam, pose: plant, scale: 1.4, offset: [70, -60] }
+      - { id: laman, type: cutout, character: laman, pose: plant, scale: 1.4, offset: [96, -20] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: plant, scale: 1.4, offset: [100, -170] }
       - id: beast-ox
         type: scenery
         art: beast-ox
@@ -80,7 +80,7 @@ beats:
         type: scenery
         art: ore-gold
         width: 20
-        offset: [270, 160]
+        offset: [200, 270]
         rotation: 90
         hotspot:
           title: All manner of ore
