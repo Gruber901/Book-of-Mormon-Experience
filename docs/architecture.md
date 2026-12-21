@@ -8,7 +8,7 @@ How the explorer is put together, for an engineer who missed the first build ses
 content/**/*.yaml ──► tools/build-content.ts ──► public/data/index.json          (everything at globe tier)
   (authored)            validate + cross-check      public/data/stages/<id>.json   (one bundle per diorama)
                         + tools/check-quotes.ts     public/data/scripture/<book>.json
-content/world/*  ────► tools/build-world-map.ts ──► public/world/*.png, lines.json  (data maps for the globe)
+content/world/*  ────► tools/build-world-map.ts ──► public/world/*.png, lines.json  (data maps for the globe; minimap-old/new.png for the mini map)
                                                      docs/geography-map.svg
                                    │
                                    ▼

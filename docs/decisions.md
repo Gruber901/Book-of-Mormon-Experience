@@ -228,6 +228,7 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 
 ## Mini map (2026-12-20)
 - A whole-world map, bottom right, on by default and toggleable, marks the current step's place everywhere; in a vision it marks where the dreamer is. Built from the globe data so it always matches the terrain. Clicking flies out to the globe (leaving a vision first). Moved from M7 to right after M4 so M5's scenes are built with it. Details: phase-2-session.md, "Milestone 4b".
+- **As built, regional not whole-world (user feedback, 2026-12-20):** the map shows the story's region close enough for the journey trails to read, drawn on it as they grow. Two pictures, bounds in `src/ui/miniMaps.ts`: the lands of the east (Jerusalem to Bountiful, Shinar and Moriancumer), and the New World alone, used once the step's place is west of 30° W. A step with no place keeps the last map. The saved size is the longer side. A step without a stage marks its journey's end. The name sits left of the dot (the map is against the screen's right edge) and may spill past the frame, so long names like "Valley of Lemuel — in vision" read whole. The map counts as a panel in the layout test, so it may never cover a face.
 
 ## The vision as checks (2026-12-20)
 - **[docs/vision.md](vision.md) is the definition of done:** eight rules drawn from all earlier feedback, a per-scene checklist and a feedback ledger. `/scene-review` runs it before the user sees a scene.

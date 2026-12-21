@@ -5,6 +5,7 @@
 // and writes, to public/world/:
 //   globe.png / globe-real.png     2048×1024 equirectangular data maps (imagined New World / real Americas)
 //   detail.png                     1536×2304 New World detail patch (see DETAIL in meta.json)
+//   minimap-old.png / -new.png     regional pictures for the mini map (src/ui/miniMaps.ts)
 //   lines.json                     coastlines and rivers as [lon, lat] polylines
 //   meta.json                      bounds and channel encoding
 // and docs/geography-map.svg, the labelled map that docs/geography.md shows.
@@ -17,6 +18,8 @@ import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { parse as parseYaml } from 'yaml';
 import { BIOME } from '../src/globe/biomes';
+import { BIOME_COLORS, OCEAN_BANDS } from '../src/style/palette';
+import { aspectOf, MINI_MAPS } from '../src/ui/miniMaps';
 import { enlargeNewWorld, NW_CENTER, NW_SCALE } from '../src/globe/enlarge';
 
 const ROOT = process.cwd();
@@ -457,6 +460,22 @@ function writePng(file: string, map: MapOut) {
   return `${file.replace(ROOT, '').replaceAll('\\', '/')} (${g.w}×${g.h}, ${(readFileSync(file).length / 1024).toFixed(0)} KB)`;
 }
 
+/** A mini map picture (src/ui/MiniMap.tsx): one region, painted in the biome colours and sea bands. */
+function writeMiniMap(file: string, map: MapOut) {
+  smoothBiomes(map);
+  const { g, data } = map;
+  const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const biomes = BIOME_COLORS.map(hex);
+  const png = new PNG({ width: g.w, height: g.h });
+  for (let i = 0; i < g.n; i++) {
+    const o = i * 4, km = (data[o + 1] / 255) * OCEAN_KM;
+    const c = data[o] ? biomes[data[o + 2]] : hex(OCEAN_BANDS.slice(1).reduce((c, b) => (km >= b.fromKm ? b.color : c), OCEAN_BANDS[1].color));
+    png.data.set([...c, 255], o);
+  }
+  writeFileSync(file, PNG.sync.write(png));
+  return `${file.replace(ROOT, '').replaceAll('\\', '/')} (${g.w}×${g.h})`;
+}
+
 // ---------------------------------------------------------------- lines
 function simplify(pts: Ring, tol: number): Ring {
   if (pts.length < 3) return pts;
@@ -488,6 +507,10 @@ mkdirSync(OUT, { recursive: true });
 const t0 = Date.now();
 const log: string[] = [];
 log.push(writePng(join(OUT, 'globe.png'), buildMap(new Grid(2048, 1024, GLOBE), { real: false })));
+for (const [id, b] of Object.entries(MINI_MAPS)) {
+  const a = aspectOf(b), w = Math.round(a >= 1 ? 1024 : 1024 * a), h = Math.round(a >= 1 ? 1024 / a : 1024);
+  log.push(writeMiniMap(join(OUT, `minimap-${id}.png`), buildMap(new Grid(w, h, b), { real: false })));
+}
 log.push(writePng(join(OUT, 'globe-real.png'), buildMap(new Grid(2048, 1024, GLOBE), { real: true })));
 log.push(writePng(join(OUT, 'detail.png'), buildMap(new Grid(1536, 2304, DETAIL), { real: false })));
 

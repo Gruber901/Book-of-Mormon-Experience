@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 /** A remembered number or flag, kept in localStorage. */
-function useSaved<T>(key: string, initial: T) {
+export function useSaved<T>(key: string, initial: T) {
   const [v, setV] = useState<T>(() => {
     const s = localStorage.getItem(key);
     return s === null ? initial : (JSON.parse(s) as T);
@@ -11,7 +11,7 @@ function useSaved<T>(key: string, initial: T) {
 }
 
 /** Drags from a pointer-down, calling move with the pointer's position until release. */
-function drag(e: React.PointerEvent, move: (x: number, y: number) => void) {
+export function drag(e: React.PointerEvent, move: (x: number, y: number) => void) {
   e.preventDefault();
   const onMove = (ev: PointerEvent) => move(ev.clientX, ev.clientY);
   const onUp = () => (window.removeEventListener('pointermove', onMove), window.removeEventListener('pointerup', onUp));

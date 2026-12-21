@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "predev": "npm run build:content && (node -e \"require('fs').existsSync('public/world/globe.png')||process.exit(1)\" || npm run build:world)",
+    "predev": "npm run build:content && (node -e \"require('fs').existsSync('public/world/minimap-new.png')||process.exit(1)\" || npm run build:world)",
     "dev": "vite",
     "build": "npm run build:world && npm run build:content && tsc -b && vite build",
     "preview": "vite preview",

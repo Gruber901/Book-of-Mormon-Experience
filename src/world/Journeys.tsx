@@ -15,7 +15,7 @@ import { useStore } from '../state/store';
 import { setTrails, TRAIL_UNIFORMS } from '../globe/trails';
 import { PALETTE } from '../style/palette';
 
-const VEHICLE_COLOR: Record<string, string> = { foot: PALETTE.terracotta, ship: PALETTE.softWhite, barges: PALETTE.softWhite, army: '#7a2f2a' };
+export const VEHICLE_COLOR: Record<string, string> = { foot: PALETTE.terracotta, ship: PALETTE.softWhite, barges: PALETTE.softWhite, army: '#7a2f2a' };
 
 /** Journeys on the map at the current time (also read by the smoke test through window.__app). */
 export function useVisibleJourneys(): JourneyAt[] {

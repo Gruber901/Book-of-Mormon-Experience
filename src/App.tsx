@@ -14,6 +14,7 @@ import { PlacementPanel, PlacementPicker } from './dev/Placement';
 import { TestHooks } from './dev/TestHooks';
 import { InfoPanel } from './ui/InfoPanel';
 import { Resizers } from './ui/Resizers';
+import { MiniMap } from './ui/MiniMap';
 import { BeatCaption, FlashbackBanner, StoryPopup, Scrubber, TourControls, useTourKeys } from './ui/Timeline';
 import { loadIndex } from './data/content';
 import { goToStep } from './state/actions';
@@ -109,6 +110,7 @@ function Chrome() {
         <Scrubber />
       </div>
       <Resizers />
+      <MiniMap />
     </>
   );
 }

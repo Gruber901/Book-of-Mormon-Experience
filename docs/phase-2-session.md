@@ -212,7 +212,7 @@ Done when: these five and N3 are finished dioramas with beats, the screenshots l
 
 Settled in the grill of 2026-12-20. A small map of the whole world in a corner, so the viewer keeps their bearings inside a diorama or vision.
 
-- **Picture:** `npm run build:world` (`tools/build-world-map.ts`) also writes `public/world/minimap.png`, a small equirectangular image of the whole globe in the palette's own sea bands and biome colours, so it always matches the terrain. No art batch.
+- **Picture** (changed after the user's look: regional, see decisions.md "Mini map"): `npm run build:world` (`tools/build-world-map.ts`) also writes `public/world/minimap-old.png` and `minimap-new.png`, equirectangular images of the story's two regions in the palette's own sea bands and biome colours, so it always matches the terrain. No art batch.
 - **Component:** `src/ui/MiniMap.tsx`, an `<img>` with an absolutely placed dot and name; lat/lon map to percent (`(lon + 180) / 360`, `(90 - lat) / 180`). Mounted next to `<Resizers />` in `App.tsx`.
 - **The dot** marks the current step's place everywhere, on the globe too: the step's stage location, or its location for steps without a stage. Inside a vision it marks where the dreamer is (the portal's `frameMoment` → its stage's location) and the name reads "Valley of Lemuel — in vision". Steps with no place (cards, the coda) show the map with no dot.
 - **Name:** the location's title beside the dot, in the parchment style.

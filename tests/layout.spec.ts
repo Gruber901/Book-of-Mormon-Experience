@@ -87,3 +87,22 @@ for (const beat of beats) {
     expect(problems, `layout problems in ${beat.name}`).toEqual([]);
   });
 }
+
+// The mini map (milestone 4b): a dot inside a stage and inside the dream, the New World map there, a toggle, and a
+// click back to the globe.
+test('mini map', async ({ page }) => {
+  await page.goto('/?step=n3-plates-of-brass&beat=1');
+  await settled(page);
+  await expect(page.getByTestId('minimap-dot')).toHaveText('Jerusalem');
+  await expect(page.getByTestId('minimap-card')).toHaveAttribute('data-map', 'old');
+  await page.getByRole('button', { name: 'Hide map' }).click();
+  await expect(page.getByTestId('minimap-card')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show map' }).click();
+  await page.goto('/?step=n11-the-promised-land&beat=1');
+  await expect(page.getByTestId('minimap-card')).toHaveAttribute('data-map', 'new');
+  await page.goto('/?portal=tree-of-life&beat=1');
+  await settled(page);
+  await expect(page.getByTestId('minimap-dot')).toHaveText(/— in vision$/);
+  await page.getByTestId('minimap-card').click({ position: { x: 120, y: 60 } });
+  await expect.poll(() => page.evaluate(() => [window.__app!.state().portal, window.__app!.state().openStage, window.__app!.view().distanceKm > 1000]), { timeout: 20_000 }).toEqual([null, null, true]);
+});
