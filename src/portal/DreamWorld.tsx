@@ -4,7 +4,7 @@
 // content/portals/tree-of-life.yaml. Each symbol with an `id` is a piece here, clickable once it stands.
 import { use, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, BackSide, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, ExtrudeGeometry, Float32BufferAttribute, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion, RepeatWrapping, Shape, SphereGeometry, SRGBColorSpace, Vector3 } from 'three';
+import { AdditiveBlending, BackSide, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, ExtrudeGeometry, Float32BufferAttribute, Group, InstancedMesh, type Intersection, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion, type Raycaster, RepeatWrapping, Shape, SphereGeometry, Sprite, SRGBColorSpace, Vector3 } from 'three';
 import { loadIndex } from '../data/content';
 import type { VisionPortalT } from '../data/schema';
 import { useArtManifest } from '../stage/art';
@@ -331,6 +331,14 @@ function River() {
   );
 }
 
+/** A puff is hit only in its dense middle, not its faded corners, which would steal clicks from what shows through. */
+function puffRaycast(this: Sprite, rc: Raycaster, hits: Intersection[]) {
+  const n = hits.length;
+  Sprite.prototype.raycast.call(this, rc, hits);
+  const uv = hits[n]?.uv;
+  if (uv && Math.hypot(uv.x - 0.5, uv.y - 0.5) > 0.3) hits.length = n;
+}
+
 /** Soft cloud puffs as sprites: `puffs` gives each one's [x, y, z] (stage frame) and size. */
 function Clouds({ puffs, color, opacity, drift = 0 }: { puffs: [number, number, number, number][]; color: string; opacity: number; drift?: number }) {
   const g = useRef<Group>(null);
@@ -340,7 +348,7 @@ function Clouds({ puffs, color, opacity, drift = 0 }: { puffs: [number, number, 
   return (
     <group ref={g}>
       {puffs.map(([x, y, z, s], i) => (
-        <sprite key={i} position={[x, y, z]} scale={[s, s * 0.6, 1]}>
+        <sprite key={i} position={[x, y, z]} scale={[s, s * 0.6, 1]} raycast={puffRaycast}>
           <spriteMaterial map={cloudTex()} color={color} transparent opacity={opacity} depthWrite={false} />
         </sprite>
       ))}
@@ -521,7 +529,8 @@ function Island({ p, beat }: { p: VisionPortalT; beat: number }) {
         {/* Its beauty "far beyond, yea, exceeding of all beauty" (1 Ne 11:8), its fruit white to exceed all whiteness (8:11). */}
         <Painted name="dream-tree" pos={at(...TREE)} width={16} />
         {/* Drawn first, so the light shines around the painting rather than over it. */}
-        <sprite renderOrder={-1} position={at(...TREE, 40)} scale={[last ? 280 : 200, last ? 280 : 200, 1]}>
+        {/* Not clickable: its wide glow would catch clicks meant for the river, rod and building. */}
+        <sprite raycast={() => null} renderOrder={-1} position={at(...TREE, 40)} scale={[last ? 280 : 200, last ? 280 : 200, 1]}>
           <spriteMaterial map={glowTexture()} transparent depthWrite={false} depthTest={false} blending={AdditiveBlending} toneMapped={false} />
         </sprite>
         <pointLight position={at(...TREE, 50)} color={PALETTE.softWhite} intensity={last ? 8 : 4} distance={500} decay={1} />

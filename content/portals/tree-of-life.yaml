@@ -12,7 +12,7 @@ symbols:
   - { id: tree, label: The tree of life, from: the-tree, refs: [ 1ne.11.21-23 ] }
   - { label: The fruit, from: the-tree, refs: [ 1ne.8.10-12 ] }
   - { id: river, label: The river of water, from: come-unto-me, refs: [ 1ne.8.13, 1ne.12.16 ] }
-  - { id: rod, label: The rod of iron, from: the-rod-and-the-path, refs: [ 1ne.8.19, 1ne.11.25 ] }
+  - { id: rod, label: The rod of iron, from: the-rod-and-the-path, refs: [ 1ne.8.19, 1ne.11.25, 1ne.15.23-24 ] }
   - { id: mist, label: The mist of darkness, from: the-rod-and-the-path, refs: [ 1ne.8.23, 1ne.12.17 ] }
   - { id: building, label: The great and spacious building, from: the-building, refs: [ 1ne.8.26-27, 1ne.12.18 ] }
   - { label: The fountain of living waters, from: the-love-of-god, refs: [ 1ne.11.25 ] }

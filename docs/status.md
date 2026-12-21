@@ -27,6 +27,7 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 **Before building the coda:** ask the user for a public-domain Joseph Smith history.
 
 ## Known gaps and rough edges
+- **Dream symbols are clickable again (2026-12-20):** the tree's wide glow and the mist puffs' faded corners were catching every click, so the river, rod and building only ever showed the tree's card. The glow ignores the pointer and a puff counts only in its middle.
 - **The dream** paints the tree, building, spring and pilgrims (batch 4); the river, rod, path and mist stay code shapes. Play inside it dwells N5's 5 s a scene.
 - **Night** dioramas light their windows, but there is no darker sky or moonlight yet (milestone 7). Stage tag declutter is in milestone 7 too.
 - **Looks:** characters without an authored look get one from group and roles. Author looks as each diorama is built.
