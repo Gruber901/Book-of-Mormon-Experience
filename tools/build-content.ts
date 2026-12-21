@@ -174,6 +174,9 @@ function checkElements(elements: S.ElementT[], file: string, field: string, take
   });
   elements.forEach((el, i) => {
     if ((el.type === 'cutout' || el.type === 'crowd') && el.faces && !taken.has(el.faces)) errors.push(`${rel(file)}: ${field}.${i}.faces: no element "${el.faces}" in this scene`);
+    // A speaker others listen to should face them, or it shows its painting's default direction (n1 beat 3).
+    const t = (el.type === 'cutout' || el.type === 'crowd') && el.faces ? elements.find((e) => e.id === el.faces) : undefined;
+    if (t?.type === 'cutout' && t.pose === 'speak' && !t.faces) warnings.push(`${rel(file)}: ${field}.${i} faces ${t.id}, but ${t.id} has no \`faces\` (rule 2)`);
   });
   return taken;
 }
