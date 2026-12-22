@@ -31,22 +31,22 @@ elements:
       title: Tents by the seashore
       text: After eight years in the wilderness the family pitches its tents by the sea they call Irreantum, many waters, and rejoices exceedingly.
       refs: [ 1ne.17.4-6 ]
-  - { id: tent-bountiful-2, type: scenery, art: tent-family, width: 30, scale: 3.8, offset: [-235, 165], rotation: -14 }
-  - { id: tent-bountiful-3, type: scenery, art: tent-small, width: 27, scale: 3.6, offset: [160, 175], rotation: 16 }
+  - { id: tent-bountiful-2, type: scenery, art: tent-family, width: 30, scale: 3.8, offset: [-294, 185], rotation: -14 }
+  - { id: tent-bountiful-3, type: scenery, art: tent-small, width: 27, scale: 3.6, offset: [212, 185], rotation: 16 }
   - id: fruit-tree-1
     type: scenery
     art: tree-fruit
     width: 24
-    offset: [-340, 60]
+    offset: [-167, 210]
     hotspot:
       title: Much fruit and also wild honey
       text: The family calls the land Bountiful because of its much fruit and wild honey, prepared of the Lord that they might not perish.
       refs: [ 1ne.17.5-6 ]
-  - { id: fruit-tree-2, type: scenery, art: tree-fruit, width: 22, offset: [310, 70] }
-  - { id: fruit-tree-3, type: scenery, art: tree-fruit, width: 22, offset: [-150, 330] }
-  - { id: fruit-tree-4, type: scenery, art: tree-fruit, width: 24, offset: [240, 330] }
+  - { id: fruit-tree-2, type: scenery, art: tree-fruit, width: 22, offset: [520, 200] }
+  - { id: fruit-tree-3, type: scenery, art: tree-fruit, width: 22, offset: [-480, 300] }
+  - { id: fruit-tree-4, type: scenery, art: tree-fruit, width: 24, offset: [88, 210] }
   - { id: palm-bountiful-1, type: kit, piece: palm, offset: [-430, -180] }
   - { id: palm-bountiful-2, type: kit, piece: palm, offset: [400, -170] }
   - { id: palm-bountiful-3, type: kit, piece: palm, offset: [-400, 260] }
   - { id: palm-bountiful-4, type: kit, piece: palm, offset: [420, 250] }
-  - { id: palm-bountiful-5, type: kit, piece: palm, offset: [40, 400] }
+  - { id: palm-bountiful-5, type: kit, piece: palm, offset: [250, 420] }

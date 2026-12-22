@@ -8,3 +8,17 @@ summary: The desert road between Jerusalem and the valley of Lemuel.
 states:
   - range: { from: -600, to: -598 }
     appearance: wild
+# Low sand-coloured rocks round the open ground where the company stands (east -100..120, north -40..60).
+elements:
+  - { id: wild-rock-1, type: kit, piece: rock, offset: [-125, 105], scale: 2.2, color: '#d9a441' }
+  - { id: wild-rock-2, type: kit, piece: rock, offset: [-104, 118], scale: 1.5, color: '#d9a441' }
+  - { id: wild-rock-3, type: kit, piece: rock, offset: [-15, 96], scale: 1.7, color: '#d9a441' }
+  - { id: wild-rock-4, type: kit, piece: rock, offset: [48, 125], scale: 2.4, color: '#d9a441' }
+  - { id: wild-rock-5, type: kit, piece: rock, offset: [70, 112], scale: 1.4, color: '#d9a441' }
+  - { id: wild-rock-6, type: kit, piece: rock, offset: [160, 95], scale: 2, color: '#d9a441' }
+  - { id: wild-rock-7, type: kit, piece: rock, offset: [-140, -55], scale: 1.6, color: '#d9a441' }
+  - { id: wild-rock-8, type: kit, piece: rock, offset: [-30, -85], scale: 1.3, color: '#d9a441' }
+  - { id: wild-rock-9, type: kit, piece: rock, offset: [-8, -92], scale: 1.8, color: '#d9a441' }
+  - { id: wild-rock-10, type: kit, piece: rock, offset: [105, -62], scale: 1.2, color: '#d9a441' }
+  - { id: wild-rock-11, type: kit, piece: rock, offset: [-210, 60], scale: 2.4, color: '#d9a441' }
+  - { id: wild-rock-12, type: kit, piece: rock, offset: [230, 20], scale: 2, color: '#d9a441' }

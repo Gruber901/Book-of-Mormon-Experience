@@ -64,3 +64,12 @@ pilgrims-lost-back: { kind: scenery, cells: [pilgrim-lost-1, pilgrim-lost-2, pil
 family-back: { kind: figure, character: sariah, cells: [hold-rod, 'sam:hold-rod', 'nephi:hold-rod'] }
 liahona: { kind: object, cells: [{ object: liahona, variant: default }] }
 bow-broken: { kind: object, cells: [{ object: bow, variant: broken }] }
+
+# Batch 6: N4, Ishmael's family joins (docs/art/prompts-batch-6.md). The household stand as crowds
+# (`art: ishmael-daughter`); the last cell of the daughters and the sons is the one who pleads (1 Ne 7:19).
+nephi-4: { kind: figure, character: nephi, cells: [bound-pray, loosed, forgive] }
+ishmael: { kind: figure, character: ishmael, cells: [listen, walk, mourn, rejoice] }
+ishmaels-wife: { kind: figure, character: ishmaels-wife, cells: [listen, plead, rejoice] }
+ishmaels-daughters: { kind: scenery, cells: [ishmael-daughter-1, ishmael-daughter-2, ishmael-daughter-3, ishmael-daughter-4, ishmael-daughter-5, 'daughter-of-ishmael:plead'] }
+ishmaels-sons: { kind: scenery, cells: [ishmael-son-1, ishmael-son-2, ishmael-son-wife-1, ishmael-son-wife-2, 'son-of-ishmael:plead'] }
+ishmaels-household-rebel: { kind: scenery, cells: [ishmael-rebel-1, ishmael-rebel-2, ishmael-rebel-3, ishmael-rebel-4, ishmael-rebel-5, ishmael-rebel-6] }

@@ -100,6 +100,24 @@
         "src": "figures/nephi-partake.webp",
         "w": 272,
         "h": 640
+      },
+      "bound-pray": {
+        "src": "figures/nephi-bound-pray.webp",
+        "w": 384,
+        "h": 640,
+        "looks": "right"
+      },
+      "loosed": {
+        "src": "figures/nephi-loosed.webp",
+        "w": 400,
+        "h": 640,
+        "looks": "right"
+      },
+      "forgive": {
+        "src": "figures/nephi-forgive.webp",
+        "w": 372,
+        "h": 640,
+        "looks": "right"
       }
     },
     "laman": {
@@ -592,6 +610,65 @@
         "h": 640,
         "looks": "right"
       }
+    },
+    "ishmael": {
+      "listen": {
+        "src": "figures/ishmael-listen.webp",
+        "w": 231,
+        "h": 450,
+        "looks": "right"
+      },
+      "walk": {
+        "src": "figures/ishmael-walk.webp",
+        "w": 313,
+        "h": 453,
+        "looks": "left"
+      },
+      "mourn": {
+        "src": "figures/ishmael-mourn.webp",
+        "w": 240,
+        "h": 458
+      },
+      "rejoice": {
+        "src": "figures/ishmael-rejoice.webp",
+        "w": 374,
+        "h": 455
+      }
+    },
+    "daughter-of-ishmael": {
+      "plead": {
+        "src": "figures/daughter-of-ishmael-plead.webp",
+        "w": 304,
+        "h": 461,
+        "looks": "right"
+      }
+    },
+    "son-of-ishmael": {
+      "plead": {
+        "src": "figures/son-of-ishmael-plead.webp",
+        "w": 470,
+        "h": 718,
+        "looks": "left"
+      }
+    },
+    "ishmaels-wife": {
+      "listen": {
+        "src": "figures/ishmaels-wife-listen.webp",
+        "w": 269,
+        "h": 640,
+        "looks": "right"
+      },
+      "plead": {
+        "src": "figures/ishmaels-wife-plead.webp",
+        "w": 373,
+        "h": 640,
+        "looks": "right"
+      },
+      "rejoice": {
+        "src": "figures/ishmaels-wife-rejoice.webp",
+        "w": 364,
+        "h": 640
+      }
     }
   },
   "objects": {
@@ -875,6 +952,86 @@
       "src": "scenery/pilgrim-lost-4.webp",
       "w": 301,
       "h": 684
+    },
+    "ishmael-daughter-1": {
+      "src": "scenery/ishmael-daughter-1.webp",
+      "w": 178,
+      "h": 452,
+      "looks": "right"
+    },
+    "ishmael-daughter-2": {
+      "src": "scenery/ishmael-daughter-2.webp",
+      "w": 202,
+      "h": 455,
+      "looks": "right"
+    },
+    "ishmael-daughter-3": {
+      "src": "scenery/ishmael-daughter-3.webp",
+      "w": 185,
+      "h": 453,
+      "looks": "right"
+    },
+    "ishmael-daughter-4": {
+      "src": "scenery/ishmael-daughter-4.webp",
+      "w": 189,
+      "h": 461,
+      "looks": "right"
+    },
+    "ishmael-daughter-5": {
+      "src": "scenery/ishmael-daughter-5.webp",
+      "w": 209,
+      "h": 463,
+      "looks": "right"
+    },
+    "ishmael-rebel-1": {
+      "src": "scenery/ishmael-rebel-1.webp",
+      "w": 305,
+      "h": 723
+    },
+    "ishmael-rebel-2": {
+      "src": "scenery/ishmael-rebel-2.webp",
+      "w": 533,
+      "h": 673
+    },
+    "ishmael-rebel-3": {
+      "src": "scenery/ishmael-rebel-3.webp",
+      "w": 305,
+      "h": 712
+    },
+    "ishmael-rebel-4": {
+      "src": "scenery/ishmael-rebel-4.webp",
+      "w": 327,
+      "h": 733
+    },
+    "ishmael-rebel-5": {
+      "src": "scenery/ishmael-rebel-5.webp",
+      "w": 299,
+      "h": 731
+    },
+    "ishmael-rebel-6": {
+      "src": "scenery/ishmael-rebel-6.webp",
+      "w": 443,
+      "h": 730
+    },
+    "ishmael-son-1": {
+      "src": "scenery/ishmael-son-1.webp",
+      "w": 305,
+      "h": 723
+    },
+    "ishmael-son-2": {
+      "src": "scenery/ishmael-son-2.webp",
+      "w": 361,
+      "h": 671
+    },
+    "ishmael-son-wife-1": {
+      "src": "scenery/ishmael-son-wife-1.webp",
+      "w": 291,
+      "h": 697
+    },
+    "ishmael-son-wife-2": {
+      "src": "scenery/ishmael-son-wife-2.webp",
+      "w": 348,
+      "h": 703
     }
   }
 }

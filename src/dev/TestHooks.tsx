@@ -85,8 +85,14 @@ export function TestHooks() {
             }
           });
           if (box.isEmpty()) continue;
-          const corners = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => px(new Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z)));
-          items.push({ id, type: o.userData.type, faces: o.userData.faces, looks, box: rect(corners), tags });
+          const points = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => new Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
+          // Level with or behind the camera a projection comes out mirrored and huge, and a set piece off screen hides
+          // nothing: give both an empty box (a figure with one still counts as out of frame).
+          const behind = points.some((p) => p.clone().applyMatrix4(camera.matrixWorldInverse).z > 0);
+          const b = rect(points.map(px));
+          const off = b.x1 < r.left || b.x0 > r.right || b.y1 < r.top || b.y0 > r.bottom;
+          const empty = behind || (off && o.userData.type === 'scenery');
+          items.push({ id, type: o.userData.type, faces: o.userData.faces, looks, box: empty ? { x0: 0, y0: 0, x1: 0, y1: 0 } : b, tags });
         }
         return items;
       },

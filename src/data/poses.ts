@@ -90,6 +90,11 @@ export const POSES = {
   'hold-rod': { code: 'stand', alt: ['walk'] }, // "clinging to the rod of iron" (8:24)
   'turn-away': { code: 'arms-crossed', alt: ['arms-crossed', 'murmur'] }, // "they would not come" (8:18)
   'look-back': { code: 'stand', alt: ['walk', 'flee'] },
+  // Batch 6: Ishmael's family joins (1 Ne 7).
+  'bound-pray': { code: 'clasped', alt: ['pray'] }, // "I prayed unto the Lord" (7:17)
+  loosed: { code: 'open-arms', alt: ['stand'] }, // "the bands were loosed" (7:18)
+  plead: { code: 'open-arms', alt: ['listen'] }, // "did plead with my brethren" (7:19)
+  forgive: { code: 'open-arms', alt: ['speak'] }, // "I did frankly forgive them" (7:21)
   // Nephi in Laban's garments (1 Ne 4:19–21).
   'garments-command': { code: 'raised', holds: 'sword', dress: 'laban' },
   'garments-beckon': { code: 'open-arms', holds: 'sword', dress: 'laban' },

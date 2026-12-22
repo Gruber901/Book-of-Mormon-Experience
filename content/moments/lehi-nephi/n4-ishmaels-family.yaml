@@ -7,6 +7,115 @@ approx: true
 order: 1
 stage: judean-wilderness
 journey: ishmaels-family-joins
-cast: [ nephi, ishmael, laman, lemuel ]
-summary: The brothers return to Jerusalem again, and Ishmael and his household come with them into the wilderness. When Laman and Lemuel bind Nephi, he prays for strength and the cords are loosed; they repent, and the family gives thanks at Lehi's tent.
+tier: diorama
+cast: [ nephi, sam, laman, lemuel, ishmael, ishmaels-wife, daughter-of-ishmael, son-of-ishmael, lehi, sariah ]
 refs: [ 1ne.7 ]
+# Six beats (milestone 5): the house of Ishmael, the company divided in the wilderness, Nephi bound and praying,
+# the cords loosed, the forgiveness, and the thanks at Lehi's tent. The binding itself is never shown: violence
+# is implied, not shown. The rebels stand on the west, so the brother who points back points toward Jerusalem.
+beats:
+  - id: the-house-of-ishmael
+    title: At the house of Ishmael
+    refs: [ 1ne.7.1-5 ]
+    keyVerses: [ 1ne.7.4-5 ]
+    caption: "\"the Lord did soften the heart of Ishmael, and also his household\" (1 Ne 7:5)"
+    stage: jerusalem
+    lighting: day
+    camera: { at: [-75, 20], distance: 345, tilt: 60 }
+    elements:
+      - id: house-of-ishmael
+        type: kit
+        piece: house-large
+        offset: [-45, 112]
+        hotspot: { title: The house of Ishmael, refs: [ 1ne.7.4-5 ] }
+      - { id: nephi, type: cutout, character: nephi, pose: speak, faces: ishmael, offset: [-16, 0] }
+      - { id: ishmael, type: cutout, character: ishmael, pose: listen, faces: nephi, offset: [-50, 4] }
+      - { id: ishmaels-wife, type: cutout, character: ishmaels-wife, pose: listen, faces: nephi, offset: [-76, 8] }
+      - { id: daughters, type: crowd, people: family, count: 5, spread: 2, along: [115, 0], art: ishmael-daughter, faces: nephi, label: The daughters of Ishmael, offset: [-99, 46] }
+      - { id: sons, type: crowd, people: family, count: 2, spread: 2, along: [48, 0], art: ishmael-son, label: The two sons of Ishmael, offset: [-132, 6] }
+      - { id: sons-wives, type: crowd, people: family, count: 2, spread: 2, along: [40, 0], art: ishmael-son-wife, label: Their families, offset: [-138, 46] }
+      - { id: sam, type: cutout, character: sam, pose: clasped, offset: [14, 8] }
+      - { id: laman, type: cutout, character: laman, pose: arms-crossed, offset: [40, -2] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: hands-hips, offset: [64, 8] }
+  - id: the-company-divides
+    title: They rebel in the wilderness
+    refs: [ 1ne.7.6-15 ]
+    keyVerses: [ 1ne.7.6, 1ne.7.12 ]
+    caption: "\"the Lord is able to do all things according to his will, for the children of men, if it so be that they exercise faith in him\" (1 Ne 7:12)"
+    lighting: day
+    camera: { at: [-75, 15], distance: 400, tilt: 60 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: speak, faces: laman, offset: [4, -10] }
+      - { id: sam, type: cutout, character: sam, pose: listen, faces: laman, offset: [34, 4] }
+      - { id: ishmael, type: cutout, character: ishmael, pose: mourn, offset: [56, -2] }
+      - { id: ishmaels-wife, type: cutout, character: ishmaels-wife, pose: listen, faces: laman, offset: [90, 13] }
+      - { id: daughters, type: crowd, people: family, count: 3, spread: 2, along: [92, 0], art: ishmael-daughter, faces: laman, label: His three other daughters, offset: [8, 44] }
+      - { id: laman, type: cutout, character: laman, pose: complain, faces: nephi, offset: [-38, -10] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: murmur, faces: nephi, offset: [-68, -2] }
+      - { id: rebels, type: crowd, people: family, count: 6, spread: 2, along: [126, 0], art: ishmael-rebel, label: "two of the daughters of Ishmael, and the two sons of Ishmael and their families", offset: [-146, 44] }
+  - id: bound-with-cords
+    title: Nephi prays, bound with cords
+    refs: [ 1ne.7.16-17 ]
+    keyVerses: [ 1ne.7.17 ]
+    caption: "\"O Lord, according to my faith which is in thee, wilt thou deliver me from the hands of my brethren\" (1 Ne 7:17)"
+    lighting: dusk
+    camera: { at: [-15, 0], distance: 280, tilt: 62 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: bound-pray, scale: 1.2, offset: [20, -30] }
+      - { id: laman, type: cutout, character: laman, pose: turn-away, offset: [-26, 24] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: turn-away, offset: [-50, 14] }
+      - { id: sam, type: cutout, character: sam, pose: clasped, offset: [52, 22] }
+      - { id: ishmael, type: cutout, character: ishmael, pose: mourn, offset: [78, 16] }
+      - { id: ishmaels-wife, type: cutout, character: ishmaels-wife, pose: listen, faces: nephi, offset: [102, 24] }
+  - id: the-bands-were-loosed
+    title: The bands are loosed
+    refs: [ 1ne.7.18-19 ]
+    keyVerses: [ 1ne.7.18-19 ]
+    caption: "\"the bands were loosed from off my hands and feet, and I stood before my brethren\" (1 Ne 7:18)"
+    lighting: dusk
+    camera: { at: [-20, 0], distance: 320, tilt: 62 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: loosed, scale: 1.2, faces: laman, offset: [62, -22] }
+      - { id: daughter-of-ishmael, type: cutout, character: daughter-of-ishmael, pose: plead, faces: laman, offset: [-10, -14] }
+      - { id: ishmaels-wife, type: cutout, character: ishmaels-wife, pose: plead, faces: laman, offset: [12, 22] }
+      - { id: son-of-ishmael, type: cutout, character: son-of-ishmael, pose: plead, faces: laman, offset: [32, -10] }
+      - { id: laman, type: cutout, character: laman, pose: arms-crossed, offset: [-42, -4] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: murmur, offset: [-66, 6] }
+      - { id: sam, type: cutout, character: sam, pose: clasped, offset: [92, 14] }
+      - { id: ishmael, type: cutout, character: ishmael, pose: listen, faces: nephi, offset: [114, 2] }
+  - id: he-frankly-forgives
+    title: Nephi forgives his brethren
+    refs: [ 1ne.7.20-21 ]
+    keyVerses: [ 1ne.7.20-21 ]
+    caption: "\"I did frankly forgive them all that they had done\" (1 Ne 7:21)"
+    lighting: dusk
+    camera: { at: [-35, 5], distance: 320, tilt: 62 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: forgive, faces: laman, offset: [10, -20] }
+      - { id: laman, type: cutout, character: laman, pose: humble, faces: nephi, offset: [-28, -24] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: humble, faces: nephi, offset: [-58, -16] }
+      - { id: sons, type: crowd, people: family, count: 2, spread: 2, along: [54, 0], art: ishmael-son, label: The two sons of Ishmael, offset: [-90, 34] }
+      - { id: sam, type: cutout, character: sam, pose: clasped, offset: [44, -2] }
+      - { id: ishmael, type: cutout, character: ishmael, pose: listen, faces: nephi, offset: [72, -8] }
+      - { id: ishmaels-wife, type: cutout, character: ishmaels-wife, pose: listen, faces: nephi, offset: [98, -2] }
+      - { id: daughters, type: crowd, people: family, count: 5, spread: 2, along: [-130, 0], art: ishmael-daughter, faces: nephi, label: The daughters of Ishmael, offset: [108, 38] }
+  - id: thanks-at-the-tent
+    title: Thanks at the tent of Lehi
+    refs: [ 1ne.7.22 ]
+    keyVerses: [ 1ne.7.22 ]
+    caption: "\"they did give thanks unto the Lord their God; and they did offer sacrifice and burnt offerings unto him\" (1 Ne 7:22)"
+    stage: valley-of-lemuel
+    lighting: day
+    camera: { at: [45, -50], distance: 400, tilt: 60 }
+    elements:
+      - { id: lehi, type: cutout, character: lehi, pose: offer, faces: altar-of-stones, offset: [99, -76] }
+      - { id: sariah, type: cutout, character: sariah, pose: pray, offset: [76, -72] }
+      - { id: sam, type: cutout, character: sam, pose: rejoice, offset: [176, -64] }
+      - { id: laman, type: cutout, character: laman, pose: humble, offset: [6, -66] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: humble, offset: [-16, -74] }
+      - { id: nephi, type: cutout, character: nephi, pose: pray, faces: altar-of-stones, offset: [152, -78] }
+      - { id: ishmael, type: cutout, character: ishmael, pose: rejoice, offset: [52, -68] }
+      - { id: ishmaels-wife, type: cutout, character: ishmaels-wife, pose: rejoice, offset: [29, -84] }
+      - { id: daughters, type: crowd, people: family, count: 5, spread: 2, along: [112, 0], art: ishmael-daughter, faces: altar-of-stones, label: The daughters of Ishmael, offset: [-24, -16] }
+      - { id: sons, type: crowd, people: family, count: 2, spread: 2, along: [44, 0], art: ishmael-son, label: The two sons of Ishmael, offset: [88, -14] }
+      - { id: sons-wives, type: crowd, people: family, count: 2, spread: 2, along: [44, 0], art: ishmael-son-wife, label: Their families, offset: [132, -14] }

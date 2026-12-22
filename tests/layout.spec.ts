@@ -35,6 +35,7 @@ const stacked = (a: Rect, b: Rect) => {
 
 async function settled(page: Page) {
   await page.waitForFunction(() => window.__sceneReady === true && !!window.__app, null, { timeout: 90_000 });
+  await page.waitForTimeout(6000); // pieces appear one by one; still boxes before then check an empty stage
   // The build-up and camera are done when the boxes stop moving.
   let last = '';
   await expect
@@ -82,7 +83,8 @@ for (const beat of beats) {
     const sets = items.filter((e) => e.type === 'scenery');
     sets.forEach((a, i) => sets.slice(i + 1).forEach((b) => covers(a.box, b.box) > HIDDEN && problems.push(`${a.id} and ${b.id} hide each other`)));
     // Rule 4: a pop-up card fits on screen (the Liahona card ran off the top).
-    const popup = await page.locator('[data-testid="story-popup"]').boundingBox();
+    const card = page.locator('[data-testid="story-popup"]');
+    const popup = (await card.count()) ? await card.boundingBox() : null; // boundingBox alone waits for a card
     if (popup && (popup.y < 0 || popup.y + popup.height > vw.height)) problems.push('the pop-up card runs off screen');
     const tags = items.flatMap((e) => e.tags.map((t) => ({ id: e.id, t })));
     tags.forEach((a, i) => tags.slice(i + 1).forEach((b) => covers(a.t, b.t) > 0.2 && problems.push(`the names of ${a.id} and ${b.id} overlap`)));

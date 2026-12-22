@@ -12,7 +12,8 @@ props: [ nephis-ship ]
 refs: [ 1ne.17, 1ne.18.1-4 ]
 # Four beats (milestone 3): the seashore, the forge and the mocking, the Lord shaking the brothers before the
 # ship's frame, and the finished ship. Beat 1 looks north from over the sea to the family, tents and trees;
-# beat 4 looks south to the ship (heading 180, so `at` sits east of the subject); beats 2 and 3 look north to the work.
+# beat 4 looks south to the ship (heading 180, so `at` sits east of the subject); beat 2 looks west along
+# the shore, clear of the tents; beat 3 looks north to the ship's frame.
 beats:
   - id: the-seashore
     title: By the seashore
@@ -20,69 +21,57 @@ beats:
     keyVerses: [ 1ne.17.5-6 ]
     caption: "\"we were exceedingly rejoiced when we came to the seashore\" (1 Ne 17:6)"
     lighting: day
-    camera: { at: [-70, -250], distance: 780, tilt: 64 }
+    camera: { at: [-150, -250], distance: 700, tilt: 69 }
     elements:
-      - { id: lehi, type: cutout, character: lehi, pose: rejoice, offset: [-30, -350] }
-      - { id: sariah, type: cutout, character: sariah, pose: rejoice, offset: [-2, -338] }
-      - { id: nephi, type: cutout, character: nephi, pose: stretch-hand, offset: [32, -362] }
-      - { id: sam, type: cutout, character: sam, pose: rejoice, offset: [60, -340] }
-      - { id: laman, type: cutout, character: laman, pose: walk, offset: [-72, -310] }
-      - { id: lemuel, type: cutout, character: lemuel, pose: walk, offset: [-100, -296] }
-      - { id: zoram, type: cutout, character: zoram, pose: carry, offset: [94, -312] }
+      - { id: lehi, type: cutout, character: lehi, pose: rejoice, offset: [-105, -350] }
+      - { id: sariah, type: cutout, character: sariah, pose: rejoice, offset: [-77, -338] }
+      - { id: nephi, type: cutout, character: nephi, pose: stretch-hand, offset: [-43, -362] }
+      - { id: sam, type: cutout, character: sam, pose: rejoice, offset: [-15, -340] }
+      - { id: laman, type: cutout, character: laman, pose: walk, offset: [-147, -310] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: walk, offset: [-175, -296] }
+      - { id: zoram, type: cutout, character: zoram, pose: carry, offset: [-212, -312] }
   - id: our-brother-is-a-fool
     title: The forge, and the mocking
     refs: [ 1ne.17.7-19 ]
     keyVerses: [ 1ne.17.8, 1ne.17.17 ]
     caption: "\"Our brother is a fool, for he thinketh that he can build a ship\" (1 Ne 17:17)"
     lighting: day
-    camera: { at: [-230, -90], distance: 460, tilt: 55 }
+    camera: { at: [-230, -80], distance: 410, tilt: 68, heading: 260 }
     elements:
       - id: forge
         type: scenery
         art: forge
         width: 11
-        offset: [-150, -60]
+        offset: [-247, -34]
         hotspot:
           title: The bellows and the forge
           text: The Lord tells Nephi where to find ore. He makes a bellows of the skins of beasts, smites two stones together to make fire, and makes tools of the ore he melts out of the rock.
           refs: [ 1ne.17.9-16 ]
-      - { id: ore-outcrop, type: scenery, art: ore-copper, width: 22, offset: [-290, 10] }
-      - { id: timber, type: scenery, art: timber-stack, width: 13, offset: [150, -70] }
-      - { id: nephi, type: cutout, character: nephi, pose: smith, offset: [-120, -82] }
-      - { id: laman, type: cutout, character: laman, pose: mock, offset: [-235, -100] }
-      - { id: lemuel, type: cutout, character: lemuel, pose: mock, offset: [-268, -82] }
+      - { id: ore-outcrop, type: scenery, art: ore-copper, width: 22, offset: [-360, 85] }
+      - { id: nephi, type: cutout, character: nephi, pose: smith, faces: forge, offset: [-229, 7] }
+      - { id: laman, type: cutout, character: laman, pose: mock, faces: nephi, offset: [-224, -92] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: mock, faces: nephi, offset: [-223, -122] }
   - id: the-lord-did-shake-them
     title: "\"I am thy brother\""
     refs: [ 1ne.17.20-55 ]
     keyVerses: [ 1ne.17.53-55 ]
     caption: "\"I am thy brother, yea, even thy younger brother; wherefore, worship the Lord thy God\" (1 Ne 17:55)"
     lighting: day
-    camera: { at: [-40, -220], distance: 380, tilt: 55 }
+    camera: { at: [-28, -180], distance: 410, tilt: 68 }
     elements:
-      - id: forge
-        type: scenery
-        art: forge
-        width: 11
-        offset: [-150, -60]
-        hotspot:
-          title: The bellows and the forge
-          text: The Lord tells Nephi where to find ore. He makes a bellows of the skins of beasts, smites two stones together to make fire, and makes tools of the ore he melts out of the rock.
-          refs: [ 1ne.17.9-16 ]
-      - { id: ore-outcrop, type: scenery, art: ore-copper, width: 22, offset: [-290, 10] }
-      - { id: timber, type: scenery, art: timber-stack, width: 13, offset: [150, -70] }
+      - { id: timber, type: scenery, art: timber-stack, width: 13, offset: [184, -78] }
       - { id: ship-frame, type: kit, piece: ship-frame, scale: 2.2, offset: [20, -120] }
-      - { id: nephi, type: cutout, character: nephi, pose: stretch-hand, scale: 1.6, offset: [70, -232] }
-      - { id: laman, type: cutout, character: laman, pose: shaken, offset: [0, -246] }
-      - { id: lemuel, type: cutout, character: lemuel, pose: shaken, offset: [-34, -232] }
+      - { id: nephi, type: cutout, character: nephi, pose: stretch-hand, faces: laman, scale: 1.6, offset: [70, -232] }
+      - { id: laman, type: cutout, character: laman, pose: shaken, faces: nephi, offset: [0, -246] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: shaken, faces: nephi, offset: [-34, -232] }
   - id: exceedingly-fine
     title: The ship is finished
     refs: [ 1ne.18.1-4 ]
     keyVerses: [ 1ne.18.2-4 ]
     caption: "\"the workmanship thereof was exceedingly fine\" (1 Ne 18:4)"
     lighting: dusk
-    camera: { at: [60, -400], distance: 400, tilt: 48, heading: 180 }
+    camera: { at: [60, -430], distance: 460, tilt: 68, heading: 180 }
     elements:
-      - { id: timber, type: scenery, art: timber-stack, width: 13, offset: [150, -250] }
       - id: ship
         type: kit
         piece: ship

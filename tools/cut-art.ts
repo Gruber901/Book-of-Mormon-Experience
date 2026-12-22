@@ -165,9 +165,10 @@ for (const file of files) {
       writeFileSync(join(OUT, dir, `${name}.webp`), bytes);
       return { src: `${dir}/${name}.webp`, w: o.w, h: o.h, ...(old?.looks && { looks: old.looks }) };
     };
-    if (sheet.kind === 'figure') {
-      // A cell `<character>:<pose>` overrides the sheet's character (two brothers on one sheet).
-      const [ch, pose] = sheet.cells[i].includes(':') ? sheet.cells[i].split(':') : [sheet.character, sheet.cells[i]];
+    const cell = cells[i];
+    if (sheet.kind === 'figure' || (typeof cell === 'string' && cell.includes(':'))) {
+      // A cell `<character>:<pose>` is a figure on any sheet, and overrides a figure sheet's character.
+      const [ch, pose] = (cell as string).includes(':') ? (cell as string).split(':') : [(sheet as { character: string }).character, cell as string];
       (manifest.figures[ch] ??= {})[pose] = write('figures', `${ch}-${pose}`, manifest.figures[ch]?.[pose]);
     } else if (sheet.kind === 'object') {
       const { object, variant } = sheet.cells[i];

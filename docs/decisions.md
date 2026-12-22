@@ -241,3 +241,9 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 
 - **Vision round 2026-12-21:** new rule 9 (panels and maps hug their content); rule 2 now says a speaker others face must face back, and `build:content` warns when a faced `speak` figure has no `faces` (first wording flagged every faced figure; n2, n5 and n11 were fine, so it was narrowed). Reason: "n1 3/3 lehi is facing the wrong way" was the eighth facing fix.
 - **Set pieces and pop-ups are layout-tested (vision rule 4):** `tests/layout.spec.ts` fails a beat where two upright scenery paintings share more than 35% of the smaller one's box (ground mats are typed `mat` and skipped), or where the pop-up card runs off the screen.
+- **Eye level on land is tilt 68–70 (vision rule 6):** user feedback on N9. Land stages have no sky, so a higher tilt shows the dark above the horizon; adding a sky would lift that limit. N9 beat 2 now looks west along the shore, because looking north at eye level put the tents behind the forge.
+- **The layout check ignores what the camera cannot see:** `layout()` in `src/dev/TestHooks.tsx` gives an empty box to anything level with or behind the camera and to set pieces wholly off screen. They used to project mirrored and huge, and failed as hiding each other. A figure out of view still fails.
+
+## N4, Ishmael's family joins (2026-12-21)
+- **The binding is not shown:** beat 3 opens with Nephi already bound and praying, his brethren standing apart, and beat 4 shows the cords fallen (violence is implied, 1 Ne 7:16-18).
+- **Unnamed people who act get a character file named in the record's words** ("One of the daughters of Ishmael"); the rest of the household are crowds. The crowds step out of beats 3 and 4, so nobody stands on the stage twice.

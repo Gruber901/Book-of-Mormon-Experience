@@ -34,7 +34,7 @@ elements:
     art: altar-of-stones
     width: 6
     scale: 2
-    offset: [125, -12]
+    offset: [125, -75]
     hotspot:
       title: The altar of stones
       text: Lehi built an altar of stones by the river when they first camped in the valley, and gave thanks unto the Lord. When his sons return with the plates, the family offers sacrifice and burnt offerings here.
