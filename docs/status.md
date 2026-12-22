@@ -41,7 +41,7 @@ Later: milestone 7 (lighting, motion and tags), 8 (Lehi's family tree and "Follo
 - **Jerusalem:** Laban's and Ishmael's `house-large` doors now look small beside the bigger houses; left that way by the user's choice.
 - **Captions:** a long one (N3 beat 3, all of N4) overlaps the side panel's collapse button. In N10 the caption also overlaps the panel itself in windows narrower than about 1440 px (by up to 72 px at 1280); from 1536 px it clears both.
 - **Terrain:** the New World silhouette is a little "two-blob", the east-jungle edge is nearly straight and the Nephi highlands read dark. The sea's shallow band has a rectangular edge near the Gulf of Aqaba, the three trails from Jerusalem to the valley run side by side, and Bountiful shows a thin sandy band by the sea in wide views.
-- **Mini map in N10:** it shows Arabia with the sail line leaving it, since the open Pacific is on neither of its maps, so there is no place dot.
+- **Mini map in N10:** the open Pacific is on neither of its maps, so it shows the New World with the dot where the voyage ends (Land of First Inheritance), not on the ship.
 - **Performance** was measured only in the desktop preview pane (30 fps cap, about 28 draw calls and 445k triangles at region zoom).
 - **The coda (X1–X3)** is placeholder cards. The morph works (`?morph=1`, or `M` in dev) but the coda's steps don't drive it.
 

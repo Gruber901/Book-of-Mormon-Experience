@@ -15,11 +15,12 @@ waypoints:
     t: 0.4
   - at: { lat: -6, lon: 172 }
     year: -590
-    t: 0.6
+    t: 0.999 # N10's own time, so the ship is at the storm while the scene is
     ref: 1ne.18.13
   - at: { lat: -4, lon: -160 }
-    year: -590
-    t: 0.8
+    year: -589
+    t: 0.03
   - at: { lat: 1, lon: -115 }
     year: -589
+    t: 0.07
   - { at: land-of-first-inheritance, year: -589, t: 0.1, ref: 1ne.18.23 }

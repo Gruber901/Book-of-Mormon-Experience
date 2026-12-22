@@ -12,7 +12,13 @@ import { aspectOf, MINI_MAPS, type MiniMapId } from './miniMaps';
 import { useVisibleJourneys, VEHICLE_COLOR } from '../world/Journeys';
 import { PALETTE } from '../style/palette';
 
-/** The current step's place and its name: inside a vision, where the dreamer is. */
+/** Where a point sits on a map, in percent, or undefined off its edges. */
+const spot = (b: (typeof MINI_MAPS)[MiniMapId], p: LatLon) => {
+  const x = ((p.lon - b.lon0) / (b.lon1 - b.lon0)) * 100, y = ((b.lat1 - p.lat) / (b.lat1 - b.lat0)) * 100;
+  return x >= 0 && x <= 100 && y >= 0 && y <= 100 ? { x, y } : undefined;
+};
+
+/** The current step's place and its name: inside a vision, where the dreamer is; at sea, off both maps, where the voyage ends. */
 export function placeNow(index: ContentIndex, stepId: string | null, beat: number, portal: string | null): { at: LatLon; name: string } | undefined {
   const p = portalOf(index, portal);
   const step = index.steps.find((s) => s.id === (p?.frameMoment ?? stepId));
@@ -22,19 +28,15 @@ export function placeNow(index: ContentIndex, stepId: string | null, beat: numbe
     const b = p ? Math.max(0, step.beats.findIndex((x) => x.id === p.enterAfter)) : beat;
     const stageId = beatStage(step, b);
     locId = index.stages.find((s) => s.id === stageId)?.location;
-    const j = !locId && step.journey ? index.journeys.find((x) => x.id === step.journey) : undefined;
+    const here = index.locations.find((l) => l.id === locId)?.position;
+    const onMap = here && Object.values(MINI_MAPS).some((m) => spot(m, here));
+    const j = !onMap && step.journey ? index.journeys.find((x) => x.id === step.journey) : undefined;
     const end = j?.waypoints[j.waypoints.length - 1].at;
     if (typeof end === 'string') locId = end;
   } else locId = step.location;
   const loc = index.locations.find((l) => l.id === locId);
   return loc && { at: loc.position, name: p ? `${loc.name} — in vision` : loc.name };
 }
-
-/** Where a point sits on a map, in percent, or undefined off its edges. */
-const spot = (b: (typeof MINI_MAPS)[MiniMapId], p: LatLon) => {
-  const x = ((p.lon - b.lon0) / (b.lon1 - b.lon0)) * 100, y = ((b.lat1 - p.lat) / (b.lat1 - b.lat0)) * 100;
-  return x >= 0 && x <= 100 && y >= 0 && y <= 100 ? { x, y } : undefined;
-};
 
 export function MiniMap() {
   const index = use(loadIndex());

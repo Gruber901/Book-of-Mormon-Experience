@@ -47,6 +47,10 @@ describe('timeline', () => {
     const ship = on.find((x) => x.journey.id === 'lehis-ship')!;
     expect(ship.done).toBe(false);
     expect(ship.drawn.length).toBeGreaterThan(1);
+    // ...and is where N10's scene is, not ahead of it.
+    const at = ship.drawn[ship.drawn.length - 1];
+    expect(at.lat).toBeCloseTo(loc.get('the-great-waters')!.lat);
+    expect(at.lon).toBeCloseTo(loc.get('the-great-waters')!.lon);
   });
 
   it('shows each stage in the state of the year', () => {
