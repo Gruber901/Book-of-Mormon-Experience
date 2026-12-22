@@ -11,7 +11,7 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 - **Public site:** https://book-of-mormon-explorer.alexgruber496.workers.dev (Cloudflare Workers). It rebuilds on every push to main and is unlisted (noindex).
 
 ## Next
-**Milestone 5, one scene per session: next N10.** N3 (scripture-first) and N4 are done. N8 (Nahom) is skipped for now (user, 2026-12-21: not that important). N4's cameras stay at tilt 60–62 by the user's choice. Each session first writes that scene's art prompts (`docs/art/prompts-batch-7.md` onward), builds with existing cutouts, and swaps in the art once the user uploads it.
+**Milestone 5's scenes are built: next is milestone 6 (Nephi's vision), once the user says to start.** N3 (scripture-first), N4 and N10 have their final art; N11 was built in milestone 3. N8 (Nahom) is skipped for now (user, 2026-12-21: not that important). N4's cameras stay at tilt 60–62 by the user's choice. New art prompts go in `docs/art/prompts-batch-8.md` onward; build with existing cutouts and swap in the art once the user uploads it.
 
 Waiting on the user's look:
 - The painted land (trails, slopes, colour).
@@ -20,8 +20,9 @@ Waiting on the user's look:
 - Milestone 4b, the mini map: `docs/screenshots/m4b-minimap-sheet.png`.
 - N4, Ishmael's family joins (1 Ne 7): `docs/screenshots/m5-n4-sheet.png`.
 - N9's eye-level cameras: `docs/screenshots/n9-eye-level-sheet.png`.
+- N10, the crossing: `docs/screenshots/m5-n10-sheet.png`. All batch 7 art is in. Nephi's wife is painted as Ishmael's third daughter, and the two small children are kept; the user has not commented on either choice.
 
-Later: milestone 6 (Nephi's vision), 7 (lighting, motion and tags), 8 (Lehi's family tree and "Follow the Plates").
+Later: milestone 7 (lighting, motion and tags), 8 (Lehi's family tree and "Follow the Plates").
 
 **Art:** the user generates the main cast and key objects with ChatGPT from prompt files (`docs/art/prompts-batch-<n>.md`) and drops them in `art-src/incoming/`.
 
@@ -34,11 +35,12 @@ Later: milestone 6 (Nephi's vision), 7 (lighting, motion and tags), 8 (Lehi's fa
 - **Poses:** Nephi has no own `walk` or `listen` painting (they borrow `carry-tools` and `ponder`).
 - **Key verses** exist for 16 of the 49 teachings; the rest skip level 2 of their cards.
 - **Paraphrase left:** every hotspot's `text`, teaching summaries and the card steps still paraphrase. Fix each scene's when it is next touched.
-- **Layout check:** until 2026-12-21 it could measure a stage before its pieces appeared, and so pass an empty scene. It now waits, so one at a time it takes about 25 minutes; `npm run test:layout` runs four at a time in about 2.5. Last full run (2026-12-21): 39 pass, and only N5 beat 4 fails (`tent-3` and `altar-of-stones` hide each other). Pieces the camera cannot see no longer count as hiding each other.
+- **Layout check:** until 2026-12-21 it could measure a stage before its pieces appeared, and so pass an empty scene. It now waits, so one at a time it takes about 25 minutes; `npm run test:layout` runs four at a time in about 2.5. Last full run (2026-12-21): only N5 beat 4 fails (`tent-3` and `altar-of-stones` hide each other). Pieces the camera cannot see no longer count as hiding each other.
 - **Loading:** while a stage loads, the ground flashes plain green or tan for a few seconds; not looked into.
 - **Jerusalem:** Laban's and Ishmael's `house-large` doors now look small beside the bigger houses; left that way by the user's choice.
-- **Captions:** a long one (N3 beat 3, all of N4) overlaps the side panel's collapse button.
+- **Captions:** a long one (N3 beat 3, all of N4) overlaps the side panel's collapse button. In N10 the caption also overlaps the panel itself in windows narrower than about 1440 px (by up to 72 px at 1280); from 1536 px it clears both.
 - **Terrain:** the New World silhouette is a little "two-blob", the east-jungle edge is nearly straight and the Nephi highlands read dark. The sea's shallow band has a rectangular edge near the Gulf of Aqaba, the three trails from Jerusalem to the valley run side by side, and Bountiful shows a thin sandy band by the sea in wide views.
+- **Mini map in N10:** it shows Arabia with the sail line leaving it, since the open Pacific is on neither of its maps, so there is no place dot.
 - **Performance** was measured only in the desktop preview pane (30 fps cap, about 28 draw calls and 445k triangles at region zoom).
 - **The coda (X1–X3)** is placeholder cards. The morph works (`?morph=1`, or `M` in dev) but the coda's steps don't drive it.
 

@@ -5,7 +5,7 @@
 // diorama sits in the map rather than on top of it.
 import { Vector3 } from 'three';
 import { BIOME } from './biomes';
-import { EARTH_RADIUS, LAND_BASE_KM, latLonToVec3, RELIEF_KM, STAGE_SCALE, type LatLon } from './geo';
+import { EARTH_RADIUS, LAND_BASE_KM, latLonToVec3, RELIEF_KM, SEABED_KM, STAGE_SCALE, type LatLon } from './geo';
 import { fbm, noise3 } from './noise';
 import { loadWorld, type DataMap } from './worldData';
 import { loadIndex } from '../data/content';
@@ -54,6 +54,7 @@ const PAD_BIOME: Record<string, number> = {
   coast: BIOME.fields,
   fields: BIOME.fields,
   forest: BIOME.forest,
+  sea: BIOME.water,
 };
 
 /** Largest wavelength of the added detail; anything larger comes from the data maps. */
@@ -81,7 +82,7 @@ export class Surface {
       // The level pad covers the whole stage; the land rises again beyond it.
       const radiusKm = (s.radius * STAGE_SCALE) / 1000;
       const dir = latLonToVec3(s.anchor, 1);
-      // The pad's level: the natural ground under its middle, never below the shore.
+      // The pad's level: the natural ground under its middle, never below the shore (at sea, a level seabed).
       let sum = 0;
       const ring = radiusKm * 0.5;
       const pts: LatLon[] = [s.anchor];
@@ -91,7 +92,7 @@ export class Surface {
         pts.push({ lat: s.anchor.lat + dLat, lon: s.anchor.lon + (Math.cos(a) * ring) / (111.2 * Math.cos((s.anchor.lat * Math.PI) / 180)) });
       }
       for (const p of pts) sum += this.natural(latLonToVec3(p, 1), p, false, 0.5);
-      const heightKm = Math.max(LAND_BASE_KM + 0.15, sum / pts.length);
+      const heightKm = s.terrain === 'sea' ? SEABED_KM : Math.max(LAND_BASE_KM + 0.15, sum / pts.length);
       const outer = (radiusKm * PAD_BLEND) / EARTH_RADIUS;
       this.pads.push({ id: s.id, anchor: s.anchor, dir, radiusKm, heightKm, biome: PAD_BIOME[s.terrain] ?? BIOME.hills, cosOuter: Math.cos(outer) });
     }
@@ -172,7 +173,7 @@ export class Surface {
 
   /** The level of a stage's pad (its diorama's ground), in km. */
   padHeightKm(stageId: string): number {
-    return this.pads.find((p) => p.id === stageId)?.heightKm ?? 0;
+    return Math.max(0, this.pads.find((p) => p.id === stageId)?.heightKm ?? 0);
   }
 }
 

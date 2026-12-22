@@ -63,7 +63,7 @@ export function buildKit(elements: { el: KitEl; delay: number }[], local = false
       PIECE_BUILDERS[el.piece as keyof typeof PIECE_BUILDERS](b, { color: el.color, seed: seedOf(el.id), path: el.path, width: el.width });
       continue;
     }
-    const at: [number, number, number] = local ? [0, 0, 0] : [el.offset[0], 0, -el.offset[1]];
+    const at: [number, number, number] = local ? [0, 0, 0] : [el.offset[0], el.up, -el.offset[1]];
     b.with({ at, rotY: local ? 0 : (-el.rotation * Math.PI) / 180, scale: PIECE_SCALE * (local ? 1 : el.scale) }, () =>
       PIECE_BUILDERS[el.piece as keyof typeof PIECE_BUILDERS](b, { color: el.color, seed: seedOf(el.id), variant: el.variant }),
     );

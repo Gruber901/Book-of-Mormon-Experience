@@ -67,6 +67,8 @@ The Old World is real. Jerusalem is at its real position. The other 1 Nephi plac
 - **Bountiful** lies "nearly eastward" from Nahom, a land "of much fruit and also wild honey" by the sea (1 Ne 17:1, 5–6). _Map:_ the green Dhofar coast, which the relief data marks as lush.
 - **The great tower** stands in Mesopotamia; **the valley of Nimrod** is "northward" of it (Ether 2:1); **Moriancumer** is by "that great sea which divideth the lands" (Ether 2:13). _Map:_ Moriancumer and Mount Shelem on the Makran coast of the Arabian Sea, as an interpretation.
 
+**The great waters** (N10's storm, 1 Ne 18:8-22) is artistic: open Pacific at 6°S 172°E, on the drawn route of Lehi's ship and out of sight of land. The text names no place for it.
+
 ## Relief (heights)
 All heights are 0..1 of the relief range; the globe exaggerates them for the storybook look.
 - Highlands of Nephi: a plateau at 0.42, with a southern cordillera (0.58) and Mount Antipas (0.72).

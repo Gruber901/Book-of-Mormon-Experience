@@ -1,0 +1,13 @@
+id: the-great-waters
+name: The great waters
+location: the-great-waters
+region: arabia
+terrain: sea
+radius: 300
+summary: Open sea on the way to the promised land.
+camera: { distance: 420, tilt: 68 }
+states:
+  - range: { from: -590, to: -589 }
+    appearance: wild
+    note: The ship on the open sea
+    refs: [ 1ne.18.8 ]

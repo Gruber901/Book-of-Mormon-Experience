@@ -186,7 +186,7 @@ export function App() {
         {showNames ? 'Hide names' : 'Show names'}
       </button>
       <button className="quality" onClick={() => setQuality(quality === 'high' ? 'low' : 'high')} title="Graphics quality">
-        {quality === 'high' ? 'High quality' : 'Low quality'}
+        {quality === 'high' ? 'Quality: High' : 'Quality: Low'}
       </button>
     </div>
   );

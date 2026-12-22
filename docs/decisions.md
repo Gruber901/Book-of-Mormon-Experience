@@ -199,7 +199,7 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 ## Scenes appear one by one (2026-12-19)
 - **One pop-up clock for everything.** `KIT_UNIFORMS.uPop` (seconds since the camera came close) now drives every element: kit pieces through their `delay` attribute, cutouts and the rest through `PopUp`'s `at`. `schedule()` in `Diorama.tsx` gives the new elements of each beat a start time: setting (kit, scenery, portals) first, then objects, then figures, 0.25 s apart, or closer so a scene starts within 3 s. The caption is immediate. Elements already on stage don't pop again, and figures that persist walk on. Each pop takes 0.7 s (`POP_S`).
 - **Next mid-reveal rushes.** A new beat first jumps the clock past everything already scheduled, so what was still waiting appears at once and the new beat's items start their own sequence.
-- **Built pieces grow part by part.** Kit vertices carry a `grow` attribute (anchor + axis). `Builder.part(after, from, axis, f)` times a step, and the part grows along that axis out of its anchor; before its turn it is shrunk to a point so nothing shows as a sliver. Only N9's ship frame (keel, posts, then rib by rib) and ship (keel, five inked planks a side, deck, posts, shields, mast, yard, then the sail unrolling down, about 3 s) build this way. The barge shares the hull but still pops as one piece. Hotspot kit pieces now animate too.
+- **Built pieces grow part by part.** Kit vertices carry a `grow` attribute (anchor + axis). `Builder.part(after, from, axis, f)` times a step, and the part grows along that axis out of its anchor; before its turn it is shrunk to a point so nothing shows as a sliver. Only N9's ship frame (keel, posts, then rib by rib) and ship (keel, five inked planks a side, deck, posts, mast, yard, then the sail unrolling down, about 3 s) build this way. The barge shares the hull but still pops as one piece. Hotspot kit pieces now animate too.
 
 ## Second milestone-3 review (2026-12-19)
 - **Big stages are seen whole first.** When a step arrives on a diorama stage from elsewhere and its first scene is framed much closer than the stage (under 1/1.5 of the stage view), the camera first goes to the stage's own wide view. It waits there until the scene has finished appearing (or 8 s), then flies in. Any drag or zoom cancels the second leg.
@@ -252,3 +252,14 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 - **Small fixes, not a rewrite:** nothing in the setup was tied to Opus 5.5. The YAGNI line in CLAUDE.md now asks for the simplest solution rather than "one-liner solutions", because Opus 5.6 takes blanket style rules more literally.
 - **`npm run test:layout` is the one way to run the layout check** (four workers). `playwright.config.ts` keeps one worker for the other browser tests.
 - **Kept on purpose:** the 200,000-token compaction window and Sonnet for subagents (lower token use), and medium effort as the default.
+
+## N10, the crossing (2026-12-21)
+- **A sea stage is `terrain: sea`:** it has no land pad. The globe's own sea bed and ocean run under it, and a `swell` kit piece adds foam crests and the wash along the hull.
+- **Elements take `up`** (metres above the ground, negative sinks). The ship is sunk to float at its waterline, and each person's `up` follows the deck, which rises toward the bow.
+- **At sea the ship is there from the first frame.** Elsewhere pieces appear one by one, but here that left people standing in the air while the hull was built under them.
+- **The storm is on the voyage's own route:** `the-great-waters` is an interpreted place in the open Pacific (6 S, 172 E), and the route's middle waypoint moved there from 8 S, 150 E, clear of the islands. The camera now sails from Bountiful to the storm, and from the storm to the promised land.
+- **The binding is not shown,** as in N4: beat 3 opens with Nephi already bound, and beat 6 shows his brethren loosing him.
+- **Nephi's wife is `nephis-wife`, "The wife of Nephi".** The text does not name her or say which daughter she was. She is painted as the third daughter, not the one who pleaded for Nephi in N4.
+- **Kneeling, sitting and child paintings carry a `scale`:** every painting is drawn a standing figure's full height, so these are scaled until heads match.
+- **Storm waves stand only in front of the ship,** sunk so their cut edges stay under water. One behind it showed its edges and hid the other set pieces.
+- **The ship has no shields along its side** (user, 2026-12-22): the text mentions none and they did not read. The deckhouse narrows with the hull so it stays on the deck.

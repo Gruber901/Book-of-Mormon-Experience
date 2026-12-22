@@ -151,7 +151,7 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
   // Which way the figure looks on screen, for the layout test (undefined: not a painted figure).
   let looksRight: boolean | undefined;
   const target = useRef(new Vector3());
-  target.current.set(el.offset[0], 0, -el.offset[1]);
+  target.current.set(el.offset[0], el.up, -el.offset[1]);
   const placed = useRef(false);
   useFrame((_, dt) => {
     if (!g.current) return;
@@ -227,7 +227,7 @@ function ElementView({ el, index, at }: { el: ElementT; index: ContentIndex; at?
         // `width` is the painting's own size; `scale` only enlarges the kit piece shown until it arrives.
         <PaintedFlat art={img} width={el.width / el.scale} billboard={el.lie ? false : 0.6} base={false} lie={el.lie} flip={el.flip} />
       ) : !el.lie && isKitPiece(piece) ? (
-        <KitPiece el={{ id: el.id, type: 'kit', piece, variant, offset: el.offset, rotation: el.rotation, scale: el.scale, flip: false }} />
+        <KitPiece el={{ id: el.id, type: 'kit', piece, variant, offset: el.offset, up: el.up, rotation: el.rotation, scale: el.scale, flip: false }} />
       ) : null;
       break;
     }
@@ -434,7 +434,7 @@ function kitOf(elements: ElementT[], at: Map<string, number>) {
 }
 
 /** Kit pieces that never sit on the settled ground. */
-const WILD = new Set(['tree', 'palm', 'rock', 'cave', 'earthwork', 'ship', 'barge', 'pillar-of-fire', 'sea', 'stream', 'ore', 'beast', 'tree-fruit', 'ship-frame']);
+const WILD = new Set(['tree', 'palm', 'rock', 'cave', 'earthwork', 'ship', 'barge', 'pillar-of-fire', 'sea', 'swell', 'stream', 'ore', 'beast', 'tree-fruit', 'ship-frame']);
 
 /**
  * The settled ground: a hand-cut patch of packed earth around the stage's buildings, with a ragged edge,
@@ -486,7 +486,8 @@ export function Diorama({ bundle, anchorHeightKm, scene: forced, children }: { b
       // A newly opened stage: the clock starts once the camera comes close.
       KIT_UNIFORMS.uPop.value = revealEnd = 0;
       last = null;
-      shown.current = new Set();
+      // At sea the ship is already under way: no one stands in the air while a hull goes up under them.
+      shown.current = new Set(stage.terrain === 'sea' ? settled.map((e) => e.id) : []);
     }
     return schedule(elements, shown.current, `${stage.id}|${ids}`);
   }, [ids]); // eslint-disable-line react-hooks/exhaustive-deps

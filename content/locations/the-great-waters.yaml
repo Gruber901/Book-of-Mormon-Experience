@@ -1,0 +1,10 @@
+# Position is an artistic interpretation: open ocean on the voyage's route, out of sight of any land; see docs/geography.md.
+id: the-great-waters
+name: The great waters
+kind: sea
+position: { lat: -6, lon: 172 }
+region: arabia
+labelRank: 3
+interpreted: true
+summary: The sea that Lehi's family crossed to the promised land.
+refs: [ 1ne.17.17, 1ne.18.8 ]

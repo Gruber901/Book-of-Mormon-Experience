@@ -13,7 +13,7 @@ waypoints:
   - at: { lat: -4, lon: 105 }
     year: -590
     t: 0.4
-  - at: { lat: -8, lon: 150 }
+  - at: { lat: -6, lon: 172 }
     year: -590
     t: 0.6
     ref: 1ne.18.13

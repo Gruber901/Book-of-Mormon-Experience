@@ -181,6 +181,8 @@ export const Appearance = z.enum([
 const ElementBase = {
   id: Id,
   offset: Offset,
+  /** Metres above the ground: a figure on a ship's deck. A negative number sinks a piece (the ship's hull in the water). */
+  up: z.number().default(0),
   /** Degrees, clockwise from north. */
   rotation: z.number().default(0),
   scale: z.number().positive().default(1),
@@ -275,7 +277,8 @@ export const Stage = z.strictObject({
   /** Meters: the diorama footprint (terrain patch and load radius). */
   radius: z.number().positive().default(600),
   region: Id,
-  terrain: z.enum(['desert', 'hills', 'jungle', 'mountain', 'valley', 'coast', 'fields', 'forest']).default('hills'),
+  /** `sea` is open water: no land is raised under the stage, and its pieces stand at sea level. */
+  terrain: z.enum(['desert', 'hills', 'jungle', 'mountain', 'valley', 'coast', 'fields', 'forest', 'sea']).default('hills'),
   /** Appearance over time. Gaps between ranges mean "not shown". */
   states: z
     .array(z.strictObject({ range: TimeRange, appearance: Appearance, note: z.string().optional(), refs: z.array(Ref).default([]) }))

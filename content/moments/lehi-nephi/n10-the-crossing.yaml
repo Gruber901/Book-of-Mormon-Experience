@@ -5,10 +5,132 @@ era: lehi-nephi
 year: -590
 approx: true
 order: 1
-focus: { lat: -2, lon: 120 }
+stage: the-great-waters
 journey: lehis-ship
-lighting: storm
-cast: [ nephi, laman, lemuel, lehi, sariah, jacob, joseph ]
+tier: diorama
+cast: [ nephi, nephis-wife, laman, lemuel, lehi, sariah, jacob, joseph, sam ]
 props: [ nephis-ship, liahona ]
-summary: At sea, Laman and Lemuel make merry and bind Nephi, and the Liahona ceases to work. A terrible storm drives the ship back for four days until they repent and loose him; Nephi prays, the storm ceases, and he guides the ship toward the promised land.
 refs: [ 1ne.18.5-22 ]
+# Seven beats on one ship, seen from its side at eye level (heading 18, so the sail shows its face). The ship is
+# scale 7 and sunk 22 m, so its deck is 28 m above the water amidships and rises toward the bow: everyone aboard
+# has `up` 28 to 40 to stand on it. The deck is clear from the deckhouse (east -70) to the bow (east 135); the
+# mast stands at 14. The binding is never shown, only Nephi bound and looking to God. A painting is drawn a figure's
+# full height, so kneeling and sitting ones are scaled down until their heads match the standing figures' heads.
+elements:
+  - id: ship
+    type: kit
+    piece: ship
+    scale: 7
+    up: -22
+    offset: [0, 0]
+  - id: swell
+    type: kit
+    piece: swell
+    offset: [0, 0]
+beats:
+  - id: put-forth
+    title: "\"We did put forth into the sea\""
+    refs: [ 1ne.18.5-8 ]
+    keyVerses: [ 1ne.18.8 ]
+    caption: "\"we did put forth into the sea and were driven forth before the wind towards the promised land\" (1 Ne 18:8)"
+    lighting: day
+    camera: { at: [0, 65], distance: 420, tilt: 67, heading: 18 }
+    elements:
+      - { id: lehi, type: cutout, character: lehi, pose: rejoice, up: 29, offset: [-52, 4] }
+      - { id: sariah, type: cutout, character: sariah, pose: rejoice, up: 29, offset: [-24, 0] }
+      - { id: jacob, type: cutout, character: jacob, pose: child, scale: 0.62, up: 28, offset: [-3, -4] }
+      - { id: joseph, type: cutout, character: joseph, pose: child, scale: 0.55, up: 28, offset: [12, -6] }
+      - { id: sam, type: cutout, character: sam, pose: rejoice, up: 29, offset: [34, 2] }
+      - { id: nephis-wife, type: cutout, character: nephis-wife, pose: listen, up: 29, offset: [58, 0] }
+      - { id: nephi-children, type: scenery, art: nephi-children-1, width: 2.8, up: 31, offset: [74, -4] }
+      - { id: nephi, type: cutout, character: nephi, pose: stretch-hand, flip: true, up: 33, offset: [101, 4] }
+  - id: merry
+    title: "\"They did forget\""
+    refs: [ 1ne.18.9-10 ]
+    keyVerses: [ 1ne.18.9, 1ne.18.10 ]
+    caption: "\"they did forget by what power they had been brought thither\" (1 Ne 18:9)"
+    lighting: day
+    camera: { at: [-5, 55], distance: 375, tilt: 68, heading: 18 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: speak, faces: laman, up: 33, offset: [96, 2] }
+      - { id: laman, type: cutout, character: laman, pose: merry, faces: nephi, scale: 1.04, up: 29, offset: [64, -2] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: merry, up: 29, offset: [40, 6] }
+      - { id: sons-and-wives, type: crowd, people: family, count: 4, spread: 0.5, along: [-82, 0], art: ishmael-merry, faces: lemuel, label: The sons of Ishmael and also their wives, up: 28, offset: [8, 0] }
+  - id: did-cease-to-work
+    title: "\"Did cease to work\""
+    refs: [ 1ne.18.11-12 ]
+    keyVerses: [ 1ne.18.12 ]
+    caption: "\"the compass, which had been prepared of the Lord, did cease to work\" (1 Ne 18:12)"
+    lighting: dusk
+    camera: { at: [12, 55], distance: 320, tilt: 68, heading: 18 }
+    elements:
+      - { id: nephi, type: cutout, character: nephi, pose: bound-pray, scale: 0.85, up: 31, offset: [84, 0] }
+      - { id: liahona, type: object, object: liahona, variant: still, up: 29, offset: [46, -4] }
+      - { id: laman, type: cutout, character: laman, pose: arms-crossed, up: 28, offset: [-8, 0] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: turn-away, up: 29, offset: [-34, 4] }
+  - id: terrible-tempest
+    title: "\"A great and terrible tempest\""
+    refs: [ 1ne.18.13-14, 1ne.18.16 ]
+    keyVerses: [ 1ne.18.13, 1ne.18.16 ]
+    caption: "\"I did look unto my God, and I did praise him all the day long\" (1 Ne 18:16)"
+    lighting: storm
+    camera: { at: [14, 64], distance: 385, tilt: 72, heading: 18 }
+    elements:
+      - { id: cloud-west, type: scenery, art: storm-cloud-2, width: 90, up: -12, offset: [-129, 557] }
+      - { id: cloud-middle, type: scenery, art: storm-cloud-1, width: 90, up: -12, offset: [131, 484] }
+      - { id: cloud-east, type: scenery, art: storm-cloud-2, width: 90, up: -12, offset: [385, 389] }
+      - { id: wave-front-west, type: scenery, art: storm-wave-2, width: 50, up: -22, offset: [-40, -100] }
+      - { id: nephi, type: cutout, character: nephi, pose: bound-pray, scale: 0.85, up: 31, offset: [84, 0] }
+      - { id: laman, type: cutout, character: laman, pose: shaken, scale: 0.8, up: 28, offset: [-10, 0] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: shaken, scale: 0.8, up: 29, offset: [-44, 4] }
+  - id: tears-and-prayers
+    title: "\"With her tears and prayers\""
+    refs: [ 1ne.18.17-19 ]
+    keyVerses: [ 1ne.18.19 ]
+    caption: "\"my wife with her tears and prayers, and also my children, did not soften the hearts of my brethren\" (1 Ne 18:19)"
+    lighting: storm
+    camera: { at: [1, 60], distance: 385, tilt: 72, heading: 18 }
+    elements:
+      - { id: cloud-west, type: scenery, art: storm-cloud-2, width: 90, up: -12, offset: [-129, 557] }
+      - { id: cloud-middle, type: scenery, art: storm-cloud-1, width: 90, up: -12, offset: [131, 484] }
+      - { id: cloud-east, type: scenery, art: storm-cloud-2, width: 90, up: -12, offset: [385, 389] }
+      - { id: wave-front-west, type: scenery, art: storm-wave-2, width: 50, up: -30, offset: [-48, -114] }
+      - { id: lehi, type: cutout, character: lehi, pose: sick-bed, scale: 1.15, up: 29, offset: [-50, 12] }
+      - { id: sariah, type: cutout, character: sariah, pose: sick-bed, scale: 1.15, up: 28, offset: [-12, 12] }
+      - { id: jacob, type: cutout, character: jacob, pose: grieved, faces: sariah, scale: 0.5, up: 29, offset: [28, 7] }
+      - { id: joseph, type: cutout, character: joseph, pose: grieved, faces: sariah, scale: 0.48, up: 29, offset: [40, 7] }
+      - { id: nephi-children, type: scenery, art: nephi-children-2, width: 3, up: 29, offset: [54, 8] }
+      - { id: nephis-wife, type: cutout, character: nephis-wife, pose: plead, scale: 0.8, up: 31, offset: [74, 8] }
+      - { id: nephi, type: cutout, character: nephi, pose: bound-pray, scale: 0.85, up: 32, offset: [94, 4] }
+      - { id: laman, type: cutout, character: laman, pose: arms-crossed, up: 36, offset: [118, 6] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: turn-away, up: 43, offset: [148, 12] }
+  - id: loosed
+    title: "\"They loosed me\""
+    refs: [ 1ne.18.15, 1ne.18.20 ]
+    keyVerses: [ 1ne.18.15, 1ne.18.20 ]
+    caption: "\"they repented of the thing which they had done, insomuch that they loosed me\" (1 Ne 18:20)"
+    lighting: storm
+    camera: { at: [46, 50], distance: 290, tilt: 72, heading: 18 }
+    elements:
+      - { id: cloud-west, type: scenery, art: storm-cloud-2, width: 90, up: -12, offset: [-129, 557] }
+      - { id: cloud-middle, type: scenery, art: storm-cloud-1, width: 90, up: -12, offset: [131, 484] }
+      - { id: cloud-east, type: scenery, art: storm-cloud-2, width: 90, up: -12, offset: [385, 389] }
+      - { id: wave-front-west, type: scenery, art: storm-wave-2, width: 42, up: -19, offset: [2, -90] }
+      - { id: nephi, type: cutout, character: nephi, pose: unbound, scale: 0.8, up: 31, offset: [77, 10] }
+      - { id: laman, type: cutout, character: laman, pose: unbind, faces: nephi, scale: 0.78, up: 29, offset: [42, 8] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: unbind, faces: nephi, scale: 0.72, up: 35, offset: [108, 8] }
+  - id: great-calm
+    title: "\"There was a great calm\""
+    refs: [ 1ne.18.21-22 ]
+    keyVerses: [ 1ne.18.21, 1ne.18.22 ]
+    caption: "\"after I had prayed the winds did cease, and the storm did cease, and there was a great calm\" (1 Ne 18:21)"
+    lighting: day
+    camera: { at: [8, 60], distance: 390, tilt: 67, heading: 18 }
+    elements:
+      - { id: laman, type: cutout, character: laman, pose: humble, scale: 0.85, up: 29, offset: [-54, 2] }
+      - { id: lemuel, type: cutout, character: lemuel, pose: humble, scale: 0.72, up: 29, offset: [-30, 0] }
+      - { id: jacob, type: cutout, character: jacob, pose: child, scale: 0.62, up: 28, offset: [-6, -4] }
+      - { id: joseph, type: cutout, character: joseph, pose: child, scale: 0.55, up: 28, offset: [9, -6] }
+      - { id: nephi-children, type: scenery, art: nephi-children-1, width: 2.8, up: 29, offset: [32, -4] }
+      - { id: nephis-wife, type: cutout, character: nephis-wife, pose: rejoice, up: 29, offset: [54, 0] }
+      - { id: nephi, type: cutout, character: nephi, pose: compass, up: 32, offset: [88, 0] }

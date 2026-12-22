@@ -19,7 +19,8 @@ describe('journey travel', () => {
       ['n5-tree-of-life', 'n7-the-broken-bow'], // valley of Lemuel → the mountain camp (scrubbing past N6)
       ['n6-the-liahona', 'n7-the-broken-bow'], // valley of Lemuel → the mountain camp
       ['n8-nahom', 'n9-the-ship'], // Nahom → Bountiful
-      ['n9-the-ship', 'n10-the-crossing'], // Bountiful → across the sea
+      ['n9-the-ship', 'n10-the-crossing'], // Bountiful → the great waters
+      ['n10-the-crossing', 'n11-the-promised-land'], // the great waters → the land of first inheritance
     ]) {
       const t = move(a, b);
       expect(t.route, `${a} → ${b}`).toBeDefined();
@@ -27,16 +28,18 @@ describe('journey travel', () => {
       // Time only moves forward along the route.
       t.route!.times.slice(1).forEach((x, i) => expect(x).toBeGreaterThanOrEqual(t.route!.times[i]));
     }
-    // The crossing ends at the land of first inheritance.
+    // The ship sails to the storm, then on from there to the land of first inheritance.
+    const place = (id: string) => index.locations.find((l) => l.id === id)!.position;
     const sea = move('n9-the-ship', 'n10-the-crossing').route!;
-    const end = index.locations.find((l) => l.id === 'land-of-first-inheritance')!.position;
-    expect(sea.points[sea.points.length - 1]).toEqual(end);
+    expect(sea.points[sea.points.length - 1]).toEqual(place('the-great-waters'));
+    const land = move('n10-the-crossing', 'n11-the-promised-land').route!;
+    expect(land.points[0]).toEqual(place('the-great-waters'));
+    expect(land.points[land.points.length - 1]).toEqual(place('land-of-first-inheritance'));
     // ...and the crossing's own view looks over the Pacific, not back across the globe.
     expect(Math.abs(move('n9-the-ship', 'n10-the-crossing').at.lon)).toBeGreaterThan(90);
   });
 
   it('flies as before when no trail links the places', () => {
-    expect(move('n10-the-crossing', 'n11-the-promised-land').route).toBeUndefined(); // already there
     expect(move('n2-into-the-wilderness', 'n2-into-the-wilderness', 1, 0).route).toBeUndefined(); // backwards
     expect(move('n1-lehis-vision', 'n11-the-promised-land').route).toBeUndefined(); // a long jump
     expect(move('n3-plates-of-brass', 'n2-into-the-wilderness', 0, 3).route).toBeUndefined(); // back a step

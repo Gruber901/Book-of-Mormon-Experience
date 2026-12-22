@@ -1,0 +1,7 @@
+id: nephis-wife
+name: The wife of Nephi
+group: ishmaelite
+parents: [ ishmael, ishmaels-wife ]
+spouses: [ nephi ]
+summary: One of the daughters of Ishmael. On the ship she pleads for Nephi "with her tears and prayers".
+refs: [ 1ne.16.7, 1ne.18.19 ]

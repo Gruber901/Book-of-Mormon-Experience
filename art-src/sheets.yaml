@@ -73,3 +73,13 @@ ishmaels-wife: { kind: figure, character: ishmaels-wife, cells: [listen, plead, 
 ishmaels-daughters: { kind: scenery, cells: [ishmael-daughter-1, ishmael-daughter-2, ishmael-daughter-3, ishmael-daughter-4, ishmael-daughter-5, 'daughter-of-ishmael:plead'] }
 ishmaels-sons: { kind: scenery, cells: [ishmael-son-1, ishmael-son-2, ishmael-son-wife-1, ishmael-son-wife-2, 'son-of-ishmael:plead'] }
 ishmaels-household-rebel: { kind: scenery, cells: [ishmael-rebel-1, ishmael-rebel-2, ishmael-rebel-3, ishmael-rebel-4, ishmael-rebel-5, ishmael-rebel-6] }
+
+# Batch 7: N10, the crossing (docs/art/prompts-batch-7.md).
+nephi-5: { kind: figure, character: nephi, cells: [unbound, compass, guide] }
+brothers-ship: { kind: figure, cells: ['laman:merry', 'lemuel:merry', 'laman:unbind', 'lemuel:unbind'] }
+ishmaels-household-merry: { kind: scenery, cells: [ishmael-merry-1, ishmael-merry-2, ishmael-merry-3, ishmael-merry-4] }
+nephis-wife: { kind: figure, character: nephis-wife, cells: [listen, plead, rejoice] }
+children-ship: { kind: scenery, cells: ['jacob:child', 'joseph:child', nephi-children-1, 'jacob:grieved', 'joseph:grieved', nephi-children-2] }
+sick-beds: { kind: figure, cells: ['lehi:sick-bed', 'sariah:sick-bed'] }
+liahona-still: { kind: object, cells: [{ object: liahona, variant: still }] }
+sea-storm: { kind: scenery, cells: [storm-wave-1, storm-wave-2, storm-cloud-1, storm-cloud-2] }

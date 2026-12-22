@@ -484,7 +484,7 @@ function hull(b: Builder, len: number, beam: number, depth: number, color: strin
     });
   const t = 0.25 + STRAKES * 0.3;
   step(t, () => {
-    for (let i = 1; i < deck.length - 1; i++) {
+    for (let i = 0; i < n; i++) {
       const a = deck[i], c = deck[i + 1];
       b.quad(m(a), m(c), c, a, '#a8784c', PAT.wood, false);
     }
@@ -499,11 +499,18 @@ function hull(b: Builder, len: number, beam: number, depth: number, color: strin
  */
 function ship(b: Builder, o: PieceOpts) {
   // It builds itself as the scene appears (Builder.part): the keel and the planks laid bow to stern from the
-  // bottom up, the deck, the curled posts, the shields and deckhouse, the mast and yard, and the sail unrolls.
+  // bottom up, the deck, the curled posts, the deckhouse, the mast and yard, and the sail unrolls.
   const t = hull(b, 12, 4, 1.8, o.color ?? '#8c6040', true);
   for (const sx of [-1, 1]) postCurl(b, [sx * 5.7, 1.6, 0], sx, 3.6, '#7a5434', t);
-  for (let i = 0; i < 6; i++) b.part(t + 0.6 + i * 0.08, [0, 1.9, 0], 1, () => b.box([0.5, 0.5, 0.08], [-3 + i * 1.4, 1.9, 1.75], i % 2 ? '#b0563a' : '#d9b98a', PAT.plain));
-  b.part(t + 0.7, [0, 1.8, 0], 1, () => b.box([2.6, 1.3, 3], [-4, 1.8, 0], '#9a6c44', PAT.wood));
+  // The deckhouse narrows toward the stern with the hull, so its corners stay on the deck.
+  b.part(t + 0.7, [0, 1.8, 0], 1, () => {
+    const [x0, x1, z0, z1, y0, y1] = [-5.1, -2.7, 0.85, 1.42, 1.8, 3.1], c = '#9a6c44';
+    b.quad([x0, y0, z0], [x1, y0, z1], [x1, y1, z1], [x0, y1, z0], c, PAT.wood);
+    b.quad([x1, y0, -z1], [x0, y0, -z0], [x0, y1, -z0], [x1, y1, -z1], c, PAT.wood);
+    b.quad([x1, y0, z1], [x1, y0, -z1], [x1, y1, -z1], [x1, y1, z1], c, PAT.wood);
+    b.quad([x0, y0, -z0], [x0, y0, z0], [x0, y1, z0], [x0, y1, -z0], c, PAT.wood);
+    b.quad([x0, y1, z0], [x1, y1, z1], [x1, y1, -z1], [x0, y1, -z0], c, PAT.wood);
+  });
   b.part(t + 1.0, [0, 1.8, 0], 1, () => b.cylinder(0.18, 0.14, 9.5, 6, [0.5, 1.8, 0], C.wood, PAT.wood));
   b.part(t + 1.3, [0.5, 9.6, 0], 2, () => b.box([0.16, 0.16, 5.4], [0.5, 9.6, 0], C.wood, PAT.wood));
   // A bellied sail, unrolling down from the yard.
@@ -633,6 +640,34 @@ function sea(b: Builder, o: PieceOpts) {
   b.box([L, 0.07, 0.7], [0, 0.03, 0.35], '#f3f8f2', PAT.plain, { ink: false });
   b.box([L, 0.06, 5], [0, 0.025, 3.2], '#8fd6cc', PAT.water, { ink: false });
   b.box([L, 0.05, 12], [0, 0.02, 11.7], o.color ?? '#3fb0b0', PAT.water, { ink: false });
+}
+
+/**
+ * The open sea round a ship lying east and west at the middle: crests of foam over lighter water, drawn flat on
+ * the globe's sea, and the wash along the hull. `width` is the ship's length.
+ */
+function swell(b: Builder, o: PieceOpts) {
+  const r = rng(o.seed), foam = '#e6f2f0', light = o.color ?? '#4a8db0';
+  /** A crest lying west to east: a crescent `L` long, bowed to the south, `d` deep at its middle. */
+  const crest = (x: number, z: number, L: number, d: number, y: number, color: string) => {
+    const at = (t: number, k: number): V3 => [x + (t - 0.5) * L, y, z + Math.sin(Math.PI * t) * k];
+    for (let i = 0; i < 8; i++) b.quad(at(i / 8, d * 2), at((i + 1) / 8, d * 2), at((i + 1) / 8, d), at(i / 8, d), color, PAT.plain, false);
+  };
+  const half = (o.width ?? 320) / 2;
+  for (let i = 0; i < 150; i++) {
+    // Farther crests are longer, so they still read near the horizon.
+    const z = 50 - 330 * Math.pow(r(), 1.5), x = (r() - 0.5) * (260 - z), L = 7 + r() * 7 + Math.max(0, -z) * 0.05;
+    if (Math.abs(x) < half / 4 + 8 && Math.abs(z) < half / 8 + 4) continue; // under the ship
+    crest(x, z, L, L * 0.12, 0.2, light);
+    crest(x + L * 0.06, z + L * 0.1, L * 0.7, L * 0.05, 0.3, foam);
+  }
+  // The wash along the waterline: a ragged ring of foam.
+  const [a, c] = [half / 4, half / 15], N = 48;
+  const ring = (t: number, k: number): V3 => [Math.cos(t) * (a + k), 0.35, Math.sin(t) * (c + k)];
+  for (let i = 0; i < N; i++) {
+    const t0 = (i / N) * Math.PI * 2, t1 = ((i + 1) / N) * Math.PI * 2, w = (k: number) => 0.4 + 0.7 * Math.abs(Math.sin(k * 2.4));
+    b.quad(ring(t1, -3), ring(t0, -3), ring(t0, w(i)), ring(t1, w(i + 1)), foam, PAT.plain, false);
+  }
 }
 
 /** A smith's hearth (1 Ne 17:11): a ring of stones round a fire, a bellows of skins, an anvil stone, a hammer. */
@@ -815,6 +850,7 @@ export const PIECE_BUILDERS: Record<KitPiece, (b: Builder, o: PieceOpts) => void
   'house-open': houseOpen,
   stream,
   sea,
+  swell,
   forge,
   ore,
   timber,

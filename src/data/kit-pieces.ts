@@ -32,6 +32,7 @@ export const KIT_PIECES = [
   'timber', // a stack of hewn timbers (1 Ne 18:1)
   'field', // a tilled field with young shoots (1 Ne 18:24)
   'beast', // an animal; variant cow, ox, ass, horse, goat or wild-goat (1 Ne 18:25)
+  'swell', // crests of foam on the open sea round a ship
   'ship-frame', // Nephi's ship being built: keel, ribs and scaffolding (1 Ne 18:1)
   'tree-fruit', // a fruit tree (Bountiful, 1 Ne 17:5)
   'bed', // a low bed with blankets

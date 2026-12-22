@@ -118,6 +118,24 @@
         "w": 372,
         "h": 640,
         "looks": "right"
+      },
+      "compass": {
+        "src": "figures/nephi-compass.webp",
+        "w": 257,
+        "h": 640,
+        "looks": "right"
+      },
+      "unbound": {
+        "src": "figures/nephi-unbound.webp",
+        "w": 466,
+        "h": 640,
+        "looks": "right"
+      },
+      "guide": {
+        "src": "figures/nephi-guide.webp",
+        "w": 385,
+        "h": 640,
+        "looks": "right"
       }
     },
     "laman": {
@@ -200,6 +218,18 @@
         "w": 391,
         "h": 640,
         "looks": "right"
+      },
+      "merry": {
+        "src": "figures/laman-merry.webp",
+        "w": 535,
+        "h": 640,
+        "looks": "right"
+      },
+      "unbind": {
+        "src": "figures/laman-unbind.webp",
+        "w": 613,
+        "h": 640,
+        "looks": "right"
       }
     },
     "lemuel": {
@@ -278,6 +308,18 @@
         "src": "figures/lemuel-look-back.webp",
         "w": 403,
         "h": 636
+      },
+      "merry": {
+        "src": "figures/lemuel-merry.webp",
+        "w": 562,
+        "h": 640,
+        "looks": "left"
+      },
+      "unbind": {
+        "src": "figures/lemuel-unbind.webp",
+        "w": 640,
+        "h": 577,
+        "looks": "left"
       }
     },
     "sam": {
@@ -502,6 +544,12 @@
         "src": "figures/lehi-mourn.webp",
         "w": 215,
         "h": 455
+      },
+      "sick-bed": {
+        "src": "figures/lehi-sick-bed.webp",
+        "w": 640,
+        "h": 391,
+        "looks": "right"
       }
     },
     "sariah": {
@@ -571,6 +619,12 @@
         "src": "figures/sariah-partake.webp",
         "w": 257,
         "h": 640
+      },
+      "sick-bed": {
+        "src": "figures/sariah-sick-bed.webp",
+        "w": 640,
+        "h": 351,
+        "looks": "right"
       }
     },
     "angel-of-the-lord": {
@@ -669,6 +723,53 @@
         "w": 364,
         "h": 640
       }
+    },
+    "joseph": {
+      "child": {
+        "src": "figures/joseph-child.webp",
+        "w": 366,
+        "h": 666
+      },
+      "grieved": {
+        "src": "figures/joseph-grieved.webp",
+        "w": 478,
+        "h": 581,
+        "looks": "left"
+      }
+    },
+    "nephis-wife": {
+      "plead": {
+        "src": "figures/nephis-wife-plead.webp",
+        "w": 414,
+        "h": 640,
+        "looks": "right"
+      },
+      "listen": {
+        "src": "figures/nephis-wife-listen.webp",
+        "w": 254,
+        "h": 640,
+        "looks": "right"
+      },
+      "rejoice": {
+        "src": "figures/nephis-wife-rejoice.webp",
+        "w": 405,
+        "h": 640,
+        "looks": "left"
+      }
+    },
+    "jacob": {
+      "child": {
+        "src": "figures/jacob-child.webp",
+        "w": 302,
+        "h": 735,
+        "looks": "right"
+      },
+      "grieved": {
+        "src": "figures/jacob-grieved.webp",
+        "w": 467,
+        "h": 597,
+        "looks": "right"
+      }
     }
   },
   "objects": {
@@ -734,6 +835,11 @@
         "src": "objects/liahona-default.webp",
         "w": 498,
         "h": 512
+      },
+      "still": {
+        "src": "objects/liahona-still.webp",
+        "w": 512,
+        "h": 494
       }
     }
   },
@@ -1032,6 +1138,62 @@
       "src": "scenery/ishmael-son-wife-2.webp",
       "w": 348,
       "h": 703
+    },
+    "nephi-children-1": {
+      "src": "scenery/nephi-children-1.webp",
+      "w": 509,
+      "h": 660,
+      "looks": "right"
+    },
+    "nephi-children-2": {
+      "src": "scenery/nephi-children-2.webp",
+      "w": 580,
+      "h": 569,
+      "looks": "right"
+    },
+    "storm-wave-1": {
+      "src": "scenery/storm-wave-1.webp",
+      "w": 1024,
+      "h": 497
+    },
+    "storm-wave-2": {
+      "src": "scenery/storm-wave-2.webp",
+      "w": 1024,
+      "h": 373
+    },
+    "storm-cloud-1": {
+      "src": "scenery/storm-cloud-1.webp",
+      "w": 1024,
+      "h": 465
+    },
+    "storm-cloud-2": {
+      "src": "scenery/storm-cloud-2.webp",
+      "w": 1024,
+      "h": 481
+    },
+    "ishmael-merry-1": {
+      "src": "scenery/ishmael-merry-1.webp",
+      "w": 696,
+      "h": 990,
+      "looks": "right"
+    },
+    "ishmael-merry-2": {
+      "src": "scenery/ishmael-merry-2.webp",
+      "w": 476,
+      "h": 972,
+      "looks": "left"
+    },
+    "ishmael-merry-3": {
+      "src": "scenery/ishmael-merry-3.webp",
+      "w": 687,
+      "h": 986,
+      "looks": "left"
+    },
+    "ishmael-merry-4": {
+      "src": "scenery/ishmael-merry-4.webp",
+      "w": 677,
+      "h": 966,
+      "looks": "left"
     }
   }
 }

@@ -95,6 +95,15 @@ export const POSES = {
   loosed: { code: 'open-arms', alt: ['stand'] }, // "the bands were loosed" (7:18)
   plead: { code: 'open-arms', alt: ['listen'] }, // "did plead with my brethren" (7:19)
   forgive: { code: 'open-arms', alt: ['speak'] }, // "I did frankly forgive them" (7:21)
+  // Batch 7: the crossing (1 Ne 18). Until its paintings arrive, `alt` shows the nearest one there is.
+  unbound: { code: 'open-arms', alt: ['loosed', 'forgive', 'stand'] }, // "they loosed me" (18:20)
+  compass: { code: 'raised', alt: ['pray'] }, // "I took the compass" and prayed (18:21)
+  guide: { code: 'raised', alt: ['stretch-hand', 'speak'] }, // "I, Nephi, did guide the ship" (18:22)
+  merry: { code: 'raised', alt: ['mock'] }, // "to dance, and to sing" (18:9)
+  unbind: { code: 'clasped', alt: ['humble'] }, // loosing Nephi (18:20)
+  child: { code: 'stand', alt: ['stand'] }, // Jacob and Joseph, born in the wilderness (18:7)
+  grieved: { code: 'clasped', alt: ['clasped', 'stand'] }, // "grieved because of the afflictions of their mother" (18:19)
+  'sick-bed': { code: 'stand', lying: true, alt: ['overcome'] }, // "brought down ... upon their sick-beds" (18:17)
   // Nephi in Laban's garments (1 Ne 4:19–21).
   'garments-command': { code: 'raised', holds: 'sword', dress: 'laban' },
   'garments-beckon': { code: 'open-arms', holds: 'sword', dress: 'laban' },
