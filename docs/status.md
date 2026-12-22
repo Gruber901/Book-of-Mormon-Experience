@@ -8,6 +8,7 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 - Milestones 1 (engine) and 2 (N3 rebuild, approved) are done.
 - Milestone 3 (N1, N2, N5, N9, N11) is built and approved, and both rounds of feedback are fixed ([milestone-3-feedback.md](milestone-3-feedback.md)).
 - **What done looks like:** [vision.md](vision.md) holds the rules, a per-scene checklist and a feedback ledger. `/scene-review` checks a scene before the user sees it, and `/vision-update` (also run by `/handoff`) folds in new feedback.
+- **Engineering skills:** set up on 2026-12-21 (issues in GitHub Issues; config in `docs/agents/`).
 - **Public site:** https://book-of-mormon-explorer.alexgruber496.workers.dev (Cloudflare Workers). It rebuilds on every push to main and is unlisted (noindex).
 
 ## Next

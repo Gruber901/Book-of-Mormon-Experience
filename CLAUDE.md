@@ -36,3 +36,17 @@ Read [docs/status.md](docs/status.md) first, and update it when you finish. [doc
 Code graph in `graphify-out/`. Before searching or reading source, use `graphify def|callers|callees|outline NAME`, or `graphify query "<question>"` for broad questions; tell subagents to do the same. Run `graphify update .` after changing code.
 
 **Follow YAGNI: build only what the task needs, with the simplest solution that works. Prefer a one-line fix when it is just as readable.**
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues (Gruber901/Book-of-Mormon-Experience), via `gh`. External PRs are not triaged. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The defaults: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the root (created when first needed), decisions in `docs/decisions.md`. See `docs/agents/domain.md`.
