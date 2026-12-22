@@ -194,7 +194,7 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 
 ## Public hosting (2026-12-19)
 - **Cloudflare Workers at `book-of-mormon-explorer.alexgruber496.workers.dev`**, built by Cloudflare from `main` on every push (`npm run build`, then `npx wrangler deploy`, which finds `dist` itself; Node from `.node-version`). The Workers flow replaced the Pages one in the dashboard; the workers.dev subdomain is kept as is. It was chosen over Netlify for its unlimited free bandwidth, since every visit loads about 10 MB of textures and data. It serves at the root, so the app's `/data/...` fetches need no base path.
-- **Unlisted until the 1 Nephi release is approved:** `public/robots.txt` disallows all and `index.html` carries `noindex`. Work in progress ships as-is (dev tools already drop out of production builds).
+- **Listed (user, 2026-12-22):** search engines may index the site: `public/robots.txt` allows all and `index.html` has no `noindex`. This replaces "unlisted until the 1 Nephi release is approved". Work in progress ships as-is (dev tools already drop out of production builds).
 
 ## Scenes appear one by one (2026-12-19)
 - **One pop-up clock for everything.** `KIT_UNIFORMS.uPop` (seconds since the camera came close) now drives every element: kit pieces through their `delay` attribute, cutouts and the rest through `PopUp`'s `at`. `schedule()` in `Diorama.tsx` gives the new elements of each beat a start time: setting (kit, scenery, portals) first, then objects, then figures, 0.25 s apart, or closer so a scene starts within 3 s. The caption is immediate. Elements already on stage don't pop again, and figures that persist walk on. Each pop takes 0.7 s (`POP_S`).

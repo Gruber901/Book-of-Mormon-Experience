@@ -9,7 +9,7 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 - Milestone 3 (N1, N2, N5, N9, N11) is built and approved, and both rounds of feedback are fixed ([milestone-3-feedback.md](milestone-3-feedback.md)).
 - **What done looks like:** [vision.md](vision.md) holds the rules, a per-scene checklist and a feedback ledger. `/scene-review` checks a scene before the user sees it, and `/vision-update` (also run by `/handoff`) folds in new feedback.
 - **Engineering skills:** set up on 2026-12-21 (issues in GitHub Issues; config in `docs/agents/`).
-- **Public site:** https://book-of-mormon-explorer.alexgruber496.workers.dev (Cloudflare Workers). It rebuilds on every push to main and is unlisted (noindex).
+- **Public site:** https://book-of-mormon-explorer.alexgruber496.workers.dev (Cloudflare Workers). It rebuilds on every push to main and is listed: search engines may index it (since 2026-12-22).
 
 ## Next
 **Milestone 5's scenes are built: next is milestone 6 (Nephi's vision), once the user says to start.** N3 (scripture-first), N4 and N10 have their final art; N11 was built in milestone 3. N8 (Nahom) is skipped for now (user, 2026-12-21: not that important). N4's cameras stay at tilt 60–62 by the user's choice. New art prompts go in `docs/art/prompts-batch-8.md` onward; build with existing cutouts and swap in the art once the user uploads it.
