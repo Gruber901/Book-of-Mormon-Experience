@@ -13,6 +13,8 @@ Phase 2, the 1 Nephi release. The full brief is [phase-2-session.md](phase-2-ses
 - **The vision is written down and checked (uncommitted, 2026-12-20):** [vision.md](vision.md) holds eight rules drawn from all earlier feedback, a per-scene checklist and a feedback ledger. The content build checks names against the text and counts paraphrase; `tests/layout.spec.ts` checks every beat's figures for frame, size, overlap and facing (not all pass: see "Known gaps"); figures take `faces: <id>` (N1, N2, N5, N11 converted); `/scene-review` shoots build-ups (`SHOT_TIMES`) and reviews them before the user sees a scene; `/vision-update` (also run by `/handoff`) reads new feedback with `tools/feedback.ts` and folds it into the vision.
 - **Public site:** https://book-of-mormon-explorer.alexgruber496.workers.dev (Cloudflare Workers). It rebuilds on every push to main and is unlisted (noindex).
 
+- **Jerusalem's small houses are bigger (committed, 2026-12-21):** 13 single houses at `scale: 2` with taller doors (about 24 m against 28 m figures) replace the four tight blocks and four singles; one olive moved off the mockers. All 18 layout tests of N1–N4 pass before and after. Contact sheet `docs/screenshots/jerusalem-houses-sheet.png`. The user chose to leave Laban's and Ishmael's `house-large` doors (about 9–12 m) and bulk as they are, though they now look small beside them.
+
 ## Next
 Milestone 3 is approved; milestones 4 and 4b are done for now (2026-12-20).
 

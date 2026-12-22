@@ -119,17 +119,23 @@ elements:
   - { id: laban-wall-e2, type: kit, piece: wall-low, offset: [250, -20], rotation: 90, states: [city] }
   - { id: laban-wall-w3, type: kit, piece: wall-low, offset: [90, 20], rotation: 90, states: [city] }
   - { id: laban-wall-e3, type: kit, piece: wall-low, offset: [250, 20], rotation: 90, states: [city] }
-  # Houses: four blocks and four single houses, about half the first build's, with room to see the streets.
-  - { id: houses-sw, type: kit, piece: houses, offset: [-220, -160], rotation: 5, states: [city] }
-  - { id: houses-w, type: kit, piece: houses, offset: [-85, -80], rotation: -6, states: [city] }
-  - { id: houses-nw, type: kit, piece: houses, offset: [-250, 30], rotation: 8, states: [city] }
-  - { id: houses-ne, type: kit, piece: houses, offset: [80, 130], rotation: -4, states: [city] }
-  - { id: house-1, type: kit, piece: house, offset: [70, -215], rotation: 6, states: [city] }
-  - { id: house-2, type: kit, piece: house, offset: [-70, -220], rotation: -12, states: [city] }
-  - { id: house-3, type: kit, piece: house, offset: [285, -150], rotation: 15, states: [city] }
-  - { id: house-4, type: kit, piece: house, offset: [235, 135], rotation: 3, states: [city] }
+  # Houses: single houses at twice the kit size, so a person could walk in at the door, spread with room to
+  # see the streets and kept from standing between the camera and the people.
+  - { id: house-1, type: kit, piece: house, offset: [70, -205], rotation: 6, scale: 2, states: [city] }
+  - { id: house-2, type: kit, piece: house, offset: [-75, -205], rotation: -12, scale: 2, states: [city] }
+  - { id: house-3, type: kit, piece: house, offset: [285, -150], rotation: 15, scale: 2, states: [city] }
+  - { id: house-4, type: kit, piece: house, offset: [245, 135], rotation: 3, scale: 2, states: [city] }
+  - { id: house-5, type: kit, piece: house, offset: [-270, -180], rotation: 5, scale: 2, states: [city] }
+  - { id: house-6, type: kit, piece: house, offset: [-180, -155], rotation: -8, scale: 2, states: [city] }
+  - { id: house-7, type: kit, piece: house, offset: [-95, -130], rotation: -6, scale: 2, states: [city] }
+  - { id: house-8, type: kit, piece: house, offset: [-290, 55], rotation: 8, scale: 2, states: [city] }
+  - { id: house-9, type: kit, piece: house, offset: [-200, 55], rotation: -5, scale: 2, states: [city] }
+  - { id: house-10, type: kit, piece: house, offset: [80, 130], rotation: -4, scale: 2, states: [city] }
+  - { id: house-11, type: kit, piece: house, offset: [160, 165], rotation: 7, scale: 2, states: [city] }
+  - { id: house-12, type: kit, piece: house, offset: [-285, 150], rotation: 4, scale: 2, states: [city] }
+  - { id: house-13, type: kit, piece: house, offset: [60, 210], rotation: -3, scale: 2, states: [city] }
   - { id: well-square, type: kit, piece: well, offset: [35, -45], states: [city] }
-  - { id: olive-in-1, type: kit, piece: tree, offset: [-30, 45], states: [city] }
+  - { id: olive-in-1, type: kit, piece: tree, offset: [42, 62], states: [city] }
   - { id: olive-in-2, type: kit, piece: tree, offset: [-150, -40], states: [city] }
   - { id: olive-in-3, type: kit, piece: tree, offset: [300, 210], states: [city] }
   # Ruins after 586 BC, and the hills outside the walls.

@@ -133,7 +133,7 @@ function jars(b: Builder, r: () => number, at: V3) {
 /** A flat-roofed mud-brick house with a parapet, beam ends, a plank door, windows, and sometimes a ladder, an upper room or an awning. */
 function house(b: Builder, o: PieceOpts, size?: { w: number; d: number; h: number }) {
   const r = rng(o.seed);
-  const w = size?.w ?? 5 + r() * 2.5, d = size?.d ?? 4.4 + r() * 2, h = size?.h ?? 3 + r() * 1.3;
+  const w = size?.w ?? 5 + r() * 2.5, d = size?.d ?? 4.4 + r() * 2, h = size?.h ?? 3.8 + r() * 0.9;
   const wall = o.color ?? pick(r, C.mud);
   b.box([w, h, d], [0, 0, 0], wall, PAT.plaster, { top: C.roof, topPattern: PAT.earth });
   // Parapet around the roof.
@@ -148,11 +148,11 @@ function house(b: Builder, o: PieceOpts, size?: { w: number; d: number; h: numbe
     const x = -w / 2 + ((i + 0.5) * w) / beams;
     b.box([0.2, 0.2, 0.55], [x, h - 0.5, d / 2 + 0.27], C.wood, PAT.wood);
   }
-  // Door with a lintel, and windows.
-  const dx = (r() - 0.5) * (w - 2.2);
-  b.box([1.0, 1.9, 0.1], [dx, 0, d / 2 + 0.05], C.door, PAT.wood);
-  b.box([1.45, 0.24, 0.24], [dx, 1.9, d / 2 + 0.1], C.wood, PAT.wood);
-  const wx = dx > 0 ? dx - 1.7 : dx + 1.7;
+  // Door with a lintel, tall enough for a figure to walk in (figures are 7 m before PIECE_SCALE), and windows.
+  const dx = (r() - 0.5) * (w - 2.6);
+  b.box([1.4, 3.0, 0.1], [dx, 0, d / 2 + 0.05], C.door, PAT.wood);
+  b.box([1.85, 0.24, 0.24], [dx, 3.0, d / 2 + 0.1], C.wood, PAT.wood);
+  const wx = dx > 0 ? dx - 1.9 : dx + 1.9;
   if (Math.abs(wx) < w / 2 - 0.5) b.box([0.55, 0.55, 0.06], [wx, h * 0.6, d / 2 + 0.03], C.open, PAT.window);
   b.box([0.5, 0.5, 0.06], [0, h * 0.6, -d / 2 - 0.03], C.open, PAT.window);
   b.with({ rotY: Math.PI / 2 }, () => b.box([0.5, 0.5, 0.06], [(r() - 0.5) * (d - 1.5), h * 0.6, w / 2 + 0.03], C.open));
@@ -168,8 +168,8 @@ function house(b: Builder, o: PieceOpts, size?: { w: number; d: number; h: numbe
   if (r() < 0.3) {
     // A cloth awning on poles over the door.
     const ax = dx, az = d / 2 + 1.1;
-    for (const sx of [-0.9, 0.9]) b.box([0.12, 2.3, 0.12], [ax + sx, 0, az + 0.7], C.wood, PAT.wood);
-    b.box([2.1, 0.08, 1.8], [ax, 2.3, az], pick(r, [C.cloth, C.stripe]), PAT.cloth);
+    for (const sx of [-1.1, 1.1]) b.box([0.12, 3.3, 0.12], [ax + sx, 0, az + 0.7], C.wood, PAT.wood);
+    b.box([2.5, 0.08, 1.8], [ax, 3.3, az], pick(r, [C.cloth, C.stripe]), PAT.cloth);
   }
   jars(b, r, [dx + (dx > 0 ? -1.1 : 1.1), 0, d / 2 + 0.45]);
 }
