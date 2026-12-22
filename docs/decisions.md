@@ -247,3 +247,8 @@ The user dislikes paraphrased paragraphs and wants the panel to be almost all re
 ## N4, Ishmael's family joins (2026-12-21)
 - **The binding is not shown:** beat 3 opens with Nephi already bound and praying, his brethren standing apart, and beat 4 shows the cords fallen (violence is implied, 1 Ne 7:16-18).
 - **Unnamed people who act get a character file named in the record's words** ("One of the daughters of Ishmael"); the rest of the household are crowds. The crowds step out of beats 3 and 4, so nobody stands on the stage twice.
+
+## Claude setup for Opus 5.6 (2026-12-21)
+- **Small fixes, not a rewrite:** nothing in the setup was tied to Opus 5.5. The YAGNI line in CLAUDE.md now asks for the simplest solution rather than "one-liner solutions", because Opus 5.6 takes blanket style rules more literally.
+- **`npm run test:layout` is the one way to run the layout check** (four workers). `playwright.config.ts` keeps one worker for the other browser tests.
+- **Kept on purpose:** the 200,000-token compaction window and Sonnet for subagents (lower token use), and medium effort as the default.

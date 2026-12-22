@@ -19,7 +19,7 @@ Drawn from every round of the user's feedback so far. A scene is done when it pa
 - [ ] `npm run build:content` passes, and no new paraphrase was added (rule 1).
 - [ ] Every figure that acts toward someone has `faces`, including a speaker others face (rule 2).
 - [ ] Panel handles fit their boxes, and the mini map is zoomed to the story's area (rule 9).
-- [ ] `npx playwright test tests/layout.spec.ts` passes (rules 2, 3, 4, 6).
+- [ ] `npm run test:layout` passes (rules 2, 3, 4, 6).
 - [ ] A `/scene-review` sheet of the build-up shows no seams, holes, flicker or flat pieces at any frame (rules 5, 7).
 - [ ] The camera starts wide on a big stage, then moves in close to the people, at eye level: `tilt` about 68–70 on land, no dark strip above the horizon (rule 6).
 - [ ] The scene's length fits its weight: is it a scene or a card (rule 8)?

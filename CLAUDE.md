@@ -19,6 +19,7 @@ Read [docs/status.md](docs/status.md) first, and update it when you finish. [doc
 - `npm run build:world`: rebuilds the globe data maps in `public/world/` and `docs/geography-map.svg`.
 - `npm run build`: world, content, `tsc -b` and `vite build`.
 - `npm run test:e2e`: the Playwright smoke test in the installed Chrome. Never run `playwright install`.
+- `npm run test:layout`: the layout check on every beat, four at a time (about 2.5 minutes; needs `npm run dev` running). Add `-- -g "<name>"` to run only matching beats.
 - `npm run screenshots`: reference images in `docs/screenshots/` (needs `npm run dev` running).
 
 ## Conventions
@@ -34,4 +35,4 @@ Read [docs/status.md](docs/status.md) first, and update it when you finish. [doc
 ## graphify
 Code graph in `graphify-out/`. Before searching or reading source, use `graphify def|callers|callees|outline NAME`, or `graphify query "<question>"` for broad questions; tell subagents to do the same. Run `graphify update .` after changing code.
 
-**Follow YAGNI principles, add one-liner solutions**
+**Follow YAGNI: build only what the task needs, with the simplest solution that works. Prefer a one-line fix when it is just as readable.**

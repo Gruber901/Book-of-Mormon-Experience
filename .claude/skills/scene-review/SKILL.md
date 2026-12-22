@@ -7,7 +7,7 @@ Done means a scene passes every line of the checklist in `docs/vision.md`. The u
 
 1. **Checks that run themselves.** With `npm run dev` running:
    - `npm run build:content 2>&1 | tail -5`: names come from the text and every `faces` target exists (rules 1–2).
-   - `npx playwright test tests/layout.spec.ts --reporter=line 2>&1 | grep -E '^\s+\+|passed|failed'`: on every beat, figures are in frame, big enough, facing their target, and not covered by panels, names, portals or each other; set pieces don't hide each other and the pop-up card fits on screen (rules 2–4, 6).
+   - `npm run test:layout 2>&1 | grep -E '^\s+\+|passed|failed'`: on every beat, figures are in frame, big enough, facing their target, and not covered by panels, names, portals or each other; set pieces don't hide each other and the pop-up card fits on screen (rules 2–4, 6).
    Fix every failure before going on.
 2. **Shoot the build-up.** For each changed beat (`step=<id>&beat=<n>` or `portal=<id>&beat=<n>`):
    `SHOT_DIR=<scratch>/review SHOT_TIMES=700,1500,3000,6000 SHOT_QUERY='<query>' npx tsx tools/screenshots.ts http://localhost:5173 <step>-<beat>`
